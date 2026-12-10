@@ -53,10 +53,6 @@ name = "Projects"
 url = "/#projects"
 weight = 1
 [[menus.main]]
-name = "Journal"
-url = "/#journal"
-weight = 2
-[[menus.main]]
 name = "About"
 url = "/#about"
 weight = 3
