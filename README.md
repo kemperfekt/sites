@@ -4,7 +4,7 @@ Landing pages of the Attention Matters brand family, built with [Hugo](https://g
 
 | Domain | Folder | State |
 | --- | --- | --- |
-| attentionmatters.dev | `sites/attentionmatters.dev/` | Draft, not live |
+| attentionmatters.dev | `sites/attentionmatters.dev/` | Draft, not live; also hosts the legal texts for all domains |
 | klarflux.de | – | Planned |
 | halokline.de | – | Planned |
 

@@ -3,7 +3,7 @@ title = "Attention Matters"
 languageCode = "en"
 theme = "attention-matters"
 themesDir = "../../themes"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+disableKinds = ["taxonomy", "term", "RSS", "sitemap", "section"]
 enableRobotsTXT = false
 
 [params]
@@ -11,9 +11,13 @@ mark = "attention-matters"
 description = "What we pay attention to, grows. With AI that is no longer a metaphor."
 # Wording of the stance line is still open (separate session).
 stance = "[Stance line, wording to be decided]"
+# Legal texts from kemperfekt/Attention-Matters docs/legal/; the German
+# versions are binding, English translations under /en/.
 legal = [
-  { name = "Imprint", url = "/imprint/" },
-  { name = "Privacy", url = "/privacy/" },
+  { name = "Impressum", url = "/impressum/" },
+  { name = "Datenschutz", url = "/datenschutz/" },
+  { name = "Imprint (EN)", url = "/en/imprint/" },
+  { name = "Privacy (EN)", url = "/en/privacy/" },
 ]
 
 [[params.projects]]
@@ -55,3 +59,5 @@ weight = 3
 
 [markup.goldmark.renderer]
 unsafe = false
+# Keeps line breaks in addresses on the legal pages.
+hardWraps = true

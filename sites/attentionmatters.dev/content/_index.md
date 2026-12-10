@@ -13,5 +13,5 @@ A personal journey from coding C at uni to AI architecture. Notes on what I buil
 {{< /section >}}
 
 {{< section id="about" title="About" >}}
-I'm [full name]. For years I've translated between technology, business and users in B2B and cloud software. Now I build the bridges myself, with AI agents as my team.
+I'm Philipp Kemper. For years I've translated between technology, business and users in B2B and cloud software. Now I build the bridges myself, with AI agents as my team.
 {{< /section >}}
