@@ -1,6 +1,6 @@
 ---
 title: "Datenschutzerklärung"
-lang: "de"
+textLang: "de"
 ---
 
 Stand: [DATUM DER VERÖFFENTLICHUNG]
@@ -9,8 +9,8 @@ Stand: [DATUM DER VERÖFFENTLICHUNG]
 
 Verantwortlich für die Datenverarbeitung auf den Websites attentionmatters.dev, attentionmatters.de, fruehlux.de, klarflux.de, halokline.de und wuffchat.de ist:
 
-Philipp Kemper
-Laisackerweg 21a, 79244 Münstertal, Deutschland
+Philipp Kemper\
+Laisackerweg 21a, 79244 Münstertal, Deutschland\
 E-Mail: post@philippkemper.de
 
 Einen Datenschutzbeauftragten habe ich nicht benannt, da dazu keine Pflicht besteht.

@@ -1,0 +1,7 @@
+{{ define "main" }}
+<section class="page journal">
+  <p class="post-meta"><a href="/journal/">Journal</a></p>
+  <h1>{{ .Title }}</h1>
+  {{ partial "post-list.html" .Pages.ByDate.Reverse }}
+</section>
+{{ end }}

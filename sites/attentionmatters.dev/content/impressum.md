@@ -1,18 +1,18 @@
 ---
 title: "Impressum"
-lang: "de"
+textLang: "de"
 ---
 
 **Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)**
 
-Philipp Kemper
-Laisackerweg 21a
-79244 Münstertal
+Philipp Kemper\
+Laisackerweg 21a\
+79244 Münstertal\
 Deutschland
 
 **Kontakt**
 
-E-Mail: post@philippkemper.de
+E-Mail: post@philippkemper.de\
 Telefon: +49 171 3022065
 
 **Verantwortlich für den Inhalt nach § 18 Abs. 2 Medienstaatsvertrag (MStV)**

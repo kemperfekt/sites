@@ -1,20 +1,20 @@
 ---
 title: "Imprint"
-lang: "en"
+textLang: "en"
 ---
 
 *This is a translation for convenience. The German version ([Impressum](/impressum)) is legally binding.*
 
 **Information pursuant to § 5 German Digital Services Act (DDG)**
 
-Philipp Kemper
-Laisackerweg 21a
-79244 Münstertal
+Philipp Kemper\
+Laisackerweg 21a\
+79244 Münstertal\
 Germany
 
 **Contact**
 
-Email: post@philippkemper.de
+Email: post@philippkemper.de\
 Phone: +49 171 3022065
 
 **Responsible for content pursuant to § 18 (2) German Interstate Media Treaty (MStV)**

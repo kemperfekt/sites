@@ -1,6 +1,6 @@
 ---
 title: "Privacy policy"
-lang: "en"
+textLang: "en"
 ---
 
 *This is a translation for convenience. The German version ([Datenschutzerklärung](/datenschutz)) is legally binding.*
@@ -11,8 +11,8 @@ Last updated: [PUBLICATION DATE]
 
 The controller for data processing on attentionmatters.dev, attentionmatters.de, fruehlux.de, klarflux.de, halokline.de and wuffchat.de is:
 
-Philipp Kemper
-Laisackerweg 21a, 79244 Münstertal, Germany
+Philipp Kemper\
+Laisackerweg 21a, 79244 Münstertal, Germany\
 Email: post@philippkemper.de
 
 I have not appointed a data protection officer, as there is no obligation to do so.

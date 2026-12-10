@@ -1,0 +1,4 @@
+{{- with where site.RegularPages "Section" "journal" -}}
+{{ partial "post-list.html" (first $ .ByDate.Reverse) }}
+<p><a href="/journal/">All posts</a></p>
+{{- end -}}
