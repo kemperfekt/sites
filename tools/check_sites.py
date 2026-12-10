@@ -6,6 +6,7 @@ Checks every site in the given output directory (one folder per domain):
 - no page loads anything from another origin (no external scripts, styles,
   fonts or images), and no page uses inline scripts or style attributes,
   which the Content-Security-Policy would block;
+- no URL was rejected by Hugo's escaping (``#ZgotmplZ``);
 - every domain under sites/ is listed in deploy/nginx.conf.
 
 Usage: ``python3 tools/check_sites.py <output-dir>``
@@ -55,7 +56,10 @@ def check_site(site: Path) -> list[str]:
     for page in sorted(site.rglob("*.html")):
         rel = page.relative_to(site)
         collector = Collector()
-        collector.feed(page.read_text(encoding="utf-8"))
+        html = page.read_text(encoding="utf-8")
+        if "ZgotmplZ" in html:
+            problems.append(f"{site.name}/{rel}: URL rejected by Hugo's escaping (ZgotmplZ)")
+        collector.feed(html)
         problems += [f"{site.name}/{rel}: {p}" for p in collector.problems]
         for tag, ref in collector.refs:
             if re.match(r"^(mailto:|tel:)", ref):
