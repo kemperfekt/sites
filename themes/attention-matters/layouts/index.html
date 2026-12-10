@@ -1,8 +1,7 @@
 {{ define "main" }}
 <div class="hero">
   <h1>{{ .Title }}</h1>
-  {{ with .Params.lead }}<p>{{ . }}</p>{{ end }}
-  {{ with .Params.note }}<p class="muted">{{ . }}</p>{{ end }}
+  {{ range .Params.intro }}<p>{{ . }}</p>{{ end }}
 </div>
 {{ .Content }}
 {{ end }}
