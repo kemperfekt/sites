@@ -37,14 +37,14 @@ name = "klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
 url = "https://klarflux.de/"
-text = "AI-assisted job search that explains its judgement. The human decides."
+text = "A job search AI workflow to find your dream job quickly."
 
 [[params.projects]]
 name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
 url = "https://halokline.de/"
-text = "A lab for local language models: run, adapt and evaluate them on my own hardware."
+text = "A lab for local language models on my own hardware."
 
 [[params.projects]]
 name = "WuffChat"
