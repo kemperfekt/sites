@@ -10,7 +10,7 @@ enableRobotsTXT = false
 
 [params]
 mark = "klarflux"
-description = "AI-assisted job search that explains its judgement. The human decides."
+description = "A job search AI workflow to find your dream job quickly."
 stance = ""
 # Project page: the journal posts with this project, linked to the umbrella site.
 project = "klarflux"
