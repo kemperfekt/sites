@@ -1,4 +1,4 @@
-# Static landing pages (ADR-0019 in kemperfekt/fruehlux). Hugo builds every
+# Static landing pages (ADR-0020 in kemperfekt/fruehlux). Hugo builds every
 # site under sites/<domain>/; nginx serves them by host name on port 8080.
 # Base images are pinned by digest, Hugo by version and SHA-256 from its
 # release checksum file. Runs as non-root on a read-only root file system

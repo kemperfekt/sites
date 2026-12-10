@@ -4,7 +4,7 @@ Guidance for Claude Code in this repository.
 
 ## Project
 
-Static landing pages for the Attention Matters brand family (ADR-0019 in kemperfekt/fruehlux). This repository builds and tests one container image; fruehlux runs it by GitOps.
+Static landing pages for the Attention Matters brand family (ADR-0020 in kemperfekt/fruehlux). This repository builds and tests one container image; fruehlux runs it by GitOps.
 
 ## Hard rules
 

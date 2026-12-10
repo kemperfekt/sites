@@ -1,6 +1,6 @@
 # sites
 
-Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/kemperfekt/fruehlux) (ADR-0019 there).
+Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/kemperfekt/fruehlux) (ADR-0020 there).
 
 | Domain | Folder | State |
 | --- | --- | --- |

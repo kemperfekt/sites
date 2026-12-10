@@ -1,4 +1,4 @@
-"""Fail if a built site breaks the rules of the landing pages (ADR-0019 in fruehlux).
+"""Fail if a built site breaks the rules of the landing pages (ADR-0020 in fruehlux).
 
 Checks every site in the given output directory (one folder per domain):
 

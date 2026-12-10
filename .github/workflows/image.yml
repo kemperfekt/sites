@@ -1,6 +1,6 @@
 name: Image
 
-# Container image (ADR-0019 in kemperfekt/fruehlux): every pull request builds
+# Container image (ADR-0020 in kemperfekt/fruehlux): every pull request builds
 # the image and smoke-tests it as fruehlux runs it (non-root, read-only root
 # file system, every site by host name). Every push to main also publishes it
 # to ghcr.io/kemperfekt/sites with two immutable tags:
