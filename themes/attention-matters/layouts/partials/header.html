@@ -1,5 +1,10 @@
 <header>
+  {{- if site.Params.project }}
+  {{- /* Project sites carry the umbrella brand in the header (branded house). */}}
+  <a class="brand" href="{{ site.Params.umbrella }}">{{ partial "mark.html" "attention-matters" }}<span class="wordmark">Attention Matters</span></a>
+  {{- else }}
   <a class="brand" href="/">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
+  {{- end }}
   {{- with site.Menus.main }}
   <nav>{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
   {{- end }}

@@ -29,22 +29,22 @@ legal = [
 name = "fruehlux"
 tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
-url = "https://github.com/kemperfekt/fruehlux"
+url = "https://fruehlux.de/"
 text = "My own Kubernetes platform, built from code. Everything else runs on it."
 
 [[params.projects]]
 name = "klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
-url = "https://github.com/kemperfekt/klarflux"
-text = "AI-assisted job search that explains its judgement. The human decides."
+url = "https://klarflux.de/"
+text = "A job search AI workflow to find your dream job quickly."
 
 [[params.projects]]
 name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
-url = "https://github.com/kemperfekt/halokline"
-text = "A lab for local language models: run, adapt and evaluate them on my own hardware."
+url = "https://halokline.de/"
+text = "A lab for local language models on my own hardware."
 
 [[params.projects]]
 name = "WuffChat"

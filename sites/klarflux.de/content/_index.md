@@ -1,0 +1,13 @@
+---
+title: "klarflux"
+outcome: "A job search AI workflow to find your dream job quickly."
+story:
+  - label: "Context"
+    text: "My own job search."
+  - label: "Problem"
+    text: "The dream job is hard to find online: a lot of noise, little signal and a lot of manual work."
+  - label: "Approach"
+    text: "Collect postings, assess them, pick the best, draft the application, track it."
+  - label: "Outcome"
+    text: "I apply for the right jobs, with less effort, and fast when one comes up."
+---
