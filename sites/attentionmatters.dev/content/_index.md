@@ -1,7 +1,7 @@
 ---
 title: "Attention matters."
-lead: "What gets your attention, grows. I point mine at AI systems that work in production, not just in demos."
-note: "Every decision is documented. Including the wrong ones."
+lead: "What we pay attention to, grows. With AI that is no longer a metaphor."
+note: "Systems that matter need clear goals, honest evaluation and a human who decides."
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}

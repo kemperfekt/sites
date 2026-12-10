@@ -8,7 +8,7 @@ enableRobotsTXT = false
 
 [params]
 mark = "attention-matters"
-description = "Attention matters. AI systems that work in production, not just in demos."
+description = "What we pay attention to, grows. With AI that is no longer a metaphor."
 # Wording of the stance line is still open (separate session).
 stance = "[Stance line, wording to be decided]"
 legal = [
