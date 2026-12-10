@@ -1,7 +1,7 @@
 ---
 title: "Attention matters."
 lead: "What we pay attention to, grows. With AI that is no longer a metaphor."
-note: "Systems that matter need clear goals, honest evaluation and a human who decides."
+note: "Systems that matter need humans in charge who set the boundaries. And knowledge that keeps up."
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
