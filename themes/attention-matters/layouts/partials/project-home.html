@@ -8,10 +8,10 @@
   <aside class="about-card repo-card" id="repository">
     <h2>Repository</h2>
     <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
-    <dl>
+    {{ if or .since .status }}<dl>
       {{ with .since }}<dt>Since</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .status }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}
-    </dl>
+    </dl>{{ end }}
     {{ with .stack }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   </aside>
   {{ end }}
