@@ -10,7 +10,7 @@ enableRobotsTXT = false
 mark = "attention-matters"
 description = "What we pay attention to, grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
-stance = "[Stance line, wording to be decided]"
+stance = ""
 # Legal texts from kemperfekt/Attention-Matters docs/legal/; the German
 # versions are binding, English translations under /en/.
 legal = [
