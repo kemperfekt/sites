@@ -17,6 +17,6 @@ about:
 {{< section id="journal" title="Journal" >}}
 A personal journey from coding C at uni to AI architecture. Notes on what I build, what I learn and what went wrong.
 
-`$ git log --oneline journal`
+Until it moves here, the build log lives with FrühLux, in German: [read the posts](https://github.com/kemperfekt/fruehlux/tree/main/content/posts).
 {{< /section >}}
 
