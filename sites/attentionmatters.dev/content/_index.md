@@ -11,7 +11,7 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "I'm Philipp Kemper. For years I've translated between technology, business and users in B2B and cloud software. Now I build the bridges myself, with AI agents as my team."
+  - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
