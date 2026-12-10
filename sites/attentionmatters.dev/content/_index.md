@@ -11,7 +11,7 @@ contact:
   - { label: "github.com/kemperfekt", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "linkedin.com/in/philippkemper", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "I'm Philipp Kemper. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
+  - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
