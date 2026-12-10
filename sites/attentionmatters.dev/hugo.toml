@@ -21,21 +21,21 @@ legal = [
 ]
 
 [[params.projects]]
-name = "FrühLux"
+name = "fruehlux"
 tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
 url = "https://github.com/kemperfekt/fruehlux"
 text = "My own Kubernetes platform, built from code. Everything else runs on it."
 
 [[params.projects]]
-name = "Klarflux"
+name = "klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
 url = "https://github.com/kemperfekt/klarflux"
 text = "AI-assisted job search that explains its judgement. The human decides."
 
 [[params.projects]]
-name = "Halokline"
+name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
 url = "https://github.com/kemperfekt/halokline"
