@@ -39,3 +39,29 @@ footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; f
 .card .tags { margin-top: var(--space-3); font-family: var(--font-code); font-size: var(--text-sm); color: var(--color-text-muted); }
 .hero p { font-size: var(--text-base); }
 .hero p:first-of-type { font-size: var(--text-lg); }
+
+/* Home layout v3: hero with about card, topics, collapsible story */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space-12); align-items: start; padding: var(--space-16) 0 var(--space-12); }
+.hero-grid .hero { padding: 0; }
+.hero .lead { font-size: var(--text-lg); }
+.topics { list-style: none; padding: 0; margin: var(--space-6) 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.topics li { font-family: var(--font-code); font-size: var(--text-sm); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-left: 3px solid var(--brand-accent); border-radius: var(--radius-sm); background: var(--color-surface); }
+.story summary { cursor: pointer; font-weight: 600; color: var(--color-link); text-decoration: underline; text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+.story p { margin: var(--space-4) 0 0; }
+.about-card { background: var(--color-surface); border: 1px solid var(--color-border); border-top: 4px solid var(--brand-accent); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-card); }
+.about-card h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+.about-card p { margin: 0; }
+.card .mark { display: flex; align-items: center; justify-content: center; height: 7.5rem; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-4); border-radius: var(--radius-md) var(--radius-md) 0 0; background: color-mix(in srgb, var(--tint, var(--brand-accent)) 14%, var(--color-surface)); }
+.card .mark svg { width: 88px; --mark-cutout: color-mix(in srgb, var(--tint, var(--brand-accent)) 14%, var(--color-surface)); }
+.card[data-mark="fruehlux"] { --tint: var(--am-yellow); }
+.card[data-mark="klarflux"] { --tint: var(--am-cyan); }
+.card[data-mark="halokline"] { --tint: var(--am-violet); }
+.card[data-mark="wuffchat"] { --tint: var(--am-teal); }
+.card h3 a { text-decoration-color: var(--tint, var(--brand-accent)); }
+@media (max-width: 52rem) {
+  .hero-grid { grid-template-columns: 1fr; gap: var(--space-8); padding: var(--space-8) 0; }
+  .hero h1 { font-size: var(--text-xl); }
+  .hero .lead { font-size: var(--text-base); }
+  header { flex-wrap: wrap; gap: var(--space-3); }
+  nav a:first-child { margin-left: 0; }
+}
