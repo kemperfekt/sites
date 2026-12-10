@@ -1,13 +1,13 @@
 ---
 title: "WuffChat"
-outcome: "WuffChat explains what your dog is trying to tell you, from the dog's point of view."
+outcome: "Chat with your dog and learn about its needs and behaviour."
 story:
   - label: "Context"
-    text: "As a dog training consultant, I learned to read behaviour through the dog's instincts."
+    text: "I trained as a dog training consultant and was looking for a lightweight way to share my knowledge."
   - label: "Problem"
-    text: "Owners often misread their dog, and advice rarely explains why the dog does what it does."
+    text: "Most of us learned dog training from our parents. Behavioural biology now shows that a strong bond comes from communication, not from training with treats."
   - label: "Approach"
-    text: "Describe a behaviour in the chat, and the dog answers from its own point of view, through its instincts."
+    text: "A chatbot draws on the dog knowledge I prepared. In dialogue it learns what you experience with your dog, finds the causes and suggests ways forward."
   - label: "Outcome"
-    text: "Owners understand their dog better and talk to it more clearly."
+    text: "You get to know your dog's instinctive behaviour, learn to communicate with it clearly and build a strong bond."
 ---
