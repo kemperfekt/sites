@@ -1,0 +1,74 @@
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--color-bg); color: var(--color-text); font: 400 var(--text-base)/var(--leading-body) var(--font-body); }
+a { color: var(--color-link); text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+.hero h1::after { content: ''; display: block; width: 4rem; height: 6px; background: var(--brand-accent); margin-top: var(--space-4); }
+.wrap { max-width: var(--page-width); margin: 0 auto; padding: 0 var(--space-8); }
+header { display: flex; align-items: center; justify-content: space-between; padding: var(--space-6) 0; }
+.brand { display: flex; align-items: center; gap: var(--space-3); font-weight: 600; text-decoration: none; color: inherit; }
+.brand svg { width: 40px; }
+.wordmark { font-family: var(--font-wordmark); font-weight: 800; font-size: 1.25rem; }
+nav a { margin-left: var(--space-6); color: var(--color-text-muted); text-decoration: none; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-heading); font-weight: 700; }
+.hero { padding: var(--space-24) 0 var(--space-16); max-width: var(--content-width); }
+.hero h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-6); }
+.hero p { font-size: var(--text-lg); margin: 0 0 var(--space-4); }
+.muted { color: var(--color-text-muted); }
+section { padding: var(--space-12) 0; border-top: 1px solid var(--color-border); }
+h2 { font-size: var(--text-xl); margin: 0 0 var(--space-8); }
+.grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-6); }
+.card { background: var(--color-surface); border: 1px solid var(--color-border); border-radius: var(--radius-md); padding: var(--space-6); }
+.card { box-shadow: var(--shadow-card); }
+.card svg, .brand svg { color: var(--color-text); --mark-cutout: var(--color-surface); }
+.card svg { width: 64px; }
+.card h3 { font-family: var(--font-wordmark); font-weight: 800; }
+.card h3 { margin: var(--space-3) 0 var(--space-2); font-size: var(--text-lg); }
+.card p { margin: 0; }
+code { font-family: var(--font-code); background: var(--color-code-bg); color: var(--color-code-text); padding: var(--space-1) var(--space-2); border-radius: var(--radius-sm); font-size: var(--text-sm); }
+footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; font-size: var(--text-sm); color: var(--color-text-muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: var(--space-4); }
+.stance { color: var(--color-text); font-weight: 600; }
+.page { padding: var(--space-12) 0; max-width: var(--content-width); }
+.page h1 { font-size: var(--text-xl); }
+.skip { position: absolute; left: -999px; }
+.skip:focus { left: var(--space-4); top: var(--space-4); background: var(--color-surface); padding: var(--space-2); }
+@media (max-width: 40rem) { .wrap { padding: 0 var(--space-4); } nav a { margin-left: var(--space-3); } .hero { padding: var(--space-12) 0 var(--space-8); } }
+[data-brand="klarflux"] { --brand-accent: var(--am-cyan); }
+[data-brand="halokline"] { --brand-accent: var(--am-violet); }
+[data-brand="fruehlux"] { --brand-accent: var(--am-yellow); }
+[data-brand="wuffchat"] { --brand-accent: var(--am-teal); }
+.cutout { fill: var(--mark-cutout, #FFFFFF); }
+.card .tags { margin-top: var(--space-3); font-family: var(--font-code); font-size: var(--text-sm); color: var(--color-text-muted); }
+.hero p { font-size: var(--text-base); }
+.hero p:first-of-type { font-size: var(--text-lg); }
+
+/* Home layout v3: hero with about card, topics, collapsible story */
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 18rem; gap: var(--space-12); align-items: start; padding: var(--space-16) 0 var(--space-12); }
+.hero-grid .hero { padding: 0; }
+.hero .lead { font-size: var(--text-lg); }
+.topics { list-style: none; padding: 0; margin: var(--space-6) 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.topics li { font-family: var(--font-code); font-size: var(--text-sm); padding: var(--space-1) var(--space-3); border: 1px solid var(--color-border); border-left: 3px solid var(--brand-accent); border-radius: var(--radius-sm); background: var(--color-surface); }
+.story summary { cursor: pointer; font-weight: 600; color: var(--color-link); text-decoration: underline; text-decoration-color: var(--brand-accent); text-decoration-thickness: 2px; }
+.story p { margin: var(--space-4) 0 0; }
+.about-card { background: var(--color-surface); border: 1px solid var(--color-border); border-top: 4px solid var(--brand-accent); border-radius: var(--radius-md); padding: var(--space-6); box-shadow: var(--shadow-card); }
+.about-card h2 { font-size: var(--text-lg); margin: 0 0 var(--space-3); }
+.about-card p { margin: 0; }
+.card .mark { display: flex; align-items: center; justify-content: center; height: 7.5rem; margin: calc(-1 * var(--space-6)) calc(-1 * var(--space-6)) var(--space-4); border-radius: var(--radius-md) var(--radius-md) 0 0; background: color-mix(in srgb, var(--tint, var(--brand-accent)) 14%, var(--color-surface)); }
+.card .mark svg { width: 88px; --mark-cutout: color-mix(in srgb, var(--tint, var(--brand-accent)) 14%, var(--color-surface)); }
+.card[data-mark="fruehlux"] { --tint: var(--am-yellow); }
+.card[data-mark="klarflux"] { --tint: var(--am-cyan); }
+.card[data-mark="halokline"] { --tint: var(--am-violet); }
+.card[data-mark="wuffchat"] { --tint: var(--am-teal); }
+.card h3 a { text-decoration-color: var(--tint, var(--brand-accent)); }
+@media (max-width: 52rem) {
+  .hero-grid { grid-template-columns: 1fr; gap: var(--space-8); padding: var(--space-8) 0; }
+  .hero h1 { font-size: var(--text-xl); }
+  .hero .lead { font-size: var(--text-base); }
+  header { flex-wrap: wrap; gap: var(--space-3); }
+  nav a:first-child { margin-left: 0; }
+}
+/* Umbrella brand: no accent colour of its own; the bridge gradient carries the project colours */
+:root { --am-bridge: linear-gradient(135deg, var(--am-yellow), var(--am-cyan) 35%, var(--am-violet) 70%, var(--am-teal)); }
+[data-brand="attention-matters"] { --brand-accent: var(--am-grey); --brand-gradient: var(--am-bridge); }
+.hero h1::after { background: var(--brand-gradient, var(--brand-accent)); }
+.about-card { border-top: 0; position: relative; overflow: hidden; }
+.about-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--brand-gradient, var(--brand-accent)); }
+.hero h1 { font-size: clamp(2rem, 4.2vw, 2.75rem); }

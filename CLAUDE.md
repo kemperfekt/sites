@@ -1,0 +1,23 @@
+# CLAUDE.md
+
+Guidance for Claude Code in this repository.
+
+## Project
+
+Static landing pages for the Attention Matters brand family (ADR-0019 in kemperfekt/fruehlux). This repository builds and tests one container image; fruehlux runs it by GitOps.
+
+## Hard rules
+
+1. **No secrets and no personal data beyond what the owner approved for the pages.** The owner approved his full name for the pages (no photo); address and phone number appear only on the imprint, from the approved legal texts in kemperfekt/Attention-Matters (`docs/legal/`).
+2. **No external requests from the pages.** No third-party scripts, fonts, analytics, embeds or cookies; fonts are self-hosted. `tools/check_sites.py` enforces it.
+3. **Design comes from the design system** in kemperfekt/Attention-Matters (`docs/brand/`). Change tokens and marks there first, then copy them here.
+4. **No tool attribution.** Do not add co-author trailers, session links or "generated with" footers to commits, pull requests, issues, comments or files. Tools are named once, in the README.
+5. **Commit identity:** `kemperfekt <206081446+kemperfekt@users.noreply.github.com>`.
+
+## Working agreement
+
+- Talk to the owner in German. Code, docs, commits and page texts are in English.
+- The owner approves every user-facing text one item at a time, by multiple choice; do not invent page texts without that.
+- One change per branch and pull request, Conventional Commits for commits and pull request titles; never push to `main` directly. The PR template asks for `Shared building blocks: none | aligned | deviation documented` and "Risks and side effects".
+- Content changes and fixes with green checks merge automatically; a new domain, a change of the image or its security headers waits for the owner's merge.
+- Run `tools/check.sh` before pushing.

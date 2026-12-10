@@ -1,0 +1,5 @@
+<div class="grid">
+  {{- range site.Params.projects }}
+  <div class="card" data-mark="{{ .mark }}"><div class="mark">{{ partial "mark.html" .mark }}</div><h3>{{ if .url }}<a href="{{ .url }}">{{ .name }}</a>{{ else }}{{ .name }}{{ end }}</h3><p>{{ .text }}</p>{{ with .tags }}<p class="tags">{{ delimit . " · " }}</p>{{ end }}</div>
+  {{- end }}
+</div>

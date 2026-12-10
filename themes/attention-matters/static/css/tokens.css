@@ -1,0 +1,66 @@
+/* Attention Matters design tokens v0.2 (product family)
+   Fonts: Fira Sans and Fira Code (SIL Open Font License), self-hosted from /fonts/.
+   Contrast values are WCAG ratios against the background named. */
+
+@font-face { font-family: "Fira Sans"; src: url("/fonts/FiraSans-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("/fonts/FiraSans-SemiBold.woff2") format("woff2"); font-weight: 600; font-display: swap; }
+@font-face { font-family: "Fira Sans"; src: url("/fonts/FiraSans-ExtraBold.woff2") format("woff2"); font-weight: 800; font-display: swap; }
+@font-face { font-family: "Fira Code"; src: url("/fonts/FiraCode-Regular.woff2") format("woff2"); font-weight: 400; font-display: swap; }
+@font-face { font-family: "Fira Code"; src: url("/fonts/FiraCode-Bold.woff2") format("woff2"); font-weight: 700; font-display: swap; }
+
+:root {
+  /* Neutrals */
+  --am-ink: #1C1F24;        /* text on light: 15.8:1 */
+  --am-grey: #A9ADB3;       /* graphics; text on ink: 7.3:1 */
+  --am-grey-text: #5B6068;  /* secondary text on light: 6.1:1 */
+  --am-mist: #EDEEEF;
+  --am-paper: #FAFAFA;
+
+  /* Brand accents: one per brand. Graphics only on light (below 3:1),
+     usable as text on ink (6.7:1 or more, except violet 3.9:1 = large text only). */
+  --am-orange: #F7901E;     /* Attention Matters */
+  --am-yellow: #FDB913;     /* FrühLux */
+  --am-cyan: #12B5E5;       /* Klarflux */
+  --am-violet: #8B5CF6;     /* Halokline */
+  --am-teal: #13B9A6;       /* WuffChat */
+
+  /* Set per site, e.g. --brand-accent: var(--am-cyan) on klarflux.de */
+  --brand-accent: var(--am-orange);
+
+  /* Semantic roles, light mode */
+  --color-bg: var(--am-paper);
+  --color-surface: #FFFFFF;
+  --color-text: var(--am-ink);
+  --color-text-muted: var(--am-grey-text);
+  --color-link: var(--am-ink);      /* links are underlined; accent shows on hover as underline colour */
+  --color-border: #E3E4E6;
+  --color-code-bg: var(--am-ink);
+  --color-code-text: var(--am-mist);
+
+  /* Typography */
+  --font-wordmark: "Fira Sans", system-ui, sans-serif; /* weight 800 */
+  --font-heading: "Fira Code", ui-monospace, monospace;
+  --font-body: "Fira Sans", system-ui, sans-serif;
+  --font-code: "Fira Code", ui-monospace, monospace;
+  --text-sm: 0.875rem; --text-base: 1.125rem; --text-lg: 1.375rem; --text-xl: 2rem; --text-2xl: 3rem;
+  --leading-body: 1.6; --leading-heading: 1.15;
+
+  /* Spacing (4 px grid), radius, width */
+  --space-1: 0.25rem; --space-2: 0.5rem; --space-3: 0.75rem; --space-4: 1rem;
+  --space-6: 1.5rem; --space-8: 2rem; --space-12: 3rem; --space-16: 4rem; --space-24: 6rem;
+  --radius-sm: 4px; --radius-md: 10px; --radius-icon: 22%;
+  --shadow-card: 0 2px 8px rgba(28, 31, 36, 0.08);
+  --content-width: 44rem; --page-width: 72rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: var(--am-ink);
+    --color-surface: #262A31;
+    --color-text: var(--am-mist);
+    --color-text-muted: var(--am-grey);
+    --color-link: var(--am-mist);
+    --color-border: #343943;
+    --color-code-bg: #111317;
+  }
+}

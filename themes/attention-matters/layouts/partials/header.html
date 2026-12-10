@@ -1,0 +1,6 @@
+<header>
+  <a class="brand" href="/">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
+  {{- with site.Menus.main }}
+  <nav>{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
+  {{- end }}
+</header>

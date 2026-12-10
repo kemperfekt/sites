@@ -1,0 +1,4 @@
+<footer>
+  <span class="stance">{{ site.Params.stance }}</span>
+  <span>{{ range $i, $l := site.Params.legal }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</span>
+</footer>
