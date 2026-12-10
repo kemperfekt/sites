@@ -24,28 +24,28 @@ legal = [
 name = "FrühLux"
 tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
-url = "https://fruehlux.de/"
+url = "https://github.com/kemperfekt/fruehlux"
 text = "My own Kubernetes platform, built from code. Everything else runs on it."
 
 [[params.projects]]
 name = "Klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
-url = "https://klarflux.de/"
+url = "https://github.com/kemperfekt/klarflux"
 text = "AI-assisted job search that explains its judgement. The human decides."
 
 [[params.projects]]
 name = "Halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
-url = "https://halokline.de/"
+url = "https://github.com/kemperfekt/halokline"
 text = "A lab for local language models: run, adapt and evaluate them on my own hardware."
 
 [[params.projects]]
 name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
-url = "https://wuffchat.de/"
+url = "https://github.com/kemperfekt/dogbot"
 text = "Balu explains what your dog is trying to tell you, from the dog's point of view."
 
 [[menus.main]]
