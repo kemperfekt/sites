@@ -42,7 +42,7 @@ jobs:
       - name: Smoke test (non-root, read-only, every site by host name)
         run: |
           docker run -d --name sites --read-only --tmpfs /tmp:size=16m \
-            --user 101:101 --memory 64m -p 8080:8080 sites:ci
+            --user 10101:10101 --memory 64m -p 8080:8080 sites:ci
           for i in $(seq 1 20); do
             if curl -fsS http://localhost:8080/healthz; then break; fi
             sleep 1
