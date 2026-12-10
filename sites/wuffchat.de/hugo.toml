@@ -1,0 +1,64 @@
+baseURL = "https://wuffchat.de/"
+title = "WuffChat"
+languageCode = "en"
+theme = "attention-matters"
+themesDir = "../../themes"
+# Only the project page; journal posts are listed here but rendered on
+# attentionmatters.dev (ADR-0022 in kemperfekt/dogbot).
+disableKinds = ["RSS", "sitemap", "taxonomy", "term"]
+enableRobotsTXT = false
+
+[params]
+mark = "wuffchat"
+description = "WuffChat explains what your dog is trying to tell you, from the dog's point of view."
+stance = ""
+# Project page: the journal posts with this project, linked to the umbrella site.
+project = "WuffChat"
+umbrella = "https://attentionmatters.dev/"
+legal = [
+  { name = "Impressum", url = "https://attentionmatters.dev/impressum/" },
+  { name = "Datenschutz", url = "https://attentionmatters.dev/datenschutz/" },
+  { name = "Imprint (EN)", url = "https://attentionmatters.dev/en/imprint/" },
+  { name = "Privacy (EN)", url = "https://attentionmatters.dev/en/privacy/" },
+]
+
+# The chat runs in the DogBot application behind the platform login
+# (ADR-0023 in kemperfekt/fruehlux).
+[params.cta]
+label = "Start chatting"
+url = "https://app.wuffchat.de/"
+note = "Sign-in required"
+
+[params.repo]
+url = "https://github.com/kemperfekt/dogbot"
+name = "kemperfekt/dogbot"
+stack = ["AI agent", "OpenAI API", "Evaluation"]
+
+[[menus.main]]
+name = "Story"
+url = "/#story"
+weight = 1
+[[menus.main]]
+name = "Journal"
+url = "/#journal"
+weight = 2
+
+# The journal lives in the attentionmatters.dev site; mount it so this page
+# can list the posts, but do not render them here.
+[[module.mounts]]
+source = "content"
+target = "content"
+[[module.mounts]]
+source = "../attentionmatters.dev/content/journal"
+target = "content/journal"
+
+[[cascade]]
+[cascade.build]
+render = "never"
+list = "always"
+publishResources = false
+[cascade.target]
+path = "{/journal,/journal/**}"
+
+[markup.goldmark.renderer]
+unsafe = false
