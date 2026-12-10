@@ -1,6 +1,6 @@
 ---
-title: "Attention matters."
-lead: "What we pay attention to, grows. With AI, that is no longer a metaphor. It grows wherever we point it, faster than most of us can follow. So the question is no longer whether to use it, but how to use it to real effect and carry the responsibility for what it does."
+title: "What we pay attention to, grows."
+lead: "With AI, that is no longer a metaphor. It grows wherever we point it, faster than most of us can follow. So the question is no longer whether to use it, but how to use it to real effect and carry the responsibility for what it does."
 lab: "Attention Matters is my lab for this. Here I build software to enterprise standards, to keep pace with how fast the field moves and to find ways of learning what I need without falling behind."
 storyLabel: "Why a lab?"
 story:
