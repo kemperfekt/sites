@@ -8,7 +8,7 @@ Static landing pages for the Attention Matters brand family (ADR-0019 in kemperf
 
 ## Hard rules
 
-1. **No secrets and no personal data beyond what the owner approved for the pages.** Personal details (full name, address) appear only on the imprint, from the approved legal texts in kemperfekt/Attention-Matters (`docs/legal/`).
+1. **No secrets and no personal data beyond what the owner approved for the pages.** The owner approved his full name for the pages (no photo); address and phone number appear only on the imprint, from the approved legal texts in kemperfekt/Attention-Matters (`docs/legal/`).
 2. **No external requests from the pages.** No third-party scripts, fonts, analytics, embeds or cookies; fonts are self-hosted. `tools/check_sites.py` enforces it.
 3. **Design comes from the design system** in kemperfekt/Attention-Matters (`docs/brand/`). Change tokens and marks there first, then copy them here.
 4. **No tool attribution.** Do not add co-author trailers, session links or "generated with" footers to commits, pull requests, issues, comments or files. Tools are named once, in the README.
