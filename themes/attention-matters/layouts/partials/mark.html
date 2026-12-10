@@ -1,0 +1,1 @@
+{{- with resources.Get (printf "marks/%s.svg" .) -}}{{ .Content | safeHTML }}{{- else -}}{{ errorf "mark %q not found" . }}{{- end -}}

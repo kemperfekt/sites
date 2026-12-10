@@ -1,0 +1,57 @@
+baseURL = "https://attentionmatters.dev/"
+title = "Attention Matters"
+languageCode = "en"
+theme = "attention-matters"
+themesDir = "../../themes"
+disableKinds = ["taxonomy", "term", "RSS", "sitemap"]
+enableRobotsTXT = false
+
+[params]
+mark = "attention-matters"
+description = "Attention matters. AI systems that work in production, not just in demos."
+# Wording of the stance line is still open (separate session).
+stance = "[Stance line, wording to be decided]"
+legal = [
+  { name = "Imprint", url = "/imprint/" },
+  { name = "Privacy", url = "/privacy/" },
+]
+
+[[params.projects]]
+name = "FrühLux"
+mark = "fruehlux"
+url = "https://fruehlux.de/"
+text = "My own Kubernetes platform, built from code. Everything else runs on it."
+
+[[params.projects]]
+name = "Klarflux"
+mark = "klarflux"
+url = "https://klarflux.de/"
+text = "AI-assisted job search that explains its judgement. The human decides."
+
+[[params.projects]]
+name = "Halokline"
+mark = "halokline"
+url = "https://halokline.de/"
+text = "A lab for local language models: run, adapt and evaluate them on my own hardware."
+
+[[params.projects]]
+name = "WuffChat"
+mark = "wuffchat"
+url = "https://wuffchat.de/"
+text = "Balu explains what your dog is trying to tell you, from the dog's point of view."
+
+[[menus.main]]
+name = "Projects"
+url = "/#projects"
+weight = 1
+[[menus.main]]
+name = "Journal"
+url = "/#journal"
+weight = 2
+[[menus.main]]
+name = "About"
+url = "/#about"
+weight = 3
+
+[markup.goldmark.renderer]
+unsafe = false

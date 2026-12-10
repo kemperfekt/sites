@@ -1,0 +1,83 @@
+name: Image
+
+# Container image (ADR-0019 in kemperfekt/fruehlux): every pull request builds
+# the image and smoke-tests it as fruehlux runs it (non-root, read-only root
+# file system, every site by host name). Every push to main also publishes it
+# to ghcr.io/kemperfekt/sites with two immutable tags:
+# sha-<commit> and main-<YYYYMMDDHHMMSS>-<short sha>, the timestamp being the
+# commit time in UTC. A tag that already exists is never overwritten. The
+# package is public. Uses the
+# Docker CLI of the runner only; no third-party actions besides checkout.
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: image-${{ github.ref }}
+  cancel-in-progress: false
+
+jobs:
+  image:
+    name: Image
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: read
+      packages: write
+    env:
+      IMAGE: ghcr.io/${{ github.repository }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Build
+        run: docker build --pull -t sites:ci .
+
+      - name: Smoke test (non-root, read-only, every site by host name)
+        run: |
+          docker run -d --name sites --read-only --tmpfs /tmp:size=16m \
+            --user 101:101 --memory 64m -p 8080:8080 sites:ci
+          for i in $(seq 1 20); do
+            if curl -fsS http://localhost:8080/healthz; then break; fi
+            sleep 1
+          done
+          curl -fsS http://localhost:8080/healthz
+          for dir in sites/*/; do
+            host=$(basename "$dir")
+            curl -fsS -o /dev/null -H "Host: $host" http://localhost:8080/
+            curl -fsS -o /dev/null -H "Host: $host" http://localhost:8080/css/tokens.css
+            echo "$host ok"
+          done
+          status=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: unknown.example' http://localhost:8080/)
+          test "$status" = 404
+          curl -fsSI -H "Host: $(basename "$(ls -d sites/*/ | head -1)")" http://localhost:8080/ \
+            | grep -i '^content-security-policy:'
+          docker stats --no-stream --format 'Memory: {{.MemUsage}}' sites
+          docker rm -f sites
+
+      - name: Publish
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+          SHA: ${{ github.sha }}
+        run: |
+          stamp=$(TZ=UTC git log -1 --format=%cd --date=format-local:%Y%m%d%H%M%S "$SHA")
+          tags="sha-$SHA main-$stamp-${SHA::7}"
+          echo "$TOKEN" | docker login ghcr.io -u "$ACTOR" --password-stdin
+          for tag in $tags; do
+            if docker manifest inspect "$IMAGE:$tag" >/dev/null 2>&1; then
+              echo "::notice title=Image::$IMAGE:$tag exists, not overwritten"
+              continue
+            fi
+            docker tag sites:ci "$IMAGE:$tag"
+            docker push -q "$IMAGE:$tag"
+            echo "::notice title=Image::pushed $IMAGE:$tag"
+          done
+          docker logout ghcr.io

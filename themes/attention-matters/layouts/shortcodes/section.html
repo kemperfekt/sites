@@ -1,0 +1,5 @@
+<section id="{{ .Get "id" }}">
+  <h2>{{ .Get "title" }}</h2>
+  {{ with .Inner }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end }}
+  {{ if eq (.Get "projects") "true" }}{{ partial "projects.html" . }}{{ end }}
+</section>
