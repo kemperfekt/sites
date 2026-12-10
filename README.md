@@ -4,11 +4,14 @@ Landing pages of the Attention Matters brand family, built with [Hugo](https://g
 
 | Domain | Folder | State |
 | --- | --- | --- |
-| attentionmatters.dev | `sites/attentionmatters.dev/` | Draft, not live; also hosts the legal texts for all domains |
-| klarflux.de | – | Planned |
-| halokline.de | – | Planned |
+| attentionmatters.dev | `sites/attentionmatters.dev/` | Live; homepage and journal, also hosts the legal texts for all domains |
+| fruehlux.de | `sites/fruehlux.de/` | Project page |
+| klarflux.de | `sites/klarflux.de/` | Project page |
+| halokline.de | `sites/halokline.de/` | Project page |
 
-`fruehlux.de` stays in the fruehlux repository; `wuffchat.de` is served by the DogBot project.
+`wuffchat.de` is served by the DogBot project.
+
+A project page sets `project` in its `hugo.toml`. It lists the journal posts of that project from `sites/attentionmatters.dev/content/journal/` (mounted, not rendered) and links them to attentionmatters.dev; its legal links point there too.
 
 ## Layout
 
