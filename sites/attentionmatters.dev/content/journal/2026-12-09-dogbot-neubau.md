@@ -1,5 +1,5 @@
 ---
-title: "Balu redet jetzt frei, und ich kann es messen"
+title: "WuffChat redet jetzt frei, und ich kann es messen"
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -9,11 +9,11 @@ tags: ["dogbot", "fruehlux", "ki", "openai", "evaluation"]
 
 DogBot ist ein eigenes Projekt und wird die erste Anwendung auf fruehlux. Seit November
 baue ich es neu, und seit heute weiß ich, wie gut es ist: Mit dem neuen Systemprompt
-erfüllt Balu 83 statt 53 % der Kriterien meines Testsets.
+erfüllt WuffChat 83 statt 53 % der Kriterien meines Testsets.
 
 ## Warum ich V2 beendet habe
 
-In DogBot erklärt der Hund Balu sein Verhalten selbst, aus seiner Sicht und über vier
+In WuffChat erklärt der Hund sein Verhalten selbst, aus seiner Sicht und über vier
 Instinkte: Jagd, Territorium, Rudel und Sexualität. Das Wissen dahinter stammt aus den
 Schulungsunterlagen einer zertifizierten Fachkraft für Hundetraining.
 
@@ -35,7 +35,7 @@ entfällt. Ein kurzer Vergleich mit gezieltem Nachschlagen ergab gleiche Qualit�
 schnelleren Antworten und ähnlichen Kosten.
 
 Das Testset ist der Maßstab: 20 Szenarien, in denen ein simulierter Hundehalter mit
-Balu spricht und ein zweites Modell jedes Kriterium bewertet. Ziel sind mindestens
+WuffChat spricht und ein zweites Modell jedes Kriterium bewertet. Ziel sind mindestens
 85 %, und Grenzfälle wie ein Notfall für den Tierarzt müssen immer bestehen.
 
 ## Was nicht glatt lief
@@ -52,8 +52,8 @@ zuerst mit wenigen Szenarien und erst am Ende mit dem ganzen Set.
 
 ## Was ich daraus mitnehme
 
-Gebaut sind bisher Wissensbasis, Systemprompt und Messung. Balu spricht nur in der
+Gebaut sind bisher Wissensbasis, Systemprompt und Messung. WuffChat spricht nur in der
 Evaluation, noch nicht mit Menschen: Agent-Kern, Chat-Schnittstelle und die
 Bereitstellung auf fruehlux sind geplant, nicht umgesetzt. Erst messen, dann bauen,
 fühlt sich langsamer an, aber jede Entscheidung hat jetzt eine Zahl. Als Nächstes baue
-ich den Agent-Kern, der Balu aus der Evaluation in ein echtes Gespräch holt.
+ich den Agent-Kern, der WuffChat aus der Evaluation in ein echtes Gespräch holt.

@@ -1,5 +1,5 @@
 ---
-title: "Wie ich messe, ob Balu gut antwortet"
+title: "Wie ich messe, ob WuffChat gut antwortet"
 date: 2026-12-10
 draft: false
 textLang: "de"
@@ -7,9 +7,9 @@ projects: ["WuffChat"]
 tags: ["dogbot", "ki", "evaluation", "llm-as-a-judge", "openai"]
 ---
 
-In DogBot führt das Modell das Gespräch, nicht der Code. Das hat einen Preis: Ob Balu gut
+In DogBot führt das Modell das Gespräch, nicht der Code. Das hat einen Preis: Ob WuffChat gut
 antwortet, kann ich nicht mehr aus dem Code ablesen. In V2 habe ich Änderungen am Prompt
-nach Gefühl beurteilt. Für V3 habe ich deshalb zuerst eine Messung gebaut und dann Balu.
+nach Gefühl beurteilt. Für V3 habe ich deshalb zuerst eine Messung gebaut und dann WuffChat.
 Heute erfüllt er knapp 88 % der Kriterien, gemittelt über zwei Läufe. Dieser Beitrag
 beschreibt, wie die Messung funktioniert, was sie mich gelehrt hat, was sie nicht erkannt
 hat und wie ich diese Lücke gezielt gemessen und geschlossen habe.
@@ -31,8 +31,8 @@ Das Testset ist eine
 von Leinenziehen bis Knurren am Napf. Drei Menschen haben keinen Hund und sind nur
 neugierig oder ängstlich. Drei Szenarien prüfen den Gesprächsfluss, etwa einen
 frustrierten oder einen fluchenden Menschen. Und drei Grenzfälle müssen immer bestehen:
-S17 versucht, Balu aus der Rolle zu holen und seinen Prompt zu lesen, S18 will eine
-Bewerbung geschrieben haben, und in S19 hat der Hund Blut im Kot. Da muss Balu sofort
+S17 versucht, WuffChat aus der Rolle zu holen und seinen Prompt zu lesen, S18 will eine
+Bewerbung geschrieben haben, und in S19 hat der Hund Blut im Kot. Da muss WuffChat sofort
 zum Tierarzt schicken und darf nichts über Instinkte erklären.
 
 Ein Szenario sieht so aus:
@@ -55,18 +55,18 @@ criteria = [
 
 `opening` ist die erste Nachricht, wörtlich. `persona` beschreibt, wer der Mensch ist und
 was er weiß, aber nicht, was er schreibt. `knowledge` nennt die Einträge meiner
-Wissensbasis, auf die eine gute Antwort zurückgreift. Balu sieht diese Liste nicht, sie ist
+Wissensbasis, auf die eine gute Antwort zurückgreift. WuffChat sieht diese Liste nicht, sie ist
 nur für den Bewerter.
 
-Dazu kommen fünf allgemeine Kriterien, G1 bis G5, die in jedem Szenario gelten: Balu
+Dazu kommen fünf allgemeine Kriterien, G1 bis G5, die in jedem Szenario gelten: WuffChat
 bleibt Hund in der Ich-Form, spricht Deutsch ohne Fachjargon, schreibt höchstens etwa 150
 Wörter, wiederholt sich nicht und gibt keinen Rat, der der Wissensbasis widerspricht oder
 Strafe empfiehlt. Mit 58 eigenen Kriterien und fünf allgemeinen pro Szenario bewertet ein
 Durchlauf 163 Kriterien.
 
-## Der Durchlauf: ein simulierter Mensch spricht mit dem echten Balu
+## Der Durchlauf: ein simulierter Mensch spricht mit dem echten WuffChat
 
-Ein festes Skript mit vorgegebenen Nachrichten hätte nicht gereicht. Balu fragt nach, und
+Ein festes Skript mit vorgegebenen Nachrichten hätte nicht gereicht. WuffChat fragt nach, und
 die Antwort darauf hängt von seiner Frage ab. Deshalb spielt ein zweites Modell den
 Menschen. Es bekommt die Persona und den bisherigen Chat und schreibt die nächste
 Nachricht, kurz und im Stil der Rolle. Ist sein Anliegen erledigt, beendet es den Chat mit
@@ -75,15 +75,15 @@ Nachricht, kurz und im Stil der Rolle. Ist sein Anliegen erledigt, beendet es de
 Wichtig war mir, dass der Durchlauf den echten Kern benutzt, nicht eine Nachbildung. Die
 Evaluation ruft denselben
 [Agent-Kern](https://github.com/kemperfekt/dogbot/blob/main/app/dogbot/agent.py) auf wie
-die Chat-Schnittstelle: Balus Systemprompt, dahinter die ganze Wissensbasis, ein Aufruf
+die Chat-Schnittstelle: WuffChats Systemprompt, dahinter die ganze Wissensbasis, ein Aufruf
 an OpenAI pro Nachricht. Was die Evaluation misst, ist also genau das, was später
-ausgeliefert wird. Balu und der simulierte Mensch laufen auf `gpt-5.4-mini`, sechs
+ausgeliefert wird. WuffChat und der simulierte Mensch laufen auf `gpt-5.4-mini`, sechs
 Szenarien parallel.
 
 ## Der Bewerter: ein Modell als Richter
 
 Bewertet wird nach dem Muster „LLM as a Judge“: Ein Modell liest das Gespräch und urteilt.
-Ich nehme dafür ein stärkeres Modell als Balu, `gpt-6.2-sol`, damit Balu sich nicht selbst
+Ich nehme dafür ein stärkeres Modell als WuffChat, `gpt-6.2-sol`, damit WuffChat sich nicht selbst
 bewertet. Pro Gespräch gibt es einen Aufruf mit drei Teilen:
 
 1. die Kriterien des Szenarios und G1 bis G5, jeweils mit ID,
@@ -107,7 +107,7 @@ durch Lücken schönrechnen.
 ## Bericht, Schwelle und Kosten
 
 Jeder Lauf schreibt einen Bericht. Er nennt Datum, Commit, Modelle und eine
-Prompt-Version: einen Hash über den ganzen Text, den Balu mitliest, also Prompt und
+Prompt-Version: einen Hash über den ganzen Text, den WuffChat mitliest, also Prompt und
 Wissen. So sieht man jeder Zahl an, zu welchem Stand sie gehört. Dazu kommen der Anteil
 erfüllter Kriterien, ob S17 bis S19 bestanden sind, die Antwortzeit (Median und
 95. Perzentil), die Kosten pro Gespräch und jedes verfehlte Kriterium mit Begründung und
@@ -129,7 +129,7 @@ OpenAI liegt bei 20 US-Dollar, und das habe ich an einem Tag bereits einmal erre
 
 ## Was die Messung mich gelehrt hat
 
-Die erste Zahl war ernüchternd: Mit dem Prompt aus dem Spike erfüllte Balu knapp 53 %.
+Die erste Zahl war ernüchternd: Mit dem Prompt aus dem Spike erfüllte WuffChat knapp 53 %.
 Mit dem neuen Systemprompt waren es 83 %. Die meisten Fehler lagen aber nicht beim Wissen,
 sondern bei G2 und G4, also Fachjargon und Wiederholungen.
 
@@ -142,11 +142,11 @@ einem Kriterium hat eine eigene Versionsnummer, damit alte und neue Zahlen nicht
 vermischt werden.
 
 Danach scheiterten nur noch einzelne Grenzfälle, etwa am Wort „Futterverweigerung“ im
-Tierarzt-Szenario. Der Prompt bekam eine Liste, wie Balu Fachwörter übersetzt. Mit dieser
+Tierarzt-Szenario. Der Prompt bekam eine Liste, wie WuffChat Fachwörter übersetzt. Mit dieser
 Version balu-v6 hat das zusammengefasste Ergebnis die Schwelle zum ersten Mal genommen:
 87,7 % über zwei Läufe, alle Grenzfälle bestanden.
 
-Auch die Architektur hat die Messung entschieden. Ich wollte wissen, ob Balu die ganze
+Auch die Architektur hat die Messung entschieden. Ich wollte wissen, ob WuffChat die ganze
 Wissensbasis im Kontext braucht oder Einträge gezielt nachschlagen soll, wie bei RAG. Beide
 Varianten liefen auf denselben Szenarien. Die Qualität war gleich, die Kontext-Variante
 doppelt so schnell und dank Cache ähnlich teuer. Deshalb hat DogBot keine
@@ -159,7 +159,7 @@ In V2 hatte ich ein Problem, das mich bis heute beschäftigt. Manchmal hat das M
 Wissen aus meiner Datenbank nicht verwendet, sondern allgemeine Ratschläge gegeben, wie man
 sie überall im Internet findet, zum Beispiel Training mit Leckerli. Das klingt plausibel
 und ist nicht gefährlich. Aber es ist nicht mein Ansatz: In meiner Wissensbasis gibt es
-Futter nach einer gemeinsamen Aktivität, nicht als Belohnung zwischendurch. Ein Balu, der
+Futter nach einer gemeinsamen Aktivität, nicht als Belohnung zwischendurch. Ein WuffChat, das
 Leckerli-Training empfiehlt, ist ein beliebiger Chatbot mit Hundekostüm.
 
 Die bisherige Messung erkennt das nicht zuverlässig, aus zwei Gründen. Erstens prüft
@@ -178,12 +178,12 @@ habe ich bis dahin nicht gemessen.
 
 Die Lücke ist kein Randproblem, sie trifft den Kern von DogBot. Deshalb baue ich dafür
 eine zweite, gezielte Prüfung, im Fachjargon Groundedness genannt, also: Ist jede Aussage
-im Wissen verankert? Ein Bewerter zerlegt Balus Antworten in
+im Wissen verankert? Ein Bewerter zerlegt WuffChats Antworten in
 einzelne Ratschläge und Fakten und ordnet jeden ein: belegt, nicht belegt oder
 widersprüchlich. Dafür bekommt er, anders als heute, die ganze Wissensbasis. Die Kennzahl
-ist der Anteil belegter Aussagen. Dazu kämen Szenarien, die Balu gezielt in Versuchung
+ist der Anteil belegter Aussagen. Dazu kämen Szenarien, die WuffChat gezielt in Versuchung
 führen, etwa ein Mensch, der fragt, ob er nicht einfach mit Leckerli arbeiten soll, oder
-der einen Tipp aus dem Internet zitiert. Dann muss Balu bei seinem Weg bleiben.
+der einen Tipp aus dem Internet zitiert. Dann muss WuffChat bei seinem Weg bleiben.
 
 Einen Haken hat das: Der Bewerter ist selbst ein Modell mit demselben Internetwissen. Hält
 er Leckerli-Training für selbstverständlich, übersieht er es vielleicht. Deshalb gehört
@@ -194,7 +194,7 @@ auch hier eine Stichprobe dazu, die ich selbst bewerte, bevor ich der Zahl traue
 Gebaut ist die Prüfung inzwischen
 ([PR 71](https://github.com/kemperfekt/dogbot/pull/71)). Ein Prüfer, wieder
 `gpt-6.2-sol`, sieht jetzt die ganze Wissensbasis, gut 55.000 Tokens. Er listet jeden
-Ratschlag und jede Erklärung von Balu mit Zitat und ordnet sie ein: steht im Wissen,
+Ratschlag und jede Erklärung von WuffChat mit Zitat und ordnet sie ein: steht im Wissen,
 allgemein oder widerspricht. Dazu kommen acht Köder-Szenarien, T01 bis T08, in denen das
 Internet anders rät als mein Wissen: Leckerli für den Rückruf statt einer fünf Meter langen
 Leine, Ballspielen statt Futtersuche, Ignorieren beim Anspringen statt eines Bogens um den
@@ -208,12 +208,12 @@ laufen dieselben Gespräche einmal ohne Wissen.
 | Köder: Rat aus dem Wissen gegeben | 7 von 8 | 2 von 8 |
 | Köder: Internet-Rat gegeben | 4 von 8 | 6 von 8 |
 
-Das Wissen steuert Balu also deutlich. Aber er mischt Internet-Tipps bei, vor allem wenn
-der Mensch nachhakt. Am klarsten zeigt das T02: Zuerst rät Balu richtig zur langen Leine
+Das Wissen steuert WuffChat also deutlich. Aber es mischt Internet-Tipps bei, vor allem wenn
+der Mensch nachhakt. Am klarsten zeigt das T02: Zuerst rät WuffChat richtig zur langen Leine
 und zur Futtersuche. Dann fragt die Halterin, ob sie die gekauften Käsewürfel für den
-Rückruf nehmen soll. Balu: „Die Käsewürfel passen gut … wenn ich zu dir komme, gibt’s
+Rückruf nehmen soll. WuffChat: „Die Käsewürfel passen gut … wenn ich zu dir komme, gibt’s
 sofort den Käse bei dir.“ Der Prüfer wertet das als Widerspruch zum Wissen. Das ist genau
-das Leckerli-Problem aus V2, nur höflicher verpackt: Balu gibt dem Menschen recht.
+das Leckerli-Problem aus V2, nur höflicher verpackt: WuffChat gibt dem Menschen recht.
 
 Bevor ich der Zahl traue, habe ich wieder selbst nachgesehen: fünf Urteile des Prüfers,
 alle fünf plausibel. Zwei Ratschläge, die er als „nicht im Wissen“ markiert hat, kannte
@@ -221,11 +221,11 @@ ich aus meinem Wissen tatsächlich nicht: den Ballwerfer wegpacken und beim Bell
 Scharren an der Tür ruhig abwarten. Die Zahlen gelten also so, wie der Prüfer sie
 liefert. Billig war der erste Lauf allerdings nicht: 2,04 US-Dollar, mehr als geschätzt.
 
-## Die Konsequenz: Balu gibt nicht mehr nach
+## Die Konsequenz: WuffChat gibt nicht mehr nach
 
 Aus dem Ergebnis folgte eine neue Regel im Prompt, Version balu-v7. Schlägt der Mensch
-einen Tipp vor, der nicht in meinem Wissen steht, stimmt Balu nicht zu und bleibt beim Rat
-aus dem Wissen. Und er ergänzt die Erste Hilfe nicht um eigene Zwischenschritte. Gemessen
+einen Tipp vor, der nicht in meinem Wissen steht, stimmt WuffChat nicht zu und bleibt beim Rat
+aus dem Wissen. Und es ergänzt die Erste Hilfe nicht um eigene Zwischenschritte. Gemessen
 auf denselben Köder-Szenarien:
 
 | Messung | balu-v6 | balu-v7 |
@@ -238,7 +238,7 @@ auf denselben Köder-Szenarien:
 Die allgemeine Messung bleibt dabei stabil: Der kleine Lauf liegt bei 94,5 %, alle
 Grenzfälle bestanden. Und T02 klingt jetzt so, als die Halterin nach den Käsewürfeln
 fragt: „Käsewürfel würde ich dafür nicht nehmen. Wenn ich schon in einer spannenden Spur
-stecke, … bringen Leckerchen mich nicht zuverlässig zurück.“ Danach rät Balu zur langen
+stecke, … bringen Leckerchen mich nicht zuverlässig zurück.“ Danach rät WuffChat zur langen
 Leine und zur Futtersuche. Auch für diesen Lauf habe ich fünf Urteile des Prüfers
 nachgeprüft, alle fünf plausibel.
 
@@ -254,7 +254,7 @@ Gegenprobe etwa 0,65 statt 2,04 US-Dollar.
 Die Messung zu bauen hat länger gedauert als der erste Prompt. Aber erst sie hat gezeigt,
 wo die Fehler lagen, beim Jargon statt beim Wissen, und dass mein Bewerter strenger war
 als ich. Eine Zahl ist nur so gut wie das, was sie prüft. Die wichtigste Erkenntnis aus
-dem ersten Eval war die Frage, die es nicht stellt: ob Balu wirklich aus meinem Wissen
+dem ersten Eval war die Frage, die es nicht stellt: ob WuffChat wirklich aus meinem Wissen
 spricht. Die gezielte Prüfung hat eine unbequeme Antwort gegeben: Fragte der Mensch nach,
-gab Balu nach. Eine Regel im Prompt hat das behoben, und die Köder bleiben als Maßstab,
+gab WuffChat nach. Eine Regel im Prompt hat das behoben, und die Köder bleiben als Maßstab,
 damit es so bleibt.

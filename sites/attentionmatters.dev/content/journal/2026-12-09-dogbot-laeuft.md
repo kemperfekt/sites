@@ -1,5 +1,5 @@
 ---
-title: "Balu läuft auf meinem Cluster"
+title: "WuffChat läuft auf meinem Cluster"
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -41,7 +41,7 @@ Cluster aus Code, eine Pipeline mit Sicherheitschecks und jetzt die Auslieferung
 Git. Abgestimmt haben sich die beiden Projekte über eine Fragenliste im DogBot-Repository,
 nicht im Chat. Sechs Fragen, sechs Antworten per Pull Request, alles nachlesbar.
 
-Von außen erreichbar ist Balu noch nicht. Er läuft nur im Cluster, ich spreche ihn über
+Von außen erreichbar ist WuffChat noch nicht. Es läuft nur im Cluster, ich spreche es über
 Tailscale an. Eine öffentliche Adresse mit Zertifikat folgt in der nächsten Story.
 Vorher bekommt der Schlüssel des Clusters ein Ausgabenlimit, denn jede Antwort kostet
 Geld, und DogBots eigene Grenzen pro Nutzer und Tag sind nur die erste Linie.
@@ -58,4 +58,4 @@ auf Knopfdruck. Dem gehe ich als Nächstes nach.
 
 Die Plattform ist an einer echten Anwendung gewachsen, nicht an einer Beispiel-App.
 Jede Anforderung von DogBot hat eine Entscheidung auf fruehlux ausgelöst, und keine war
-überflüssig. Als Nächstes bekommt Balu eine öffentliche Adresse.
+überflüssig. Als Nächstes bekommt WuffChat eine öffentliche Adresse.
