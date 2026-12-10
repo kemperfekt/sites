@@ -6,8 +6,9 @@ storyLabel: "Why a lab?"
 story:
   - "With AI, the resources at hand are, in theory, unlimited: as many hands and as much knowledge as we can afford. The constraint has moved. It is no longer who works for us, but what we understand well enough to delegate. With the right knowledge, we can choose our role freely, from developer to running a whole company. And the knowledge grows where we put our attention."
 contact:
-  - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de" }
-  - { label: "+49 171 3022065", url: "tel:+491713022065" }
+  - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
+  - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
+  - { label: "github.com/kemperfekt", url: "https://github.com/kemperfekt", icon: "github" }
 about:
   - "I'm Philipp Kemper. For years I've translated between technology, business and users in B2B and cloud software. Now I build the bridges myself, with AI agents as my team."
 ---

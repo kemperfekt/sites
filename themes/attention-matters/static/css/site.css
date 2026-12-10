@@ -74,3 +74,5 @@ footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; f
 .hero h1 { font-size: clamp(2rem, 4.2vw, 2.75rem); }
 .contact { list-style: none; padding: 0; margin: var(--space-4) 0 0; font-family: var(--font-code); font-size: var(--text-sm); }
 .contact li + li { margin-top: var(--space-2); }
+.contact a { display: inline-flex; align-items: center; gap: var(--space-2); }
+.contact .icon { flex: none; }
