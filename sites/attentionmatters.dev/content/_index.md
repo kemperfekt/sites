@@ -9,6 +9,7 @@ contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
   - { label: "github.com/kemperfekt", url: "https://github.com/kemperfekt", icon: "github" }
+  - { label: "linkedin.com/in/philippkemper", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
   - "I'm Philipp Kemper. For years I've translated between technology, business and users in B2B and cloud software. Now I build the bridges myself, with AI agents as my team."
 ---
