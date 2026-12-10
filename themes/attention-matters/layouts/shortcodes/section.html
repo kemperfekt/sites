@@ -2,4 +2,5 @@
   <h2>{{ .Get "title" }}</h2>
   {{ with .Inner }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end }}
   {{ if eq (.Get "projects") "true" }}{{ partial "projects.html" . }}{{ end }}
+  {{ with .Get "posts" }}{{ partial "latest-posts.html" (int .) }}{{ end }}
 </section>

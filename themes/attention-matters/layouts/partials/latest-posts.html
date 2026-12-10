@@ -1,0 +1,9 @@
+{{- /* Compact teasers for the home page: mark, title, date. */ -}}
+{{- with where site.RegularPages "Section" "journal" -}}
+<ul class="teasers">
+  {{- range first $ .ByDate.Reverse }}
+  <li lang="{{ .Params.textLang | default "en" }}">{{ partial "post-mark.html" . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
+  {{- end }}
+</ul>
+<p class="more"><a href="/journal/">All posts</a></p>
+{{- end -}}

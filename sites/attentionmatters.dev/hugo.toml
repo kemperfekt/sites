@@ -3,8 +3,13 @@ title = "Attention Matters"
 languageCode = "en"
 theme = "attention-matters"
 themesDir = "../../themes"
-disableKinds = ["taxonomy", "term", "RSS", "sitemap", "section"]
+disableKinds = ["RSS", "sitemap"]
 enableRobotsTXT = false
+capitalizeListTitles = false
+pluralizeListTitles = false
+
+[taxonomies]
+project = "projects"
 
 [params]
 mark = "attention-matters"
@@ -46,12 +51,16 @@ name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
 url = "https://github.com/kemperfekt/dogbot"
-text = "Balu explains what your dog is trying to tell you, from the dog's point of view."
+text = "WuffChat explains what your dog is trying to tell you, from the dog's point of view."
 
 [[menus.main]]
 name = "Projects"
 url = "/#projects"
 weight = 1
+[[menus.main]]
+name = "Journal"
+url = "/journal/"
+weight = 2
 [[menus.main]]
 name = "About"
 url = "/#about"
@@ -59,5 +68,8 @@ weight = 3
 
 [markup.goldmark.renderer]
 unsafe = false
-# Keeps line breaks in addresses on the legal pages.
-hardWraps = true
+hardWraps = false
+
+[markup.highlight]
+# Classes instead of style attributes, which the Content-Security-Policy blocks.
+noClasses = false

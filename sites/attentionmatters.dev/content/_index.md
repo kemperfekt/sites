@@ -16,4 +16,6 @@ about:
 
 {{< section id="projects" title="Projects" projects="true" />}}
 
-
+{{< section id="journal" title="Journal" posts="3" >}}
+A personal journey from coding C at uni to AI architecture. Notes on what I build, what I learn and what went wrong. The posts are in German.
+{{< /section >}}
