@@ -65,3 +65,9 @@ footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; f
   header { flex-wrap: wrap; gap: var(--space-3); }
   nav a:first-child { margin-left: 0; }
 }
+/* Umbrella brand: no accent colour of its own; the bridge gradient carries the project colours */
+:root { --am-bridge: linear-gradient(135deg, var(--am-yellow), var(--am-cyan) 35%, var(--am-violet) 70%, var(--am-teal)); }
+[data-brand="attention-matters"] { --brand-accent: var(--am-grey); --brand-gradient: var(--am-bridge); }
+.hero h1::after { background: var(--brand-gradient, var(--brand-accent)); }
+.about-card { border-top: 0; position: relative; overflow: hidden; }
+.about-card::before { content: ''; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--brand-gradient, var(--brand-accent)); }
