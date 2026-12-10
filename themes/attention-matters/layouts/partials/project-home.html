@@ -1,0 +1,40 @@
+{{- /* Home of a project site: mark, name, outcome; repository card; story; journal. */ -}}
+<div class="hero-grid">
+  <div class="hero project-hero">
+    <div class="project-title">{{ partial "mark.html" site.Params.mark }}<h1>{{ .Title }}</h1></div>
+    {{ with .Params.outcome }}<p class="lead">{{ . }}</p>{{ end }}
+  </div>
+  {{ with site.Params.repo }}
+  <aside class="about-card repo-card" id="repository">
+    <h2>Repository</h2>
+    <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
+    <dl>
+      {{ with .since }}<dt>Since</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .status }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}
+    </dl>
+    {{ with .stack }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
+  </aside>
+  {{ end }}
+</div>
+{{ with .Params.story }}
+<section id="story">
+  <h2>Story</h2>
+  <ol class="story-steps">
+    {{ range . }}<li><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
+  </ol>
+</section>
+{{ end }}
+{{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice site.Params.project) }}
+<section id="journal">
+  <h2>Journal</h2>
+  {{ with $posts }}
+  <ul class="teasers">
+    {{- range first 5 .ByDate.Reverse }}
+    <li lang="{{ .Params.textLang | default "en" }}"><a href="{{ site.Params.umbrella }}journal/{{ .File.ContentBaseName }}/">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
+    {{- end }}
+  </ul>
+  <p class="more"><a href="{{ site.Params.umbrella }}projects/{{ lower site.Params.project }}/">All {{ site.Params.project }} posts in the journal</a></p>
+  {{ else }}
+  <p class="muted">No posts yet.</p>
+  {{ end }}
+</section>
