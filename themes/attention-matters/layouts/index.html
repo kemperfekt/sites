@@ -16,6 +16,7 @@
   <aside class="about-card" id="about">
     <h2>About</h2>
     {{ range . }}<p>{{ . }}</p>{{ end }}
+    {{ with $.Params.contact }}<ul class="contact">{{ range . }}<li><a href="{{ .url }}">{{ .label }}</a></li>{{ end }}</ul>{{ end }}
   </aside>
   {{ end }}
 </div>
