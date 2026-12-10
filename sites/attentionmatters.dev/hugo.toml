@@ -51,7 +51,7 @@ name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
 url = "https://github.com/kemperfekt/dogbot"
-text = "Balu explains what your dog is trying to tell you, from the dog's point of view."
+text = "WuffChat explains what your dog is trying to tell you, from the dog's point of view."
 
 [[menus.main]]
 name = "Projects"
