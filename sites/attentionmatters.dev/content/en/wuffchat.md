@@ -2,7 +2,7 @@
 title: "WuffChat"
 outcome: "Chatting with a dog and understanding its world."
 story:
-  - label: "Initial situation"
+  - label: "Context"
     text: "My deep engagement with Natural Dogmanship has had a lasting influence on my understanding of communication, leadership and trust. I want to make this knowledge accessible to other people."
   - label: "Problem"
     text: "Our way of dealing with dogs is often shaped by inherited training methods. What is often missing is an understanding of their natural needs, their communication and their instinctive behaviour."

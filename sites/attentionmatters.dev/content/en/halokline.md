@@ -2,7 +2,7 @@
 title: "halokline"
 outcome: "LLM engineering with local language models."
 story:
-  - label: "Starting point"
+  - label: "Context"
     text: "I use powerful models like Claude or GPT via APIs. I want to understand what happens behind these interfaces."
   - label: "Problem"
     text: "Well-founded architectural decisions require an understanding of how language models work, how capable they are, and where their limits lie."

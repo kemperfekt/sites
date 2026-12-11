@@ -2,7 +2,7 @@
 title: "klarflux"
 outcome: "AI-supported job searching with a method."
 story:
-  - label: "Starting point"
+  - label: "Context"
     text: "My own search for a new professional path."
   - label: "Problem"
     text: "Too many job adverts, too few relevant matches, and a lot of manual effort in searching, assessing and applying."
