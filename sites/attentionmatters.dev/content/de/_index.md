@@ -15,7 +15,7 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Hallo, ich bin Philipp. Ich habe schon immer dort gearbeitet, wo Software auf Menschen trifft, zwischen Fachlichkeit und Technik. Vor Kurzem habe ich meine KI-Superkräfte entdeckt, und hier setze ich sie ein."
+  - "Hallo, ich bin Philipp. Ich arbeite seit jeher dort, wo Software auf Menschen trifft, an der Schnittstelle von Fachlichkeit und Technik. Heute baue ich KI-Systeme und betreibe dafür meine eigene Cloud-Infrastruktur."
 ---
 
 {{< section id="projects" title="Projekte" projects="true" />}}

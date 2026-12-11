@@ -15,7 +15,8 @@ about:
   - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
 
 
-sourceHash: "7f99dcc3fd9e1ba1"
+
+sourceHash: "65fd11e6459549ad"
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
