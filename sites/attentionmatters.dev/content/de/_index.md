@@ -1,6 +1,6 @@
 ---
 description: "Ein Labor für KI-Agenten, LLM-Engineering und Evaluation, Plattform-Engineering und lokale Sprachmodelle."
-title: "What we pay attention to grows."
+title: "Attention shapes growth."
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"
