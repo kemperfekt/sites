@@ -28,3 +28,7 @@ The content of these pages was created with care. Linked external websites are t
 **Note on AI-assisted content**
 
 I build AI systems and also use AI tools to write code and text. The chatbot's answers on wuffchat.de are generated entirely by an AI model.
+
+**Automated access**
+
+Automated access to WuffChat, for example by scripts, bots or AI agents, is not permitted.

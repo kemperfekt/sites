@@ -18,7 +18,7 @@ Einen Datenschutzbeauftragten habe ich nicht benannt, da dazu keine Pflicht best
 
 ## 2. Das Wichtigste in Kürze
 
-- Diese Websites setzen **keine Cookies**, nutzen **kein Tracking**, keine Analyse-Tools, keine Werbung und keine Social-Media-Plugins.
+- Diese Websites setzen **keine Cookies** (Ausnahme: ein technisch notwendiges Cookie im Chat auf wuffchat.de, Abschnitt 6), nutzen **kein Tracking**, keine Analyse-Tools, keine Werbung und keine Social-Media-Plugins.
 - Es werden keine Schriftarten, Skripte oder Bilder von fremden Servern nachgeladen.
 - Alle Seiten laufen auf einem eigenen Server bei der Hetzner Online GmbH in einem Rechenzentrum in der EU.
 - Nur der Chat auf **wuffchat.de** gibt Inhalte an einen Dritten weiter: Deine Nachrichten gehen an die KI-Schnittstelle von OpenAI, damit eine Antwort erzeugt werden kann (Abschnitt 6).
@@ -51,13 +51,14 @@ Auf wuffchat.de kannst du mit Balu chatten, einem **KI-Chatbot**. Balu ist kein 
 
 - der Text deiner Nachrichten und Balus Antworten (Gesprächsverlauf),
 - eine zufällige Sitzungskennung, die das Gespräch zusammenhält,
-- deine IP-Adresse, um Missbrauch zu begrenzen (Anzahl Nachrichten pro Adresse).
+- deine IP-Adresse, um Missbrauch und Kosten zu begrenzen (Anzahl Nachrichten und neuer Gespräche pro Adresse). Sie wird dafür nur als Prüfsumme (Hash) mit einem zufälligen Schlüssel gespeichert, der bei jedem Neustart neu erzeugt wird,
+- ein Cookie `wuffchat_trial` mit dem Wert „1“ oder „2“, das zählt, wie viele der zwei Probegespräche in diesem Browser schon geführt wurden. Es enthält keine Kennung, wird nur an app.wuffchat.de zurückgeschickt und läuft nach 30 Tagen ab. Du kannst es jederzeit in deinem Browser löschen.
 
 Bitte gib im Chat **keine Namen, Kontaktdaten, Gesundheitsdaten oder andere sensible Angaben** zu dir oder anderen Personen ein. Für die Hundefrage brauchst du sie nicht.
 
 **Wie lange**
 
-Gesprächsverlauf, Sitzungskennung und die Zähler pro IP-Adresse liegen nur im Arbeitsspeicher des Servers und werden nicht auf Festplatte oder in eine Datenbank geschrieben. Ein Gespräch wird spätestens eine Stunde nach der letzten Nachricht gelöscht, außerdem bei jedem Neustart des Dienstes. In den Protokollen des Chatdienstes werden keine Gesprächsinhalte gespeichert.
+Gesprächsverlauf, Sitzungskennung und die Zähler pro IP-Adresse liegen nur im Arbeitsspeicher des Servers und werden nicht auf Festplatte oder in eine Datenbank geschrieben. Ein Gespräch wird spätestens eine Stunde nach der letzten Nachricht gelöscht, die Zähler pro IP-Adresse spätestens nach 24 Stunden, beides außerdem bei jedem Neustart des Dienstes. In den Protokollen des Chatdienstes werden keine Gesprächsinhalte gespeichert.
 
 **Weitergabe an OpenAI**
 
@@ -69,7 +70,7 @@ Um eine Antwort zu erzeugen, wird der bisherige Gesprächsverlauf an die Program
 
 **Rechtsgrundlage**
 
-Die Verarbeitung der Nachrichten ist nötig, um dir den Chat bereitzustellen, den du selbst nutzt (Art. 6 Abs. 1 lit. b DSGVO). Die Verarbeitung der IP-Adresse zur Begrenzung von Missbrauch und Kosten beruht auf meinem berechtigten Interesse an einem sicheren, bezahlbaren Betrieb (Art. 6 Abs. 1 lit. f DSGVO).
+Die Verarbeitung der Nachrichten ist nötig, um dir den Chat bereitzustellen, den du selbst nutzt (Art. 6 Abs. 1 lit. b DSGVO). Die Verarbeitung der IP-Adresse und das Cookie zur Begrenzung von Missbrauch und Kosten beruhen auf meinem berechtigten Interesse an einem sicheren, bezahlbaren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Das Cookie ist für den von dir gewünschten Chat unbedingt erforderlich, weil er als kostenlose Vorschau auf zwei Gespräche pro Person begrenzt ist; deshalb ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG).
 
 ## 7. Kontakt per E-Mail
 
