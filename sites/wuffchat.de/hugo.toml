@@ -22,12 +22,6 @@ legal = [
   { name = "Privacy (EN)", url = "https://attentionmatters.dev/en/privacy/" },
 ]
 
-# The chat runs in the DogBot application behind the platform login
-# (ADR-0023 in kemperfekt/fruehlux).
-[params.cta]
-label = "Start chatting"
-url = "https://app.wuffchat.de/"
-
 [params.repo]
 url = "https://github.com/kemperfekt/dogbot"
 name = "kemperfekt/dogbot"
