@@ -10,7 +10,7 @@ enableRobotsTXT = false
 
 [params]
 mark = "fruehlux"
-description = "My own Kubernetes platform, built from code. Everything else runs on it."
+description = "Immutable cloud hosting platform for serving AI apps."
 stance = ""
 # Project page: the journal posts with this project, linked to the umbrella site.
 project = "fruehlux"
