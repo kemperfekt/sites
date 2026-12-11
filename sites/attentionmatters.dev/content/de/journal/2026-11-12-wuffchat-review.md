@@ -29,7 +29,7 @@ habe ich die alte Version aus Kostengründen abgeschaltet.
 Beim Aufschreiben ist mir einiges klarer geworden. Der API-Schlüssel stand im
 Frontend, war also im Grunde öffentlich. Getestet hatte das Ganze nur ich selbst, und
 es gab zwar Unit-Tests für den Code, aber keine Messung, ob eine Änderung die Antworten
-besser gemacht hat. Das habe ich nur gefühlt. Die
+besser gemacht hat. Das habe ich nur gefühlt. Das
 [Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2)
 steht jetzt im README, und aus den Lessons Learned sind die Leitplanken für den
 Neubau entstanden, jede als eigene Architekturentscheidung (ADR): Das Modell führt das
