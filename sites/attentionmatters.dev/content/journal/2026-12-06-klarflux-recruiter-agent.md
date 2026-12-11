@@ -7,31 +7,41 @@ projects: ["klarflux"]
 tags: ["klarflux", "ki", "agenten", "claude", "bewerbung"]
 ---
 
-klarflux entwirft auch Anschreiben und Lebenslauf, als Skill in einer Claude-Session.
-Jeder Satz muss sich auf einen Eintrag in meinem Erfahrungsinventar stützen. Trotzdem
-habe ich an jedem Entwurf ein bis zwei Stunden nachgearbeitet. Mehr Regeln im Skill
-haben daran nichts geändert. Seit heute arbeiten drei Agenten statt einem.
+klarflux entwirft auch Anschreiben und Lebenslauf, und zwar als Skill in einer
+Claude-Session. Jede Aussage muss sich dabei auf einen Eintrag in meinem
+Erfahrungsinventar stützen. Trotzdem habe ich an jedem Entwurf noch ein bis zwei
+Stunden nachgearbeitet, und weitere Regeln im Skill haben daran nicht viel geändert.
+Deshalb arbeiten seit heute drei Agenten zusammen statt einem.
+
+## Woran es lag
+
+Zum einen hat der Skill das Anschreiben oft mit einer Geschichte aus meiner Laufbahn
+begonnen, die schon über zehn Jahre alt war. Das wirkt so, als läge das Relevante in
+der Vergangenheit. Zum anderen hat er die Anforderungen der Stelle erst ganz am Ende
+geprüft, als ich die Entwürfe schon vor mir hatte.
 
 ## Drei Rollen
 
-Ein **Koordinator** sammelt alles und schreibt ein kurzes Briefing mit drei oder vier
-Kernanforderungen: was die Rolle wirklich braucht, nicht die ganze Liste der Anzeige.
+Der **Koordinator** ist die Session, mit der ich spreche. Er sammelt alles ein und
+schreibt ein kurzes Briefing mit drei oder vier Kernanforderungen, also dem, was die
+Rolle wirklich braucht, und nicht der ganzen Liste aus der Anzeige.
 
-Ein **Schreib-Agent** entwirft nur aus diesem Briefing, mit frischem Kontext. Er sieht
-nicht die Stellensuche, die Arbeitgeberprüfung und das Bewerbungsformular, die sich
-in der Session angesammelt haben.
+Der **Schreib-Agent** startet mit frischem Kontext und bekommt nur dieses Briefing. Die
+Stellensuche, die Arbeitgeberprüfung und alles andere, was sich in der Session
+angesammelt hat, sieht er nicht.
 
-Ein **Recruiter-Agent**, der das Schreiben nicht miterlebt hat, liest wie jemand, der
-viele Bewerbungen sichtet: Wie wirkt sie in den ersten Sekunden? Ist jede
-Kernanforderung belegt? Kommen die jüngsten Stationen zuerst?
+Der **Recruiter-Agent** hat beim Schreiben nicht zugeschaut und liest die Entwürfe so,
+wie jemand, der viele Bewerbungen sichtet: Wie wirkt das in den ersten Sekunden, ist
+jede Kernanforderung belegt, und stehen die jüngsten Stationen vorne?
 ([ADR-0031](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0031-writer-agent-and-recruiter-review.md))
 
-Formulierungen gehen zurück an den Schreib-Agenten, höchstens zweimal. Fehlt ein Fakt,
-fragt mich der Koordinator, eine Frage nach der anderen. Erst danach sehe ich die
-Entwürfe. Abschicken tue ich selbst.
+Was sich an den Formulierungen verbessern lässt, geht zurück an den Schreib-Agenten,
+höchstens zweimal. Wenn ein Fakt fehlt, fragt mich der Koordinator, und zwar eine
+Frage nach der anderen. Erst danach bekomme ich die Entwürfe zu sehen, und abschicken
+tue ich sie natürlich selbst.
 
 ## Was ich daraus mitnehme
 
-Ein Agent, der alles weiß, schreibt schlechter als einer, der nur das Nötige weiß. Und
-eine Prüfung wirkt am besten, bevor ich lese, nicht danach. Ob das die Nacharbeit
-wirklich senkt, ist eine Hypothese. Ich messe sie nach jeder Bewerbung.
+Ich finde es spannend, dass ein Agent mit weniger Kontext offenbar besser schreibt als
+einer, der alles weiß. Ob die Nacharbeit dadurch wirklich weniger wird, ist im Moment
+noch eine Hypothese, und deshalb messe ich das nach jeder Bewerbung.

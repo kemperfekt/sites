@@ -7,31 +7,37 @@ projects: ["klarflux"]
 tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring"]
 ---
 
-Heute sollte klarflux eine kleine Prüfung lernen: Muss-Kriterien einer Anzeige gegen
-meine No-Gos halten, etwa viel Reisen. Am Abend waren es 13 Pull Requests in vier
-Stunden, ich hatte den Überblick verloren, und eine Abweichung vom
-Akzeptanzkriterium war gemergt, ohne dass ich sie entschieden hatte. Kaputt war
-nichts. Aber der Tag bekam ein
-[Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/postmortems/0002-must-have-check-effort-and-overview.md).
+Eigentlich sollte klarflux heute nur eine kleine Prüfung dazulernen: die
+Muss-Kriterien einer Anzeige mit meinen No-Gos abgleichen, zum Beispiel viel Reisen.
+Am Ende des Tages waren es 13 Pull Requests in etwa vier Stunden, ich hatte den
+Überblick verloren, und eine Abweichung vom Akzeptanzkriterium war gemergt, ohne dass
+ich darüber entschieden hatte. Kaputt war nichts, aber der Tag war mir ein
+[Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/postmortems/0002-must-have-check-effort-and-overview.md)
+wert.
 
 ## Was dahintersteckte
 
-Jeder KI-Schritt in klarflux war in einer eigenen Agenten-Session entstanden, jeweils
-als Kopie des vorigen. Texte lesen, Stapel bilden, Antworten auswerten: bis zu viermal
-vorhanden, zwei Module über 600 Zeilen. Der fünfte Schritt berührte deshalb überall
-etwas. Ein Code-Review vier Tage vorher hatte genau das gefunden. Die Planung hat es
-nicht gelesen.
+Jeder KI-Schritt in klarflux war in einer eigenen Agenten-Session entstanden, und zwar
+jeweils als Kopie des vorherigen. Das Lesen der Texte, das Bilden der Stapel und das
+Auswerten der Antworten gab es dadurch bis zu viermal, und zwei Module hatten über 600
+Zeilen. Ein fünfter Schritt musste also überall etwas anfassen. Ein Code-Review vier
+Tage vorher hatte genau das schon gefunden, aber bei der Planung hat das niemand
+berücksichtigt.
 
-Ich dachte, regelmäßiges Aufräumen sei vereinbart. War es nicht. Agenten spüren keine
-Zeit, aber sie können Größe messen. Niemand hatte sie darum gebeten.
+Ich bin davon ausgegangen, dass regelmäßiges Aufräumen vereinbart ist, das war es aber
+nicht. Agenten haben kein Gefühl für Zeit, aber sie können messen, wie groß der Code
+ist, den eine Änderung berührt. Wir hatten sie nur nie darum gebeten.
 
 ## Was sich geändert hat
 
-Jede Story bekommt vorab eine Größe von S bis XL, gemessen an dem Code, den sie
-berührt. Eine Abweichung ist eine Frage an mich, bevor der Pull Request entsteht. Es
-arbeitet nur eine Session zur Zeit, und sie startet mit nichts als einer Issue-Nummer.
+Jede Story bekommt jetzt vorab eine Größe von S bis XL, gemessen an dem Code, den sie
+berührt. Eine Abweichung vom Akzeptanzkriterium ist eine Frage an mich, bevor der Pull
+Request entsteht. Und es arbeitet immer nur eine Session gleichzeitig, die mit nichts
+als einer Issue-Nummer startet, damit ich keine Prompts mehr zwischen Chats hin und her
+kopieren muss.
 
 ## Was ich daraus mitnehme
 
-Aufwand zeigt sich im Code, bevor er sich im Kalender zeigt. Und eine Regel, an die
-sich ein Agent halten soll, ist schwächer als ein Signal, das wir beide sehen.
+Der Aufwand zeigt sich im Code, lange bevor er sich im Kalender zeigt. Und eine Regel,
+an die sich ein Agent halten soll, funktioniert schlechter als ein Signal, das wir
+beide sehen können.
