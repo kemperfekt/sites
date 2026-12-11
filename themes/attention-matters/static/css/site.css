@@ -113,3 +113,5 @@ footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; f
 .cta .muted { font-size: var(--text-sm); }
 .button { display: inline-block; padding: var(--space-3) var(--space-6); border-radius: var(--radius-md); background: var(--color-text); color: var(--color-bg); font-weight: 600; text-decoration: none; border-bottom: 4px solid var(--brand-accent); }
 .button:hover, .button:focus-visible { background: color-mix(in srgb, var(--color-text) 85%, var(--brand-accent)); }
+/* Home claim on one line on wide screens */
+.hero:not(.project-hero) h1 { font-size: clamp(1.75rem, 3.2vw, 2.4rem); }

@@ -13,7 +13,7 @@ project = "projects"
 
 [params]
 mark = "attention-matters"
-description = "What we pay attention to, grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
+description = "What we pay attention to grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
 stance = ""
 # Legal texts from kemperfekt/Attention-Matters docs/legal/; the German

@@ -7,7 +7,7 @@ story:
   - label: "Problem"
     text: "The dream job is hard to find online: a lot of noise, little signal and a lot of manual work."
   - label: "Approach"
-    text: "Collect postings, assess them, pick the best, draft the application, track it."
+    text: "Collect postings, assess them, pick the best, draft the application and track it."
   - label: "Outcome"
-    text: "I apply for the right jobs, with less effort, and fast when one comes up."
+    text: "I apply for the right jobs with less effort, and quickly when one comes up."
 ---
