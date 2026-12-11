@@ -9,6 +9,7 @@
   <aside class="about-card repo-card" id="repository">
     <h2>{{ T "repository" }}</h2>
     <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
+    {{ with .chat }}<p class="cta"><a class="button" href="{{ . }}">{{ T "chatWithMe" }}</a></p>{{ end }}
     {{ if or .since .status }}<dl>
       {{ with .since }}<dt>{{ T "since" }}</dt><dd>{{ . }}</dd>{{ end }}
       {{ with .status }}<dt>{{ T "status" }}</dt><dd>{{ . }}</dd>{{ end }}
