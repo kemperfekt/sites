@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="hero-grid">
   <div class="hero">
-    <h1>{{ .Title }}</h1>
+    <h1{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ .Title }}</h1>
     {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
     {{ with .Params.lab }}<p>{{ . }}</p>{{ end }}
     {{ with .Params.topics }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}

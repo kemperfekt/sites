@@ -13,7 +13,8 @@ contact:
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
   - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
-sourceHash: "9df0ee224b53e893"
+
+sourceHash: "691a360f2e0ff372"
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
