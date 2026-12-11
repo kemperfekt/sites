@@ -8,6 +8,10 @@ header { display: flex; align-items: center; justify-content: space-between; pad
 .brand svg { width: 40px; }
 .wordmark { font-family: var(--font-wordmark); font-weight: 800; font-size: 1.25rem; }
 nav a { margin-left: var(--space-6); color: var(--color-text-muted); text-decoration: none; }
+nav .lang { margin-left: var(--space-6); font-size: var(--text-sm); color: var(--color-text-muted); }
+nav .lang a { margin-left: 0; }
+nav .lang .sep { margin: 0 var(--space-2); }
+nav .lang [aria-current] { color: var(--color-text); font-weight: 600; }
 h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-heading); font-weight: 700; }
 .hero { padding: var(--space-24) 0 var(--space-16); max-width: var(--content-width); }
 .hero h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-6); }

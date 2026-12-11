@@ -1,9 +1,9 @@
 ---
 title: "Privacy policy"
-textLang: "en"
+translationKey: "privacy"
 ---
 
-*This is a translation for convenience. The German version ([Datenschutzerklärung](/datenschutz)) is legally binding.*
+*This is a translation for convenience. The German version ([Datenschutzerklärung](/de/datenschutz/)) is legally binding.*
 
 Last updated: [PUBLICATION DATE]
 

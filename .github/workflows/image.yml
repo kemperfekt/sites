@@ -50,13 +50,16 @@ jobs:
           curl -fsS http://localhost:8080/healthz
           for dir in sites/*/; do
             host=$(basename "$dir")
-            curl -fsS -o /dev/null -H "Host: $host" http://localhost:8080/
+            curl -fsSL -o /dev/null -H "Host: $host" http://localhost:8080/
             curl -fsS -o /dev/null -H "Host: $host" http://localhost:8080/css/tokens.css
             echo "$host ok"
           done
+          # Language redirect (ADR-0026 in fruehlux): German browsers to /de/, others to /en/.
+          test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: de-DE,de;q=0.9' http://localhost:8080/fruehlux/)" = "/de/fruehlux/"
+          test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: en-US' http://localhost:8080/)" = "/en/"
           status=$(curl -s -o /dev/null -w '%{http_code}' -H 'Host: unknown.example' http://localhost:8080/)
           test "$status" = 404
-          curl -fsSI -H "Host: $(basename "$(ls -d sites/*/ | head -1)")" http://localhost:8080/ \
+          curl -fsSIL -H "Host: $(basename "$(ls -d sites/*/ | head -1)")" http://localhost:8080/ \
             | grep -i '^content-security-policy:'
           docker stats --no-stream --format 'Memory: {{.MemUsage}}' sites
           docker rm -f sites

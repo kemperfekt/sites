@@ -1,0 +1,16 @@
+# Template strings, German (source). English in en.toml, kept by hand
+# (ADR-0026 in kemperfekt/fruehlux); page texts live in content/.
+skip = "Zum Inhalt"
+language = "Sprache"
+about = "Über mich"
+readStory = "Die Geschichte"
+story = "Geschichte"
+repository = "Repository"
+since = "Seit"
+status = "Status"
+projects = "Projekte"
+projectsFilter = "Projekte:"
+allPosts = "Alle Beiträge"
+allProjectPosts = "Alle Beiträge zu {{ .project }} im Journal"
+noPosts = "Noch keine Beiträge."
+machineTranslated = "Maschinell übersetzt."

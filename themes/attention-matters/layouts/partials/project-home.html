@@ -7,11 +7,11 @@
   </div>
   {{ with .Params.repo }}
   <aside class="about-card repo-card" id="repository">
-    <h2>Repository</h2>
+    <h2>{{ T "repository" }}</h2>
     <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
     {{ if or .since .status }}<dl>
-      {{ with .since }}<dt>Since</dt><dd>{{ . }}</dd>{{ end }}
-      {{ with .status }}<dt>Status</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .since }}<dt>{{ T "since" }}</dt><dd>{{ . }}</dd>{{ end }}
+      {{ with .status }}<dt>{{ T "status" }}</dt><dd>{{ . }}</dd>{{ end }}
     </dl>{{ end }}
     {{ with .stack }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
   </aside>
@@ -19,7 +19,7 @@
 </div>
 {{ with .Params.story }}
 <section id="story">
-  <h2>Story</h2>
+  <h2>{{ T "story" }}</h2>
   <ol class="story-steps">
     {{ range . }}<li><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
   </ol>
@@ -31,11 +31,11 @@
   {{ with $posts }}
   <ul class="teasers">
     {{- range first 5 .ByDate.Reverse }}
-    <li lang="{{ .Params.textLang | default "en" }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
     {{- end }}
   </ul>
-  <p class="more"><a href="/projects/{{ lower $.Params.project }}/">All {{ $.Params.project }} posts in the journal</a></p>
+  <p class="more"><a href="{{ (site.GetPage (printf "/projects/%s" (lower $.Params.project))).RelPermalink }}">{{ T "allProjectPosts" (dict "project" $.Params.project) }}</a></p>
   {{ else }}
-  <p class="muted">No posts yet.</p>
+  <p class="muted">{{ T "noPosts" }}</p>
   {{ end }}
 </section>

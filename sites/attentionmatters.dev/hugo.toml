@@ -1,6 +1,9 @@
 baseURL = "https://attentionmatters.dev/"
 title = "Attention Matters"
-languageCode = "en"
+defaultContentLanguage = "de"
+defaultContentLanguageInSubdir = true
+# nginx answers / by Accept-Language; no meta-refresh page at the root.
+disableDefaultLanguageRedirect = true
 theme = "attention-matters"
 themesDir = "../../themes"
 disableKinds = ["RSS", "sitemap"]
@@ -11,60 +14,86 @@ pluralizeListTitles = false
 [taxonomies]
 project = "projects"
 
+# German is the source, English is written by tools/translate.py (ADR-0026
+# in kemperfekt/fruehlux). Both languages live under a prefix; nginx sends
+# paths without one by Accept-Language.
+[languages.de]
+languageCode = "de"
+languageName = "DE"
+contentDir = "content/de"
+weight = 1
+[languages.de.params]
+# Legal texts from kemperfekt/Attention-Matters docs/legal/; German is binding.
+legal = [
+  { name = "Impressum", url = "/de/impressum/" },
+  { name = "Datenschutz", url = "/de/datenschutz/" },
+]
+[[languages.de.menus.main]]
+name = "Projekte"
+url = "/de/#projects"
+weight = 1
+[[languages.de.menus.main]]
+name = "Journal"
+url = "/de/journal/"
+weight = 2
+[[languages.de.menus.main]]
+name = "Über mich"
+url = "/de/#about"
+weight = 3
+
+[languages.en]
+languageCode = "en"
+languageName = "EN"
+contentDir = "content/en"
+weight = 2
+[languages.en.params]
+legal = [
+  { name = "Imprint", url = "/en/imprint/" },
+  { name = "Privacy", url = "/en/privacy/" },
+]
+[[languages.en.menus.main]]
+name = "Projects"
+url = "/en/#projects"
+weight = 1
+[[languages.en.menus.main]]
+name = "Journal"
+url = "/en/journal/"
+weight = 2
+[[languages.en.menus.main]]
+name = "About"
+url = "/en/#about"
+weight = 3
+
 [params]
 mark = "attention-matters"
 description = "What we pay attention to grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
 stance = ""
-# Legal texts from kemperfekt/Attention-Matters docs/legal/; the German
-# versions are binding, English translations under /en/.
-legal = [
-  { name = "Impressum", url = "/impressum/" },
-  { name = "Datenschutz", url = "/datenschutz/" },
-  { name = "Imprint (EN)", url = "/en/imprint/" },
-  { name = "Privacy (EN)", url = "/en/privacy/" },
-]
 
 [[params.projects]]
 name = "fruehlux"
 tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
-url = "/fruehlux/"
-text = "Immutable cloud hosting platform for serving AI apps."
+page = "/fruehlux"
 
 [[params.projects]]
 name = "klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
-url = "/klarflux/"
-text = "AI workflow for finding your dream job."
+page = "/klarflux"
 
 [[params.projects]]
 name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
-url = "/halokline/"
-text = "Experiments with local LLMs on my MacBook Air."
+page = "/halokline"
 
 [[params.projects]]
 name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
-url = "/wuffchat/"
-text = "Chat with a dog to understand its needs and behaviour."
+page = "/wuffchat"
 
-[[menus.main]]
-name = "Projects"
-url = "/#projects"
-weight = 1
-[[menus.main]]
-name = "Journal"
-url = "/journal/"
-weight = 2
-[[menus.main]]
-name = "About"
-url = "/#about"
-weight = 3
 
 [markup.goldmark.renderer]
 unsafe = false

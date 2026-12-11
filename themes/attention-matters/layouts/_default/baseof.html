@@ -1,17 +1,20 @@
 <!DOCTYPE html>
-<html lang="{{ .Params.textLang | default site.Language.LanguageCode | default "en" }}">
+<html lang="{{ site.Language.LanguageCode }}">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex, nofollow">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
+{{- range .Translations }}
+<link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .RelPermalink }}">
+{{- end }}
 <link rel="icon" href="{{ .Params.favicon | default "/favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
 </head>
 <body data-brand="{{ .Params.mark | default site.Params.mark }}">
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">{{ T "skip" }}</a>
 <div class="wrap">
   {{ partial "header.html" . }}
   <main id="main">{{ block "main" . }}{{ end }}</main>

@@ -1,0 +1,25 @@
+---
+description: "Ein Labor für KI-Agenten, LLM-Engineering und Evaluation, Plattform-Engineering und lokale Sprachmodelle."
+title: "What we pay attention to grows."
+# The headline stays English in German: it plays on attention as focus and as
+# the mechanism of language models, which German cannot carry.
+titleLang: "en"
+lead: "Worauf wir unsere Aufmerksamkeit richten, das wächst. Mit KI ist das keine Metapher mehr. Sie wächst, wohin wir sie richten, schneller, als die meisten von uns folgen können. Die Frage ist also nicht mehr, ob wir sie nutzen, sondern wie wir sie wirksam einsetzen und Verantwortung für das übernehmen, was sie tut."
+lab: "Attention Matters ist mein Labor dafür. Hier baue ich Software nach Enterprise-Standards, um mit dem Tempo des Fachs Schritt zu halten und Wege zu finden, mir das Nötige anzueignen, ohne den Anschluss zu verlieren."
+storyLabel: "Warum ein Labor?"
+story:
+  - "Mit KI sind die verfügbaren Ressourcen theoretisch unbegrenzt: so viele Hände und so viel Wissen, wie wir uns leisten können. Der Engpass hat sich verschoben. Es geht nicht mehr darum, wer für uns arbeitet, sondern darum, was wir gut genug verstehen, um es zu delegieren. Mit dem richtigen Wissen können wir unsere Rolle frei wählen, vom Code schreiben bis zur Führung eines ganzen Unternehmens. Und das Wissen wächst dort, wo wir unsere Aufmerksamkeit hinlenken."
+contact:
+  - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
+  - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
+  - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
+  - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
+about:
+  - "Hallo, ich bin Philipp. Ich arbeite seit jeher dort, wo Software auf Menschen trifft, an der Schnittstelle von Fachlichkeit und Technik. Heute baue ich KI-Systeme und betreibe dafür meine eigene Cloud-Infrastruktur."
+---
+
+{{< section id="projects" title="Projekte" projects="true" />}}
+
+{{< section id="journal" title="Journal" posts="3" >}}
+Eine persönliche Reise vom C-Programmieren an der Uni bis zur KI-Architektur. Notizen dazu, was ich baue, was ich lerne und was schiefging.
+{{< /section >}}

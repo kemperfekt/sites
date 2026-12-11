@@ -1,0 +1,54 @@
+name: Translate
+
+# English pages from the German source (ADR-0026 in kemperfekt/fruehlux).
+# Runs when a pull request is ready (not a draft) and on later pushes to it:
+# tools/translate.py translates German pages whose English page is missing or
+# outdated and this job commits the result to the pull request branch. The
+# push uses SITES_PUSH_TOKEN (fine-grained token, contents: write on this
+# repository only), because a push with the workflow's own token would not
+# start the checks again. Pull requests from forks get no secrets and are
+# skipped. Logs list file names only, never page text. Deviation from the
+# baseline "checkouts do not persist credentials" (factory.md in fruehlux):
+# this checkout keeps the token, because the job pushes.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, ready_for_review]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: translate-${{ github.event.pull_request.number }}
+  cancel-in-progress: false
+
+jobs:
+  translate:
+    name: Translate
+    if: ${{ !github.event.pull_request.draft && github.event.pull_request.head.repo.full_name == github.repository }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: ${{ github.event.pull_request.head.ref }}
+          token: ${{ secrets.SITES_PUSH_TOKEN }}
+
+      - name: Translate missing and outdated English pages
+        env:
+          OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python3 tools/translate.py
+
+      - name: Commit and push
+        env:
+          BRANCH: ${{ github.event.pull_request.head.ref }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Nothing to commit."
+            exit 0
+          fi
+          git config user.name kemperfekt
+          git config user.email 206081446+kemperfekt@users.noreply.github.com
+          git add sites/*/content/en
+          git commit -m "chore: update English pages"
+          git push origin "HEAD:$BRANCH"

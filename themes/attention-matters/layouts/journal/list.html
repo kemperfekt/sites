@@ -2,7 +2,7 @@
 <section class="page journal">
   <h1>{{ .Title }}</h1>
   {{ with .Description }}<p class="lead">{{ . }}</p>{{ end }}
-  {{ with site.Taxonomies.projects }}<p class="filter">Projects: {{ range $i, $t := .ByCount }}{{ if $i }} · {{ end }}<a href="{{ $t.Page.RelPermalink }}">{{ $t.Page.LinkTitle }}</a>{{ end }}</p>{{ end }}
+  {{ with site.Taxonomies.projects }}<p class="filter">{{ T "projectsFilter" }} {{ range $i, $t := .ByCount }}{{ if $i }} · {{ end }}<a href="{{ $t.Page.RelPermalink }}">{{ $t.Page.LinkTitle }}</a>{{ end }}</p>{{ end }}
   {{ partial "post-list.html" .Pages.ByDate.Reverse }}
 </section>
 {{ end }}
