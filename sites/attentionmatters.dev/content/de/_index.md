@@ -4,7 +4,7 @@ title: "What we pay attention to grows."
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"
-lead: "Mit KI ist das keine Metapher mehr. Sie wächst, wohin wir sie richten, schneller, als die meisten von uns folgen können. Die Frage ist also nicht mehr, ob wir sie nutzen, sondern wie wir sie wirksam einsetzen und Verantwortung für das übernehmen, was sie tut."
+lead: "Worauf wir unsere Aufmerksamkeit richten, das wächst. Mit KI ist das keine Metapher mehr. Sie wächst, wohin wir sie richten, schneller, als die meisten von uns folgen können. Die Frage ist also nicht mehr, ob wir sie nutzen, sondern wie wir sie wirksam einsetzen und Verantwortung für das übernehmen, was sie tut."
 lab: "Attention Matters ist mein Labor dafür. Hier baue ich Software nach Enterprise-Standards, um mit dem Tempo des Fachs Schritt zu halten und Wege zu finden, mir das Nötige anzueignen, ohne den Anschluss zu verlieren."
 storyLabel: "Warum ein Labor?"
 story:
