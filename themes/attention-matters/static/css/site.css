@@ -12,7 +12,7 @@ nav .lang { margin-left: var(--space-6); font-size: var(--text-sm); color: var(-
 nav .lang a { margin-left: 0; }
 nav .lang .sep { margin: 0 var(--space-2); }
 nav .lang [aria-current] { color: var(--color-text); font-weight: 600; }
-h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-heading); font-weight: 700; }
+h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-heading); font-weight: 700; text-wrap: balance; }
 .hero { padding: var(--space-24) 0 var(--space-16); max-width: var(--content-width); }
 .hero h1 { font-size: var(--text-2xl); margin: 0 0 var(--space-6); }
 .hero p { font-size: var(--text-lg); margin: 0 0 var(--space-4); }

@@ -66,7 +66,7 @@ weight = 3
 
 [params]
 mark = "attention-matters"
-description = "What we pay attention to grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
+description = "Attention shapes growth. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
 stance = ""
 

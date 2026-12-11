@@ -1,6 +1,6 @@
 ---
-description: "What we pay attention to grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
-title: "What we pay attention to grows."
+description: "Attention shapes growth. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
+title: "Attention shapes growth."
 lead: "With AI, that is no longer a metaphor. It grows wherever we point it, faster than most of us can follow. So the question is no longer whether to use it, but how to use it to real effect and take responsibility for what it does."
 lab: "Attention Matters is my lab for this. Here I build software to enterprise standards, to keep pace with how fast the field moves and to find ways of learning what I need without falling behind."
 storyLabel: "Why a lab?"
@@ -15,10 +15,7 @@ about:
   - "I'm Philipp. I'm fascinated by what becomes possible when people and technology work well together. I have built software companies, brought technologies to international markets and helped shape complex IT landscapes."
   - "Today, artificial intelligence gives me new room to shape things. I develop AI applications, build my own cloud platform and explore how people and AI agents can develop and run software together."
   - "What drives me is understanding how things connect, discovering possibilities and turning ideas into something that makes a difference."
-
-
-
-sourceHash: "3f645c9c62f631a3"
+sourceHash: "064b872f2b9e4a8f"
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}

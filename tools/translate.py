@@ -91,7 +91,7 @@ def with_hash(text: str, value: str, machine: bool = True) -> str:
     match = FRONT.match(text)
     if not match:
         raise ValueError("no front matter")
-    body = MARK_LINES.sub("", match.group(1))
+    body = MARK_LINES.sub("", match.group(1)).rstrip("\n")
     marks = f'sourceHash: "{value}"' + ("\nmachineTranslated: true" if machine else "")
     return f"---\n{body}\n{marks}\n---\n" + text[match.end() :]
 
