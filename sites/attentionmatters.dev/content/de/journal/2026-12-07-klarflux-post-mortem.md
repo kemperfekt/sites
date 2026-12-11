@@ -2,7 +2,6 @@
 title: "Ein kleines Feature, ein ganzer Arbeitstag"
 date: 2026-12-07
 draft: false
-textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring"]
 ---

@@ -2,7 +2,6 @@
 title: "Neuausrichtung: Weniger Vision, ein Ziel, das ich abschließen kann"
 date: 2026-12-02
 draft: false
-textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "adr", "kubernetes", "mvp"]
 ---

@@ -19,6 +19,9 @@ done
 echo "== Site rules (links, no external resources, nginx hosts)"
 python3 tools/check_sites.py "$out"
 
+echo "== English pages (informational; binding for ready pull requests in CI)"
+python3 tools/translate.py --check || true
+
 echo "== Hugo pin (Dockerfile)"
 python3 tools/check_dockerfile_hugo.py
 

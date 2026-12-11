@@ -2,7 +2,6 @@
 title: "Ich lese nicht mehr jeden Pull Request"
 date: 2026-12-04
 draft: false
-textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
 ---

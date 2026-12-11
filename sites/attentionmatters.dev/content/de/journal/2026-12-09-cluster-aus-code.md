@@ -2,7 +2,6 @@
 title: "Mein erster Cluster steht, ohne offene Tür"
 date: 2026-12-09
 draft: false
-textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "kubernetes", "k3s", "hetzner", "terraform", "tailscale", "oidc"]
 ---

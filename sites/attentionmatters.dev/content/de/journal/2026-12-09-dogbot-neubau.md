@@ -2,7 +2,6 @@
 title: "WuffChat redet jetzt frei, und ich kann es messen"
 date: 2026-12-09
 draft: false
-textLang: "de"
 projects: ["WuffChat"]
 tags: ["dogbot", "fruehlux", "ki", "openai", "evaluation"]
 ---

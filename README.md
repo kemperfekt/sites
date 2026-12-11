@@ -5,12 +5,20 @@ Landing pages of the Attention Matters brand family, built with [Hugo](https://g
 | Address | Source | State |
 | --- | --- | --- |
 | attentionmatters.dev | `sites/attentionmatters.dev/` | Live; homepage and journal, also hosts the legal texts for all domains |
-| attentionmatters.dev/fruehlux/ | `sites/attentionmatters.dev/content/fruehlux.md` | Project page |
-| attentionmatters.dev/klarflux/ | `sites/attentionmatters.dev/content/klarflux.md` | Project page |
-| attentionmatters.dev/halokline/ | `sites/attentionmatters.dev/content/halokline.md` | Project page |
-| attentionmatters.dev/wuffchat/ | `sites/attentionmatters.dev/content/wuffchat.md` | Project page; a button to the chat on app.wuffchat.de follows once the chat runs there |
+| attentionmatters.dev/fruehlux/ | `sites/attentionmatters.dev/content/de/fruehlux.md` | Project page |
+| attentionmatters.dev/klarflux/ | `sites/attentionmatters.dev/content/de/klarflux.md` | Project page |
+| attentionmatters.dev/halokline/ | `sites/attentionmatters.dev/content/de/halokline.md` | Project page |
+| attentionmatters.dev/wuffchat/ | `sites/attentionmatters.dev/content/de/wuffchat.md` | Project page; a button to the chat on app.wuffchat.de follows once the chat runs there |
 
-The project pages live under their own path on attentionmatters.dev (ADR-0024 in fruehlux). The project domains fruehlux.de, klarflux.de, halokline.de and wuffchat.de redirect there permanently; fruehlux answers those redirects, this image does not serve them.
+The site is German and English (ADR-0026 in fruehlux), under `/de/` and `/en/`; the table leaves the prefix out. The project pages live under their own path on attentionmatters.dev (ADR-0024 in fruehlux). The project domains fruehlux.de, klarflux.de, halokline.de and wuffchat.de redirect there permanently; fruehlux answers those redirects, this image does not serve them.
+
+## Languages
+
+German is the source: pages and journal posts are written in `content/de/`. The English pages in `content/en/` are written by `tools/translate.py` with the OpenAI API: the workflow *Translate* runs once a pull request is ready (not a draft) and commits the English pages of changed German pages to the pull request; drafts are not translated. A ready pull request whose English pages are missing or outdated fails *Checks*. Each English page records a fingerprint of its German source (`sourceHash`) and, if made by the tool, `machineTranslated: true`, which the footer shows as a note. A hand correction of an English page stays until the German source changes. The legal texts carry `translate: false`; their English versions are kept by hand from the brand repository. Template strings are in `themes/attention-matters/i18n/`.
+
+nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `/de/…` if German is the browser's first language, otherwise to `/en/…` (302, no script, no cookie). The header links to the same page in the other language.
+
+The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents: write on this repository only).
 
 A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists the newest five journal posts of its project.
 
@@ -19,15 +27,15 @@ A project page is a content file with `layout: "project-page"` and the front mat
 | Path | Content |
 | --- | --- |
 | `themes/attention-matters/` | Shared theme: design tokens, fonts (Fira Sans, Fira Code, SIL Open Font License, self-hosted), brand marks, layouts. Source of truth for the design is `docs/brand/` in the brand repository. |
-| `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, accent, projects, menu) and `content/`. |
-| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; strict Content-Security-Policy. |
+| `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
+| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy. |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
-| `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) and the site checks. |
+| `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
 
 ## Add a project page
 
-1. Copy `sites/attentionmatters.dev/content/fruehlux.md` to `<project>.md` and change its front matter and texts. `mark` picks the logo and accent colour; add the mark to `themes/attention-matters/assets/marks/` and its favicon to `static/favicons/`.
-2. Add a tile to `params.projects` in `sites/attentionmatters.dev/hugo.toml` with `url = "/<project>/"`.
+1. Copy `sites/attentionmatters.dev/content/de/fruehlux.md` to `<project>.md` and change its front matter and texts; the English page follows from the workflow *Translate*. `mark` picks the logo and accent colour; add the mark to `themes/attention-matters/assets/marks/` and its favicon to `static/favicons/`.
+2. Add a tile to `params.projects` in `sites/attentionmatters.dev/hugo.toml` with `page = "/<project>"`; its text is the page's `outcome`.
 3. If the project has its own domain, add a redirect to the page in fruehlux (`apps/redirects/`).
 
 A site on its own domain (a folder under `sites/`, a line in the map in `deploy/nginx.conf`, an `Ingress` in fruehlux) is for a product that is more than a project page.

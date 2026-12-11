@@ -2,7 +2,6 @@
 title: "WuffChat läuft auf meinem Cluster"
 date: 2026-12-09
 draft: false
-textLang: "de"
 projects: ["fruehlux", "WuffChat"]
 tags: ["fruehlux", "dogbot", "gitops", "flux", "sops", "kubernetes"]
 ---

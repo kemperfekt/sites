@@ -1,4 +1,5 @@
 ---
+description: "What we pay attention to grows. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 title: "What we pay attention to grows."
 lead: "With AI, that is no longer a metaphor. It grows wherever we point it, faster than most of us can follow. So the question is no longer whether to use it, but how to use it to real effect and take responsibility for what it does."
 lab: "Attention Matters is my lab for this. Here I build software to enterprise standards, to keep pace with how fast the field moves and to find ways of learning what I need without falling behind."
@@ -12,10 +13,11 @@ contact:
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
   - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
+sourceHash: "9df0ee224b53e893"
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
 
 {{< section id="journal" title="Journal" posts="3" >}}
-A personal journey from coding C at uni to AI architecture. Notes on what I build, what I learn and what went wrong. The posts are in German.
+A personal journey from coding C at uni to AI architecture. Notes on what I build, what I learn and what went wrong. The posts are written in German and translated by machine.
 {{< /section >}}

@@ -1,6 +1,6 @@
 {{ define "main" }}
-<article class="page post-single" lang="{{ .Params.textLang | default "en" }}">
-  <p class="post-meta"><a href="/journal/" lang="en">Journal</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .GetTerms "projects" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}</p>
+<article class="page post-single">
+  <p class="post-meta"><a href="{{ (site.GetPage "/journal").RelPermalink }}">Journal</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .GetTerms "projects" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}</p>
   <h1>{{ .Title }}</h1>
   {{ .Content }}
 </article>

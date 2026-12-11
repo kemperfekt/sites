@@ -2,7 +2,6 @@
 title: "Keine Änderung ohne Sicherheitsschleuse"
 date: 2026-12-06
 draft: false
-textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "ci", "sicherheit", "terraform", "checkov", "trivy"]
 ---

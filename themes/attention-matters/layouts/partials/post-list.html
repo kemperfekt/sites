@@ -1,7 +1,7 @@
 {{- /* A list of journal posts: date, title, projects, summary. */ -}}
 <ul class="posts">
   {{- range . }}
-  <li class="post" lang="{{ .Params.textLang | default "en" }}">
+  <li class="post">
     <p class="post-meta">{{ partial "post-mark.html" . }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .GetTerms "projects" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}</p>
     <h3><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
     <p>{{ .Summary | plainify | truncate 140 }}</p>

@@ -1,6 +1,13 @@
 <header>
-  <a class="brand" href="/">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
-  {{- with site.Menus.main }}
-  <nav>{{ range . }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}</nav>
-  {{- end }}
+  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
+  <nav>
+    {{- range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+    {{- /* Language switch (ADR-0026): the same page in the other language, else its home page. */}}
+    <span class="lang" role="group" aria-label="{{ T "language" }}">
+    {{- range $i, $l := site.Languages }}{{ if $i }}<span class="sep" aria-hidden="true">|</span>{{ end }}
+      {{- if eq $l.Lang site.Language.Lang }}<span aria-current="true" lang="{{ $l.LanguageCode }}">{{ $l.LanguageName }}</span>
+      {{- else }}{{ $target := printf "/%s/" $l.Lang }}{{ range where $.Translations "Lang" $l.Lang }}{{ $target = .RelPermalink }}{{ end }}<a href="{{ $target }}" hreflang="{{ $l.LanguageCode }}" lang="{{ $l.LanguageCode }}">{{ $l.LanguageName }}</a>
+      {{- end }}
+    {{- end }}</span>
+  </nav>
 </header>

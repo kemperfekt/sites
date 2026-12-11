@@ -2,7 +2,6 @@
 title: "Wie ich messe, ob WuffChat gut antwortet"
 date: 2026-12-10
 draft: false
-textLang: "de"
 projects: ["WuffChat"]
 tags: ["dogbot", "ki", "evaluation", "llm-as-a-judge", "openai"]
 ---

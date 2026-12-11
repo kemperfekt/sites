@@ -2,7 +2,6 @@
 title: "Projekt-Setup: Regeln, die im Repository stehen statt im Chat"
 date: 2026-12-02
 draft: false
-textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "setup", "ci", "software-factory"]
 ---

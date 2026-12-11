@@ -2,7 +2,6 @@
 title: "Anmelden ohne Schlüssel: GitHub zeigt Google seinen Ausweis"
 date: 2026-11-25
 draft: false
-textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "google", "github-actions", "sicherheit"]
 ---

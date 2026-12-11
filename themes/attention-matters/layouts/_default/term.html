@@ -1,6 +1,6 @@
 {{ define "main" }}
 <section class="page journal">
-  <p class="post-meta"><a href="/journal/">Journal</a></p>
+  <p class="post-meta"><a href="{{ (site.GetPage "/journal").RelPermalink }}">Journal</a></p>
   <h1>{{ .Title }}</h1>
   {{ partial "post-list.html" .Pages.ByDate.Reverse }}
 </section>

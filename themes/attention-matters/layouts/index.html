@@ -7,14 +7,14 @@
     {{ with .Params.topics }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
     {{ with .Params.story }}
     <details class="story">
-      <summary>{{ $.Params.storyLabel | default "Read the story" }}</summary>
+      <summary>{{ $.Params.storyLabel | default (T "readStory") }}</summary>
       {{ range . }}<p>{{ . }}</p>{{ end }}
     </details>
     {{ end }}
   </div>
   {{ with .Params.about }}
   <aside class="about-card" id="about">
-    <h2>About</h2>
+    <h2>{{ T "about" }}</h2>
     {{ range . }}<p>{{ . }}</p>{{ end }}
     {{ with $.Params.contact }}<ul class="contact">{{ range . }}<li><a href="{{ .url | safeURL }}">{{ with .icon }}{{ partial "icon.html" . }}{{ end }}<span>{{ .label }}</span></a></li>{{ end }}</ul>{{ end }}
   </aside>

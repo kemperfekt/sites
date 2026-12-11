@@ -2,7 +2,6 @@
 title: "Die Architektur stand, dann kam 429"
 date: 2026-11-27
 draft: false
-textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "claude", "google", "adr"]
 ---

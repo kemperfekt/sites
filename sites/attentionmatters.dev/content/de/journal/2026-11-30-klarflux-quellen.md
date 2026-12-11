@@ -2,7 +2,6 @@
 title: "Jede Quelle weiß etwas anderes über eine Stelle"
 date: 2026-11-30
 draft: false
-textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "quellen", "daten", "jobsuche"]
 ---

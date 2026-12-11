@@ -1,9 +1,9 @@
 ---
 title: "Imprint"
-textLang: "en"
+translationKey: "imprint"
 ---
 
-*This is a translation for convenience. The German version ([Impressum](/impressum)) is legally binding.*
+*This is a translation for convenience. The German version ([Impressum](/de/impressum/)) is legally binding.*
 
 **Information pursuant to § 5 German Digital Services Act (DDG)**
 

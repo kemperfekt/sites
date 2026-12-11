@@ -1,6 +1,7 @@
 ---
 title: "Datenschutzerklärung"
-textLang: "de"
+translationKey: "privacy"
+translate: false
 ---
 
 Stand: [DATUM DER VERÖFFENTLICHUNG]

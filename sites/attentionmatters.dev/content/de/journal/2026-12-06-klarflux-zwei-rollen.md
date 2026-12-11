@@ -2,7 +2,6 @@
 title: "Zwei Paar Augen sehen mehr als eins"
 date: 2026-12-06
 draft: false
-textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "skills", "claude", "bewerbung"]
 ---

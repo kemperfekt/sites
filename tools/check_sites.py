@@ -88,7 +88,8 @@ def main() -> int:
     for domain in domains:
         if not re.search(rf"^\s*{re.escape(domain)}\s+{re.escape(domain)};", nginx, re.MULTILINE):
             problems.append(f"{domain}: missing in deploy/nginx.conf")
-        if not (out / domain / "index.html").exists():
+        # A site with languages has its home pages under /<lang>/ (ADR-0026).
+        if not any((out / domain).glob("index.html")) and not any((out / domain).glob("*/index.html")):
             problems.append(f"{domain}: not built")
             continue
         problems += check_site(out / domain)

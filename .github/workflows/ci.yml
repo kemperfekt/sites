@@ -10,6 +10,8 @@ name: CI
 on:
   push:
   pull_request:
+    # ready_for_review: the English pages are checked once a draft is ready (ADR-0026).
+    types: [opened, synchronize, reopened, ready_for_review]
 
 permissions:
   contents: read
@@ -70,6 +72,11 @@ jobs:
           echo "$HOME/.local/bin" >> "$GITHUB_PATH"
       - name: Run tools/check.sh
         run: tools/check.sh
+      # Drafts may lag behind; a ready pull request must carry the English
+      # pages of its German changes (workflow Translate, ADR-0026 in fruehlux).
+      - name: English pages up to date
+        if: github.event_name == 'pull_request' && !github.event.pull_request.draft
+        run: python3 tools/translate.py --check
 
   secret-scan:
     name: Secret scan

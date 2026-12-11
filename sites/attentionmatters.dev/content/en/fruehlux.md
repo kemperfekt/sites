@@ -19,4 +19,5 @@ repo:
   url: "https://github.com/kemperfekt/fruehlux"
   name: "kemperfekt/fruehlux"
   stack: ["Kubernetes (k3s)", "Terraform", "Flux", "Hetzner Cloud"]
+sourceHash: "006edbd9474ecc8d"
 ---

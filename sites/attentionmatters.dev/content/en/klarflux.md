@@ -19,4 +19,5 @@ repo:
   url: "https://github.com/kemperfekt/klarflux"
   name: "kemperfekt/klarflux"
   stack: ["LLM engineering", "Evaluation", "Python"]
+sourceHash: "8556eeaa17bc08d7"
 ---

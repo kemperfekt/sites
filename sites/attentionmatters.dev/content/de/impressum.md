@@ -1,6 +1,7 @@
 ---
 title: "Impressum"
-textLang: "de"
+translationKey: "imprint"
+translate: false
 ---
 
 **Angaben gemäß § 5 Digitale-Dienste-Gesetz (DDG)**
