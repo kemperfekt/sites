@@ -38,6 +38,9 @@ kopieren muss.
 
 ## Was ich daraus mitnehme
 
-Der Aufwand zeigt sich im Code, lange bevor er sich im Kalender zeigt. Und eine Regel,
-an die sich ein Agent halten soll, funktioniert schlechter als ein Signal, das wir
-beide sehen können.
+Für mich ist das ein wichtiges Learning für die Instruktionen an Agenten: Sie räumen
+den Code nur dann regelmäßig auf, wenn man es ihnen sagt. Was ein erfahrenes
+Entwicklungsteam nebenbei tut, passiert nicht einfach so, wenn es nicht von Anfang an
+in den Regeln steht. Und wo es geht, mache ich es zusätzlich sichtbar: Inzwischen
+meldet die CI Module mit mehr als 300 Zeilen, damit ich es auch merke, wenn eine
+Regel mal untergeht.
