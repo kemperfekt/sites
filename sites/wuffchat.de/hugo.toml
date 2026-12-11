@@ -27,7 +27,6 @@ legal = [
 [params.cta]
 label = "Start chatting"
 url = "https://app.wuffchat.de/"
-note = "Sign-in required"
 
 [params.repo]
 url = "https://github.com/kemperfekt/dogbot"
