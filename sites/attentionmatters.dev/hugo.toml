@@ -29,28 +29,28 @@ legal = [
 name = "fruehlux"
 tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
-url = "https://fruehlux.de/"
+url = "/fruehlux/"
 text = "Immutable cloud hosting platform for serving AI apps."
 
 [[params.projects]]
 name = "klarflux"
 tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
-url = "https://klarflux.de/"
+url = "/klarflux/"
 text = "AI workflow for finding your dream job."
 
 [[params.projects]]
 name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
-url = "https://halokline.de/"
+url = "/halokline/"
 text = "Experiments with local LLMs on my MacBook Air."
 
 [[params.projects]]
 name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
-url = "https://wuffchat.de/"
+url = "/wuffchat/"
 text = "Chat with a dog to understand its needs and behaviour."
 
 [[menus.main]]

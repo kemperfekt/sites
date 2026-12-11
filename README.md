@@ -2,15 +2,17 @@
 
 Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/kemperfekt/fruehlux) (ADR-0020 there).
 
-| Domain | Folder | State |
+| Address | Source | State |
 | --- | --- | --- |
 | attentionmatters.dev | `sites/attentionmatters.dev/` | Live; homepage and journal, also hosts the legal texts for all domains |
-| fruehlux.de | `sites/fruehlux.de/` | Project page |
-| klarflux.de | `sites/klarflux.de/` | Project page |
-| halokline.de | `sites/halokline.de/` | Project page |
-| wuffchat.de | `sites/wuffchat.de/` | Project page with a button to the chat on app.wuffchat.de (ADR-0023 in fruehlux) |
+| attentionmatters.dev/fruehlux/ | `sites/attentionmatters.dev/content/fruehlux.md` | Project page |
+| attentionmatters.dev/klarflux/ | `sites/attentionmatters.dev/content/klarflux.md` | Project page |
+| attentionmatters.dev/halokline/ | `sites/attentionmatters.dev/content/halokline.md` | Project page |
+| attentionmatters.dev/wuffchat/ | `sites/attentionmatters.dev/content/wuffchat.md` | Project page; a button to the chat on app.wuffchat.de follows once the chat runs there |
 
-A project page sets `project` in its `hugo.toml`. It lists the journal posts of that project from `sites/attentionmatters.dev/content/journal/` (mounted, not rendered) and links them to attentionmatters.dev; its legal links point there too.
+The project pages live under their own path on attentionmatters.dev (ADR-0024 in fruehlux). The project domains fruehlux.de, klarflux.de, halokline.de and wuffchat.de redirect there permanently; fruehlux answers those redirects, this image does not serve them.
+
+A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists the newest five journal posts of its project.
 
 ## Layout
 
@@ -22,11 +24,13 @@ A project page sets `project` in its `hugo.toml`. It lists the journal posts of 
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) and the site checks. |
 
-## Add a site
+## Add a project page
 
-1. Copy `sites/attentionmatters.dev/` to `sites/<domain>/` and change `hugo.toml` and `content/`. The `mark` parameter picks the logo and accent colour.
-2. Add the line `<domain> <domain>;` to the map in `deploy/nginx.conf`.
-3. In fruehlux, add an `Ingress` for the host name to `apps/sites/`.
+1. Copy `sites/attentionmatters.dev/content/fruehlux.md` to `<project>.md` and change its front matter and texts. `mark` picks the logo and accent colour; add the mark to `themes/attention-matters/assets/marks/` and its favicon to `static/favicons/`.
+2. Add a tile to `params.projects` in `sites/attentionmatters.dev/hugo.toml` with `url = "/<project>/"`.
+3. If the project has its own domain, add a redirect to the page in fruehlux (`apps/redirects/`).
+
+A site on its own domain (a folder under `sites/`, a line in the map in `deploy/nginx.conf`, an `Ingress` in fruehlux) is for a product that is more than a project page.
 
 ## Checks
 

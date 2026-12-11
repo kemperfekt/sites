@@ -10,4 +10,13 @@ story:
     text: "A chatbot draws on the knowledge about dogs that I prepared. In conversation it learns what owners experience with their dog, finds the causes and suggests ways forward."
   - label: "Outcome"
     text: "Owners get to know their dog's instinctive behaviour, learn to communicate with it clearly and build a strong bond."
+layout: "project-page"
+mark: "wuffchat"
+project: "WuffChat"
+description: "Chat with a dog to understand its needs and behaviour."
+favicon: "/favicons/wuffchat.svg"
+repo:
+  url: "https://github.com/kemperfekt/dogbot"
+  name: "kemperfekt/dogbot"
+  stack: ["AI agent", "OpenAI API", "Evaluation"]
 ---
