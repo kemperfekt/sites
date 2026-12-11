@@ -12,11 +12,13 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Hi, I'm Philipp. I've always worked where software meets people, between business and technology. I recently discovered my AI superpowers, and here I put them to work."
+  - "I'm Philipp. I'm fascinated by what becomes possible when people and technology work well together. I have built software companies, brought technologies to international markets and helped shape complex IT landscapes."
+  - "Today, artificial intelligence gives me new room to shape things. I develop AI applications, build my own cloud platform and explore how people and AI agents can develop and run software together."
+  - "What drives me is understanding how things connect, discovering possibilities and turning ideas into something that makes a difference."
 
 
 
-sourceHash: "65fd11e6459549ad"
+sourceHash: "3f645c9c62f631a3"
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}

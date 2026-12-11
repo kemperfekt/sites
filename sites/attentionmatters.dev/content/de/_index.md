@@ -15,7 +15,9 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Hallo, ich bin Philipp. Ich arbeite seit jeher dort, wo Software auf Menschen trifft, an der Schnittstelle von Fachlichkeit und Technik. Heute baue ich KI-Systeme und betreibe dafür meine eigene Cloud-Infrastruktur."
+  - "Ich bin Philipp. Mich fasziniert, was möglich wird, wenn Menschen und Technologie gut zusammenspielen. Ich habe Softwareunternehmen aufgebaut, Technologien auf internationale Märkte gebracht und komplexe IT-Landschaften mitgestaltet."
+  - "Künstliche Intelligenz eröffnet mir heute einen neuen Gestaltungsspielraum. Ich entwickle KI-Anwendungen, baue meine eigene Cloud-Plattform und beschäftige mich mit der Frage, wie Menschen und KI-Agenten gemeinsam Software entwickeln und betreiben können."
+  - "Mich treibt dabei an, Zusammenhänge zu verstehen, Möglichkeiten zu entdecken und aus Ideen etwas Wirksames entstehen zu lassen."
 ---
 
 {{< section id="projects" title="Projekte" projects="true" />}}
