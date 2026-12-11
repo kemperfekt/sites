@@ -1,5 +1,4 @@
 {{ define "main" }}
-{{ if site.Params.project }}{{ partial "project-home.html" . }}{{ else }}
 <div class="hero-grid">
   <div class="hero">
     <h1>{{ .Title }}</h1>
@@ -22,5 +21,4 @@
   {{ end }}
 </div>
 {{ .Content }}
-{{ end }}
 {{ end }}

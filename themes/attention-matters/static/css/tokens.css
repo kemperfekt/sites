@@ -24,7 +24,7 @@
   --am-violet: #8B5CF6;     /* Halokline */
   --am-teal: #13B9A6;       /* WuffChat */
 
-  /* Set per site, e.g. --brand-accent: var(--am-cyan) on klarflux.de */
+  /* Set per site, e.g. --brand-accent: var(--am-cyan) on the klarflux page */
   --brand-accent: var(--am-orange);
 
   /* Semantic roles, light mode */
