@@ -1,24 +1,24 @@
 ---
 title: "halokline"
-outcome: "Experiments with local LLMs on my MacBook Air."
+outcome: "LLM engineering with local language models."
 story:
-  - label: "Context"
-    text: "Frontier models behind an API, like Claude or GPT, are extremely powerful. But they stay closed, and I want to get my hands on the model itself."
+  - label: "Starting point"
+    text: "I use powerful models like Claude or GPT via APIs. I want to understand what happens behind these interfaces."
   - label: "Problem"
-    text: "Some decisions need a real understanding of how an LLM works and of what local models let me shape."
+    text: "Well-founded architectural decisions require an understanding of how language models work, how capable they are, and where their limits lie."
   - label: "Approach"
-    text: "Pick a model, run it, adapt it, evaluate it and write down what I learn."
+    text: "On my MacBook Air, I run, explore, adapt and evaluate local language models. I document my findings through reproducible experiments."
   - label: "Outcome"
-    text: "I make better AI decisions: which model, local or API, and what it takes to adapt one."
+    text: "I want to be able to make informed decisions about which model is suitable for which use case, when running locally is worthwhile, and when model adaptation makes sense."
 layout: "project-page"
 mark: "halokline"
 project: "halokline"
-description: "Experiments with local LLMs on my MacBook Air."
+description: "LLM engineering with local language models."
 favicon: "/favicons/halokline.svg"
 repo:
   url: "https://github.com/kemperfekt/halokline"
   name: "kemperfekt/halokline"
   stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
-
-sourceHash: "2ab71392aa358f33"
+sourceHash: "7194dbc69723d9ae"
+machineTranslated: true
 ---

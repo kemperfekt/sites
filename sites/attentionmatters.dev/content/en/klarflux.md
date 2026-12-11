@@ -1,23 +1,24 @@
 ---
 title: "klarflux"
-outcome: "AI workflow for finding your dream job."
+outcome: "AI-supported job searching with a method."
 story:
-  - label: "Context"
-    text: "My own job search."
+  - label: "Starting point"
+    text: "My own search for a new professional path."
   - label: "Problem"
-    text: "The dream job is hard to find online: a lot of noise, little signal and a lot of manual work."
+    text: "Too many job adverts, too few relevant matches, and a lot of manual effort in searching, assessing and applying."
   - label: "Approach"
-    text: "Collect postings, assess them, pick the best, draft the application and track it."
+    text: "An AI-supported workflow that systematically gathers job adverts, matches them against my skills profile, evaluates them, and supports the creation of tailored applications."
   - label: "Outcome"
-    text: "I apply for the right jobs with less effort, and quickly when one comes up."
+    text: "I can apply quickly and in a targeted way for relevant jobs. I use the time I save to deepen my skills in orchestrating and evaluating AI-supported workflows."
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
-description: "AI workflow for finding your dream job."
+description: "AI-supported job searching with a method."
 favicon: "/favicons/klarflux.svg"
 repo:
   url: "https://github.com/kemperfekt/klarflux"
   name: "kemperfekt/klarflux"
   stack: ["LLM engineering", "Evaluation", "Python"]
-sourceHash: "8556eeaa17bc08d7"
+sourceHash: "2d515a6cc086600f"
+machineTranslated: true
 ---
