@@ -3,6 +3,7 @@
   <div class="hero project-hero">
     <div class="project-title">{{ partial "mark.html" site.Params.mark }}<h1>{{ .Title }}</h1></div>
     {{ with .Params.outcome }}<p class="lead">{{ . }}</p>{{ end }}
+    {{ with site.Params.cta }}<p class="cta"><a class="button" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="muted">{{ . }}</span>{{ end }}</p>{{ end }}
   </div>
   {{ with site.Params.repo }}
   <aside class="about-card repo-card" id="repository">

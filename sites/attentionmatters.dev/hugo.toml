@@ -50,8 +50,8 @@ text = "A lab for local language models on my own hardware."
 name = "WuffChat"
 tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
-url = "https://github.com/kemperfekt/dogbot"
-text = "WuffChat explains what your dog is trying to tell you, from the dog's point of view."
+url = "https://wuffchat.de/"
+text = "Chat with your dog and learn about its needs and behaviour."
 
 [[menus.main]]
 name = "Projects"

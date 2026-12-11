@@ -8,8 +8,7 @@ Landing pages of the Attention Matters brand family, built with [Hugo](https://g
 | fruehlux.de | `sites/fruehlux.de/` | Project page |
 | klarflux.de | `sites/klarflux.de/` | Project page |
 | halokline.de | `sites/halokline.de/` | Project page |
-
-`wuffchat.de` is served by the DogBot project.
+| wuffchat.de | `sites/wuffchat.de/` | Project page with a button to the chat on app.wuffchat.de (ADR-0023 in fruehlux) |
 
 A project page sets `project` in its `hugo.toml`. It lists the journal posts of that project from `sites/attentionmatters.dev/content/journal/` (mounted, not rendered) and links them to attentionmatters.dev; its legal links point there too.
 
