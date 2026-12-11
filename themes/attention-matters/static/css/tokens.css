@@ -19,7 +19,7 @@
   /* Brand accents: one per brand. Graphics only on light (below 3:1),
      usable as text on ink (6.7:1 or more, except violet 3.9:1 = large text only). */
   --am-orange: #F7901E;     /* Attention Matters */
-  --am-yellow: #FDB913;     /* FrühLux */
+  --am-yellow: #FDB913;     /* fruehlux */
   --am-cyan: #12B5E5;       /* Klarflux */
   --am-violet: #8B5CF6;     /* Halokline */
   --am-teal: #13B9A6;       /* WuffChat */

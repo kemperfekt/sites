@@ -1,6 +1,6 @@
 ---
 title: "WuffChat"
-outcome: "Chat with your dog and learn about its needs and behaviour."
+outcome: "Chat with a dog to understand its needs and behaviour."
 story:
   - label: "Context"
     text: "I qualified as a dog training consultant and was looking for a lightweight way to share what I know."

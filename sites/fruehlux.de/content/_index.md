@@ -1,6 +1,6 @@
 ---
 title: "fruehlux"
-outcome: "My own Kubernetes platform, built from code. Everything else runs on it."
+outcome: "Immutable cloud hosting platform for serving AI apps."
 story:
   - label: "Context"
     text: "Started in February 2026 as a learning project: to understand a cloud platform from the ground up."

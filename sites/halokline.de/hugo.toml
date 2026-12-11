@@ -10,7 +10,7 @@ enableRobotsTXT = false
 
 [params]
 mark = "halokline"
-description = "A lab for local language models on my own hardware."
+description = "Experiments with local LLMs on my MacBook Air."
 stance = ""
 # Project page: the journal posts with this project, linked to the umbrella site.
 project = "halokline"

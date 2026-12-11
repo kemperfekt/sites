@@ -1,6 +1,6 @@
 ---
 title: "klarflux"
-outcome: "A job search AI workflow to find your dream job quickly."
+outcome: "AI workflow for finding your dream job."
 story:
   - label: "Context"
     text: "My own job search."

@@ -1,6 +1,6 @@
 ---
 title: "halokline"
-outcome: "A lab for local language models on my own hardware."
+outcome: "Experiments with local LLMs on my MacBook Air."
 story:
   - label: "Context"
     text: "Frontier models behind an API, like Claude or GPT, are extremely powerful. But they stay closed, and I want to get my hands on the model itself."

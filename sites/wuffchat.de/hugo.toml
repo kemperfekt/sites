@@ -10,7 +10,7 @@ enableRobotsTXT = false
 
 [params]
 mark = "wuffchat"
-description = "Chat with your dog and learn about its needs and behaviour."
+description = "Chat with a dog to understand its needs and behaviour."
 stance = ""
 # Project page: the journal posts with this project, linked to the umbrella site.
 project = "WuffChat"
