@@ -10,4 +10,13 @@ story:
     text: "Collect postings, assess them, pick the best, draft the application and track it."
   - label: "Outcome"
     text: "I apply for the right jobs with less effort, and quickly when one comes up."
+layout: "project-page"
+mark: "klarflux"
+project: "klarflux"
+description: "AI workflow for finding your dream job."
+favicon: "/favicons/klarflux.svg"
+repo:
+  url: "https://github.com/kemperfekt/klarflux"
+  name: "kemperfekt/klarflux"
+  stack: ["LLM engineering", "Evaluation", "Python"]
 ---

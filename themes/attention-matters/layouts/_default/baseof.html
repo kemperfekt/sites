@@ -6,11 +6,11 @@
 <meta name="robots" content="noindex, nofollow">
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="{{ .Params.favicon | default "/favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
 </head>
-<body data-brand="{{ site.Params.mark }}">
+<body data-brand="{{ .Params.mark | default site.Params.mark }}">
 <a class="skip" href="#main">Skip to content</a>
 <div class="wrap">
   {{ partial "header.html" . }}

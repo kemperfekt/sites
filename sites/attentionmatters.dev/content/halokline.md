@@ -10,4 +10,13 @@ story:
     text: "Pick a model, run it, adapt it, evaluate it and write down what I learn."
   - label: "Outcome"
     text: "I make better AI decisions: which model, local or API, and what it takes to adapt one."
+layout: "project-page"
+mark: "halokline"
+project: "halokline"
+description: "Experiments with local LLMs on my MacBook Air."
+favicon: "/favicons/halokline.svg"
+repo:
+  url: "https://github.com/kemperfekt/halokline"
+  name: "kemperfekt/halokline"
+  stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
 ---

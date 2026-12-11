@@ -1,11 +1,11 @@
-{{- /* Home of a project site: mark, name, outcome; repository card; story; journal. */ -}}
+{{- /* A project page under its own path (ADR-0024 in kemperfekt/fruehlux): mark, name, outcome; repository card; story; journal. */ -}}
 <div class="hero-grid">
   <div class="hero project-hero">
-    <div class="project-title">{{ partial "mark.html" site.Params.mark }}<h1>{{ .Title }}</h1></div>
+    <div class="project-title">{{ partial "mark.html" .Params.mark }}<h1>{{ .Title }}</h1></div>
     {{ with .Params.outcome }}<p class="lead">{{ . }}</p>{{ end }}
-    {{ with site.Params.cta }}<p class="cta"><a class="button" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="muted">{{ . }}</span>{{ end }}</p>{{ end }}
+    {{ with .Params.cta }}<p class="cta"><a class="button" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="muted">{{ . }}</span>{{ end }}</p>{{ end }}
   </div>
-  {{ with site.Params.repo }}
+  {{ with .Params.repo }}
   <aside class="about-card repo-card" id="repository">
     <h2>Repository</h2>
     <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
@@ -25,16 +25,16 @@
   </ol>
 </section>
 {{ end }}
-{{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice site.Params.project) }}
+{{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice .Params.project) }}
 <section id="journal">
   <h2>Journal</h2>
   {{ with $posts }}
   <ul class="teasers">
     {{- range first 5 .ByDate.Reverse }}
-    <li lang="{{ .Params.textLang | default "en" }}"><a href="{{ site.Params.umbrella }}journal/{{ .File.ContentBaseName }}/">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
+    <li lang="{{ .Params.textLang | default "en" }}"><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
     {{- end }}
   </ul>
-  <p class="more"><a href="{{ site.Params.umbrella }}projects/{{ lower site.Params.project }}/">All {{ site.Params.project }} posts in the journal</a></p>
+  <p class="more"><a href="/projects/{{ lower $.Params.project }}/">All {{ $.Params.project }} posts in the journal</a></p>
   {{ else }}
   <p class="muted">No posts yet.</p>
   {{ end }}
