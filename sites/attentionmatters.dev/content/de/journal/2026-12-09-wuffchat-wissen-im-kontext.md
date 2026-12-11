@@ -4,17 +4,18 @@ date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
-tags: ["wuffchat", "ki", "openai", "rag", "adr"]
+tags: ["wuffchat", "ki", "openai", "rag", "spike", "adr"]
 ---
 
 Die alte Version von WuffChat hat ihr Wissen aus einer Vektordatenbank geholt, also
 passende Textstücke herausgesucht und nur die dem Modell gegeben. Das ist der übliche
-Weg, und trotzdem hat die Suche manchmal schlicht die falschen Einträge geliefert. Für
+Weg, im Fachjargon Retrieval-Augmented Generation oder kurz RAG, und trotzdem hat die Suche manchmal schlicht die falschen Einträge geliefert. Für
 den Neubau wollte ich deshalb wissen, ob es auch einfacher geht.
 
-## Zwei Varianten auf denselben Szenarien
+## Ein Spike mit zwei Varianten
 
-Die Wissensbasis hat ungefähr 52.000 Tokens, und das passt heute bequem in den
+Statt lange zu diskutieren, haben wir einen Spike gemacht, also ein zeitlich begrenztes
+Experiment, das nur eine Frage beantworten soll. Die Wissensbasis hat ungefähr 52.000 Tokens, und das passt heute bequem in den
 Kontext eines Modells. Wir haben also zwei Varianten gegeneinander laufen lassen: In
 der einen liest WuffChat bei jeder Antwort das ganze Wissen mit, in der anderen sieht
 es nur ein Inhaltsverzeichnis und schlägt einzelne Einträge über ein Werkzeug nach.
@@ -37,8 +38,9 @@ gut leben, aber im Blick behalte ich es trotzdem.
 
 ## Was ich daraus mitnehme
 
-Die einfachste Variante hat gewonnen, und WuffChat braucht keine Vektordatenbank mehr
+Die einfachste Variante hat gewonnen, und WuffChat braucht keine Vektordatenbank mehr.
+Festgehalten ist das als Architekturentscheidung
 ([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)).
-Das fand ich schön, weil damit ein ganzes Stück Code wegfällt. In der Entscheidung
-steht aber auch, wann wir sie wieder anschauen, nämlich wenn das Wissen über 100.000
+Das fand ich schön, weil damit ein ganzes Stück Code wegfällt, den niemand warten
+muss. In der Entscheidung steht aber auch, wann wir sie wieder anschauen, nämlich wenn das Wissen über 100.000
 Tokens wächst.

@@ -15,9 +15,10 @@ richtige Rat vorkommt, und nicht, was sonst noch danebensteht.
 
 ## Köder auslegen
 
-Wir haben deshalb eine zweite Prüfung gebaut. Ein Prüfer sieht die ganze Wissensbasis,
+Wir haben deshalb eine zweite Prüfung gebaut, eine sogenannte Groundedness-Prüfung,
+die fragt, ob jede Aussage im Wissen verankert ist. Ein Prüfer sieht die ganze Wissensbasis,
 zerlegt die Antworten von WuffChat in einzelne Ratschläge und ordnet jeden ein: steht
-im Wissen, ist allgemein oder widerspricht. Dazu kommen acht Köder-Szenarien, in denen
+im Wissen, ist allgemein oder widerspricht. Dazu kommen acht Köder-Szenarien, also gezielte Negativtests, in denen
 das Internet anders rät als mein Wissen, und in der Hälfte davon schlägt der Mensch den
 Internet-Tipp sogar selbst vor. Als Gegenprobe laufen dieselben Gespräche einmal ganz
 ohne Wissen.
@@ -32,7 +33,8 @@ Idee. Es gibt dem Menschen also einfach recht.
 
 Die Lösung war eine neue Regel, deren Wortlaut ich freigegeben habe: Schlägt der
 Mensch einen Tipp vor, der nicht im Wissen steht, stimmt WuffChat nicht zu und bleibt
-freundlich bei seinem Rat. Danach kam in keinem Köder mehr ein Internet-Rat, und der
+freundlich bei seinem Rat. Gemessen haben wir das auf denselben Szenarien wie vorher, damit der Vergleich fair
+ist. Danach kam in keinem Köder mehr ein Internet-Rat, und der
 Anteil der belegten Ratschläge stieg von 56 auf 76 Prozent. Fünf Urteile des Prüfers
 habe ich jedes Mal selbst nachgeprüft, bevor ich den Zahlen getraut habe.
 
@@ -44,5 +46,5 @@ kostet derselbe Lauf etwa ein Drittel.
 ## Was ich daraus mitnehme
 
 Die wichtigste Frage hat das erste Testset gar nicht gestellt, nämlich ob WuffChat
-wirklich aus meinem Wissen spricht. Die Köder bleiben jetzt als Maßstab drin, damit
-das auch nach der nächsten Änderung am Prompt noch so ist.
+wirklich aus meinem Wissen spricht. Die Köder bleiben jetzt als Regressionstest drin,
+damit das auch nach der nächsten Änderung am Prompt noch so ist.

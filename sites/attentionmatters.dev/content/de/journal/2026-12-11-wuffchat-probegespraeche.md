@@ -21,7 +21,8 @@ Nacht chattet, könnte trotzdem eine Rechnung erzeugen, die ich nicht haben will
 
 ## Mehrere Zäune hintereinander
 
-Jeder Besucher bekommt jetzt zwei Probegespräche mit höchstens zehn Nachrichten.
+In der Security nennt man das Defense in Depth, also mehrere Schutzschichten, von
+denen keine allein perfekt sein muss. Jeder Besucher bekommt jetzt zwei Probegespräche mit höchstens zehn Nachrichten.
 Gezählt wird über ein Cookie und zusätzlich über die IP-Adresse, die aber nur als
 gesalzener Hash im Arbeitsspeicher liegt. Zuerst hatten wir nur ein Probegespräch
 vorgesehen, das kam mir dann aber doch zu knapp vor. Danach erscheint ein kurzer
@@ -32,11 +33,12 @@ aber für etwas Einfacheres entschieden: Der Chat antwortet nur, wenn die Anfrag
 der eigenen Seite kommt, und Suchmaschinen sollen ihn gar nicht erst aufnehmen. Ein
 ferngesteuerter Browser kommt da natürlich trotzdem durch. Deshalb gibt es als harte
 Grenze ein Tagesbudget von 50 Cent, gerechnet aus dem tatsächlichen Verbrauch, den
-OpenAI meldet. Ist es aufgebraucht, ruht WuffChat bis zum nächsten Tag.
+OpenAI meldet. Ist es aufgebraucht, ruht WuffChat bis zum nächsten Tag. Und darunter liegt noch das
+Ausgabenlimit in meinem OpenAI-Konto.
 
 ## Was nicht perfekt ist
 
-Die Zähler liegen nur im Arbeitsspeicher, nach jedem Deployment fangen sie also wieder
+Das sind bewusst in Kauf genommene Kompromisse. Die Zähler liegen nur im Arbeitsspeicher, nach jedem Deployment fangen sie also wieder
 bei null an. Für eine Vorschau finde ich das vertretbar, weil das Budget trotzdem
 greift. Und Menschen hinter derselben IP-Adresse, etwa in einem Büro, teilen sich ihre
 Probegespräche.

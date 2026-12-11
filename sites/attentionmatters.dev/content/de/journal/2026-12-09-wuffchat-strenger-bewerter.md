@@ -7,9 +7,10 @@ projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "evaluation", "llm-as-a-judge"]
 ---
 
-Ob WuffChat gut antwortet, misst ein Testset mit gut 20 Szenarien. Ein Modell spielt
-dabei einen Hundehalter, WuffChat antwortet, und ein zweites, stärkeres Modell prüft
-das Gespräch Kriterium für Kriterium. Das funktioniert, aber ein Modell, das bewertet,
+Ob WuffChat gut antwortet, misst ein Testset mit gut 20 Szenarien, im KI-Umfeld
+Evaluation oder kurz Eval genannt. Ein Modell spielt dabei einen Hundehalter, WuffChat
+antwortet, und ein zweites, stärkeres Modell prüft das Gespräch Kriterium für
+Kriterium. Das Muster heißt „LLM as a Judge“, also ein Sprachmodell als Richter. Das funktioniert, aber ein Modell, das bewertet,
 muss man selbst auch prüfen, und genau das war an diesem Tag dran.
 
 ## Erst einmal die Gespräche sehen
@@ -17,13 +18,13 @@ muss man selbst auch prüfen, und genau das war an diesem Tag dran.
 Das erste Hindernis war ganz banal: Die Zusammenfassung des Laufs in GitHub Actions
 konnten wir über die Schnittstelle nicht auslesen, also auch die Gespräche nicht, die
 ich prüfen wollte. Seitdem schreibt jeder Lauf den kompletten Bericht mit allen
-Gesprächen zusätzlich ins Log. Das sind Testgespräche mit simulierten Menschen, da
+Gesprächen zusätzlich ins Log der CI-Pipeline. Das sind Testgespräche mit simulierten Menschen, da
 steht also nichts Persönliches drin.
 
 ## Zu streng, dann noch strenger
 
 Die meisten verfehlten Kriterien betrafen gar nicht das Wissen, sondern Wiederholungen.
-Ich habe mir sechs typische Fälle selbst angesehen und war ehrlich gesagt überrascht:
+Ich habe mir sechs typische Fälle als Stichprobe selbst angesehen und war ehrlich gesagt überrascht:
 Der Bewerter hat schon kurze Wendungen wie „Wenn du magst“ als Wiederholung gewertet,
 und auch, wenn WuffChat auf eine wiederholte Frage noch einmal Nein gesagt hat.
 
@@ -35,9 +36,10 @@ wiederholte Sätze als Fehler gelten, lag das Ergebnis bei 93 statt 83 Prozent.
 
 ## Was ich daraus mitnehme
 
-Einem Modell zu sagen, was erlaubt ist, hat besser funktioniert, als ihm noch genauer
+Der Bewerter ist selbst ein Stück Testinfrastruktur, und die muss man genauso
+kalibrieren wie alles andere. Einem Modell zu sagen, was erlaubt ist, hat besser funktioniert, als ihm noch genauer
 zu sagen, was verboten ist. Und ein einzelner Lauf schwankt um mehrere Prozentpunkte,
-weil keins der Modelle immer gleich antwortet. Deshalb entscheidet die Schwelle von
-85 Prozent jetzt über zwei Läufe zusammen, und jede Änderung an einem Kriterium
+weil keins der Modelle immer gleich antwortet. Deshalb entscheidet das Quality Gate, also die Schwelle von 85 Prozent, an der die
+CI rot wird, jetzt über zwei Läufe zusammen, und jede Änderung an einem Kriterium
 bekommt eine neue Versionsnummer, damit alte und neue Zahlen nicht durcheinander
 geraten.
