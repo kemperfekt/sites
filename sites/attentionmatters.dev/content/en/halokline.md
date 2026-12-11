@@ -19,5 +19,6 @@ repo:
   url: "https://github.com/kemperfekt/halokline"
   name: "kemperfekt/halokline"
   stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
-sourceHash: "e2e47c19ca47e4e8"
+
+sourceHash: "2ab71392aa358f33"
 ---

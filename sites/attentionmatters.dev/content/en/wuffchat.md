@@ -19,5 +19,6 @@ repo:
   url: "https://github.com/kemperfekt/dogbot"
   name: "kemperfekt/dogbot"
   stack: ["AI agent", "OpenAI API", "Evaluation"]
-sourceHash: "3b71f06be90eb674"
+
+sourceHash: "df1ceeeff9e28b76"
 ---
