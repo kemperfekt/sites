@@ -9,5 +9,5 @@ story:
   - label: "Approach"
     text: "A chatbot draws on the dog knowledge I prepared. In dialogue it learns what you experience with your dog, finds the causes and suggests ways forward."
   - label: "Outcome"
-    text: "You get to know your dog's instinctive behaviour, learn to communicate with it clearly and build a strong bond."
+    text: "Owners get to know their dog's instinctive behaviour, learn to communicate with it clearly and build a strong bond."
 ---
