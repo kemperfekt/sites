@@ -19,7 +19,7 @@ I have not appointed a data protection officer, as there is no obligation to do 
 
 ## 2. In short
 
-- These websites set **no cookies** and use **no tracking**, no analytics, no advertising and no social media plugins.
+- These websites set **no cookies** (exception: one technically necessary cookie in the chat on wuffchat.de, section 6) and use **no tracking**, no analytics, no advertising and no social media plugins.
 - No fonts, scripts or images are loaded from third-party servers.
 - All sites run on my own server at Hetzner Online GmbH in a data centre in the EU.
 - Only the chat on **wuffchat.de** passes content to a third party: your messages are sent to OpenAI's API so that an answer can be generated (section 6).
@@ -52,13 +52,14 @@ On wuffchat.de you can chat with Balu, an **AI chatbot**. Balu is not a human; h
 
 - the text of your messages and Balu's answers (conversation history),
 - a random session identifier that keeps the conversation together,
-- your IP address, to limit abuse (number of messages per address).
+- your IP address, to limit abuse and costs (number of messages and new conversations per address). It is stored only as a checksum (hash) with a random key that is created anew at every restart,
+- a cookie `wuffchat_trial` with the value "1" or "2", which counts how many of the two trial conversations this browser has had. It contains no identifier, is sent back only to app.wuffchat.de and expires after 30 days. You can delete it in your browser at any time.
 
 Please **do not enter names, contact details, health data or other sensitive information** about yourself or others. You don't need them for your question about your dog.
 
 **How long**
 
-The conversation history, session identifier and per-IP counters are kept only in the server's memory and are never written to disk or a database. A conversation is deleted at the latest one hour after the last message, and whenever the service restarts. The chat service's logs contain no conversation content.
+The conversation history, session identifier and per-IP counters are kept only in the server's memory and are never written to disk or a database. A conversation is deleted at the latest one hour after the last message, the per-IP counters at the latest after 24 hours, and both whenever the service restarts. The chat service's logs contain no conversation content.
 
 **Transfer to OpenAI**
 
@@ -70,7 +71,7 @@ To generate an answer, the conversation so far is sent to OpenAI's application p
 
 **Legal basis**
 
-Processing your messages is necessary to provide the chat you choose to use (Art. 6(1)(b) GDPR). Processing your IP address to limit abuse and costs is based on my legitimate interest in secure, affordable operation (Art. 6(1)(f) GDPR).
+Processing your messages is necessary to provide the chat you choose to use (Art. 6(1)(b) GDPR). Processing your IP address and the cookie to limit abuse and costs are based on my legitimate interest in secure, affordable operation (Art. 6(1)(f) GDPR). The cookie is strictly necessary for the chat you request, because it is a free preview limited to two conversations per person; therefore no consent is required (Section 25(2) no. 2 TDDDG).
 
 ## 7. Contact by email
 

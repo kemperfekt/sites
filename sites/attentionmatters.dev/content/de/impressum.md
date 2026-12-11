@@ -27,3 +27,7 @@ Die Inhalte dieser Seiten wurden mit Sorgfalt erstellt. Für Inhalte externer We
 **Hinweis zu KI-gestützten Inhalten**
 
 Ich entwickle KI-Systeme und setze KI-Werkzeuge auch bei der Erstellung von Code und Texten ein. Antworten des Chatbots auf wuffchat.de werden vollständig von einem KI-Modell erzeugt.
+
+**Automatisierter Zugriff**
+
+Automatisierter Zugriff auf WuffChat, etwa durch Skripte, Bots oder KI-Agenten, ist nicht gestattet.
