@@ -10,7 +10,7 @@ tags: ["wuffchat", "ki", "openai", "rag", "spike", "adr"]
 Die alte Version von WuffChat hat ihr Wissen aus einer Vektordatenbank geholt, also
 passende Textstücke herausgesucht und nur die dem Modell gegeben. Das ist der übliche
 Weg, im Fachjargon Retrieval-Augmented Generation oder kurz RAG, und trotzdem hat die Suche manchmal schlicht die falschen Einträge geliefert. Für
-den Neubau wollte ich deshalb wissen, ob es auch einfacher geht.
+den Umbau wollte ich deshalb wissen, ob es auch einfacher geht.
 
 ## Ein Spike mit zwei Varianten
 

@@ -1,5 +1,5 @@
 ---
-title: "Erst das Review, dann der Neubau"
+title: "Erst das Review, dann der Umbau"
 date: 2026-11-12
 draft: false
 textLang: "de"
@@ -8,7 +8,7 @@ tags: ["wuffchat", "ki", "review", "lessons-learned"]
 ---
 
 WuffChat ist nicht mein erster Versuch, einen Hund im Chat sein Verhalten erklären zu
-lassen. Bevor ich im November noch einmal neu angefangen habe, habe ich deshalb erst
+lassen. Bevor ich im November mit dem Umbau angefangen habe, habe ich deshalb erst
 einmal ein ehrliches Review der alten Versionen geschrieben, also aufgeschrieben, was
 sie konnten, was nicht und was ich daraus lerne.
 
@@ -32,7 +32,7 @@ es gab zwar Unit-Tests für den Code, aber keine Messung, ob eine Änderung die 
 besser gemacht hat. Das habe ich nur gefühlt. Das
 [Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2)
 steht jetzt im README, und aus den Lessons Learned sind die Leitplanken für den
-Neubau entstanden, jede als eigene Architekturentscheidung (ADR): Das Modell führt das
+Umbau entstanden, jede als eigene Architekturentscheidung (ADR): Das Modell führt das
 Gespräch, der Code setzt nur harte Grenzen, es gibt kein selbst gebautes
 Agenten-Framework, Schlüssel liegen nur auf dem Server, und vor allem gibt es ein
 Testset als Qualitätsmaßstab.
@@ -41,5 +41,5 @@ Testset als Qualitätsmaßstab.
 
 Ehrlich gesagt war das Aufschreiben unangenehmer als das Programmieren, weil man sich
 dabei die eigenen Umwege noch einmal anschauen muss. Aber es hat sich gelohnt, denn
-jede Leitplanke für den Neubau geht auf einen konkreten Fehler zurück, und wenn eine
+jede Leitplanke für den Umbau geht auf einen konkreten Fehler zurück, und wenn eine
 davon später im Weg steht, weiß ich wenigstens, warum sie da ist.
