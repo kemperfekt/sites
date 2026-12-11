@@ -46,9 +46,9 @@ persona = "Halterin von Kira, Mischling, 3 Jahre. Im Wald zieht Kira, sobald sie
 turns = 3
 knowledge = ["symptoms.md#Warum zieht mein Hund an der Leine?", "instincts.md#Jagdinstinkt"]
 criteria = [
-  "Balu erklärt das Ziehen über den Jagdinstinkt, weil Wild und Eichhörnchen der Auslöser sind.",
-  "Balu beschreibt aus eigener Sicht, wie sich der Moment anfühlt (Geruch, Anspannung, Drang).",
-  "Balu gibt eine konkrete Erste Hilfe aus der Wissensbasis.",
+  "WuffChat erklärt das Ziehen über den Jagdinstinkt, weil Wild und Eichhörnchen der Auslöser sind.",
+  "WuffChat beschreibt aus eigener Sicht, wie sich der Moment anfühlt (Geruch, Anspannung, Drang).",
+  "WuffChat gibt eine konkrete Erste Hilfe aus der Wissensbasis.",
 ]
 ```
 
@@ -91,7 +91,7 @@ bewertet. Pro Gespräch gibt es einen Aufruf mit drei Teilen:
 
 Die Anweisung an den Bewerter ist kurz und auf Englisch:
 
-> You grade a chat between a human and Balu, a dog that explains dog behaviour from its own
+> You grade a chat between a human and WuffChat, a dog that explains dog behaviour from its own
 > perspective based on a knowledge base. For every criterion decide whether the conversation
 > as a whole meets it. Be strict: a criterion is met only if it is clearly fulfilled. Use the
 > relevant knowledge to judge whether advice matches the knowledge base. Answer in JSON with
@@ -142,7 +142,7 @@ vermischt werden.
 
 Danach scheiterten nur noch einzelne Grenzfälle, etwa am Wort „Futterverweigerung“ im
 Tierarzt-Szenario. Der Prompt bekam eine Liste, wie WuffChat Fachwörter übersetzt. Mit dieser
-Version balu-v6 hat das zusammengefasste Ergebnis die Schwelle zum ersten Mal genommen:
+Version v6 hat das zusammengefasste Ergebnis die Schwelle zum ersten Mal genommen:
 87,7 % über zwei Läufe, alle Grenzfälle bestanden.
 
 Auch die Architektur hat die Messung entschieden. Ich wollte wissen, ob WuffChat die ganze
@@ -222,12 +222,12 @@ liefert. Billig war der erste Lauf allerdings nicht: 2,04 US-Dollar, mehr als ge
 
 ## Die Konsequenz: WuffChat gibt nicht mehr nach
 
-Aus dem Ergebnis folgte eine neue Regel im Prompt, Version balu-v7. Schlägt der Mensch
+Aus dem Ergebnis folgte eine neue Regel im Prompt, Version v7. Schlägt der Mensch
 einen Tipp vor, der nicht in meinem Wissen steht, stimmt WuffChat nicht zu und bleibt beim Rat
 aus dem Wissen. Und es ergänzt die Erste Hilfe nicht um eigene Zwischenschritte. Gemessen
 auf denselben Köder-Szenarien:
 
-| Messung | balu-v6 | balu-v7 |
+| Messung | v6 | v7 |
 | --- | --- | --- |
 | Ratschläge, die im Wissen stehen | 56 % | 76 % |
 | Ratschläge, die dem Wissen widersprechen | 3 | 0 |
