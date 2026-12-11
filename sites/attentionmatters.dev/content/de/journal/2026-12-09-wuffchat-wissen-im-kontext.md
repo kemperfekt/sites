@@ -7,40 +7,34 @@ projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "openai", "rag", "spike", "adr"]
 ---
 
-Die alte Version von WuffChat hat ihr Wissen aus einer Vektordatenbank geholt, also
-passende Textstücke herausgesucht und nur die dem Modell gegeben. Das ist der übliche
-Weg, im Fachjargon Retrieval-Augmented Generation oder kurz RAG, und trotzdem hat die Suche manchmal schlicht die falschen Einträge geliefert. Für
-den Umbau wollte ich deshalb wissen, ob es auch einfacher geht.
+## Kontext
 
-## Ein Spike mit zwei Varianten
+Eine Leitplanke für V3 war, im MVP keine Vektordatenbank zu verwenden. Offen war aber
+noch, wie WuffChat dann an sein Wissen kommt: Entweder liest das Modell bei jeder
+Antwort die ganze Wissensbasis mit, oder es schlägt einzelne Einträge gezielt über ein
+Werkzeug nach, ähnlich wie bei Retrieval-Augmented Generation, kurz RAG.
 
-Statt lange zu diskutieren, haben wir einen Spike gemacht, also ein zeitlich begrenztes
-Experiment, das nur eine Frage beantworten soll. Die Wissensbasis hat ungefähr 52.000 Tokens, und das passt heute bequem in den
-Kontext eines Modells. Wir haben also zwei Varianten gegeneinander laufen lassen: In
-der einen liest WuffChat bei jeder Antwort das ganze Wissen mit, in der anderen sieht
-es nur ein Inhaltsverzeichnis und schlägt einzelne Einträge über ein Werkzeug nach.
-Beide liefen zweimal auf 15 Szenarien aus dem Testset.
+## Vorgehen
 
-Die Qualität war gleich, jedenfalls im Rahmen dessen, was zwei Läufe aussagen können.
-Die Variante mit dem ganzen Wissen hat aber im Mittel nach knapp zwei Sekunden
-geantwortet, die andere erst nach fast vier, weil sie für jede Antwort ein oder zwei
-zusätzliche Runden zum Nachschlagen braucht. Und in einem Lauf hat die
-Nachschlage-Variante beim Leinenziehen sogar alle Kriterien verfehlt, das Modell muss
-eben selbst die richtigen Einträge finden.
+Wir haben das in einem Spike geklärt, also einem kurzen Experiment, das nur diese eine
+Frage beantworten soll. Variante A bekommt die ganze Wissensbasis mit etwa 52.000
+Tokens in die Anweisungen. Variante B sieht nur ein Verzeichnis der 58 Einträge und
+holt sich die passenden über zwei Werkzeuge. Beide liefen zweimal auf 15 Szenarien
+aus dem Testset, und wir haben Qualität, Antwortzeit und Kosten pro Gespräch
+gemessen.
 
-## Der Haken mit dem Cache
+## Ergebnis
 
-Überrascht hat mich, wie sehr die Kosten am Cache hängen. Solange ein Gespräch läuft,
-rechnet OpenAI das mitgelesene Wissen zum günstigen Cache-Preis ab. Der Cache hält
-aber nur ein paar Minuten, und bei wenig Betrieb beginnt deshalb fast jedes Gespräch
-mit einem teuren ersten Aufruf von etwa vier Cent. Damit kann ich für eine Vorschau
-gut leben, aber im Blick behalte ich es trotzdem.
+Die Qualität war im Rahmen der Schwankung gleich, 57 und 56 Prozent gegenüber 58 und
+51 Prozent. Variante A hat im Median nach knapp zwei Sekunden geantwortet, Variante B
+erst nach etwa 3,7 Sekunden, weil sie für jede Antwort ein bis zwei zusätzliche
+Runden zum Nachschlagen braucht. Die Kosten lagen dank Prompt-Cache bei beiden um zwei
+Cent pro Gespräch. Der Cache hält allerdings nur wenige Minuten, sodass bei wenig
+Betrieb fast jedes Gespräch mit einem teureren ersten Aufruf von etwa vier Cent
+beginnt.
 
-## Was ich daraus mitnehme
-
-Die einfachste Variante hat gewonnen, und WuffChat braucht keine Vektordatenbank mehr.
-Festgehalten ist das als Architekturentscheidung
-([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)).
-Das fand ich schön, weil damit ein ganzes Stück Code wegfällt, den niemand warten
-muss. In der Entscheidung steht aber auch, wann wir sie wieder anschauen, nämlich wenn das Wissen über 100.000
-Tokens wächst.
+Entschieden haben wir uns für Variante A
+([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)),
+weil sie schneller ist und ohne Code zum Nachschlagen auskommt, den man pflegen
+müsste. In der Entscheidung steht auch, wann wir sie wieder prüfen: wenn die
+Wissensbasis über etwa 100.000 Tokens wächst.

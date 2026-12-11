@@ -7,44 +7,33 @@ projects: ["WuffChat"]
 tags: ["wuffchat", "kosten", "sicherheit", "openai"]
 ---
 
-Seit heute kann man auf app.wuffchat.de ohne Anmeldung mit WuffChat chatten. Vorher
-ging das nur mit meinem GitHub-Konto. Bevor wir den Chat geöffnet haben, musste ich mir
-aber eine Frage stellen, die bei einer normalen Website gar nicht aufkommt: Was
-passiert, wenn jemand sehr viel chattet?
+## Kontext
 
-## Jede Antwort kostet Geld
+Bis heute war der Chat nur mit meinem GitHub-Konto erreichbar. Damit ihn jeder ohne
+Anmeldung auf app.wuffchat.de ausprobieren kann, musste vorher klar sein, was das
+kosten kann. Die erste Nachricht eines Gesprächs kostet etwa 4,5 Cent, weil das ganze
+Wissen dann noch nicht im Cache liegt, jede weitere unter einem Cent, also etwa 7 Cent
+für ein Gespräch mit fünf Nachrichten. Ein Skript, das die ganze Nacht chattet, könnte
+trotzdem eine spürbare Rechnung erzeugen.
 
-Die erste Nachricht eines Gesprächs kostet ungefähr 4,5 Cent, weil das ganze Wissen
-dann noch nicht im Cache liegt, jede weitere unter einem Cent. Ein Gespräch mit fünf
-Nachrichten liegt also bei etwa 7 Cent. Das ist wenig, aber ein Skript, das die ganze
-Nacht chattet, könnte trotzdem eine Rechnung erzeugen, die ich nicht haben will.
+## Vorgehen
 
-## Mehrere Zäune hintereinander
+Wir haben mehrere Schutzschichten hintereinander gelegt, in der Security heißt das
+Defense in Depth. Die erste Version hatte ein Probegespräch pro Besucher, ein
+Tagesbudget und höchstens zehn Nachrichten pro Gespräch. Nach meinem Feedback wurden
+daraus zwei Probegespräche, gezählt über ein Cookie und über die IP-Adresse, die nur
+als gesalzener Hash im Arbeitsspeicher liegt. Gegen Bots habe ich mich für eine
+Herkunftsprüfung entschieden und gegen eine Rechenaufgabe im Browser: Der Chat
+antwortet nur auf Anfragen von der eigenen Seite, und Suchmaschinen sollen ihn nicht
+aufnehmen. Danach hat fruehlux den Chat ohne Anmeldung freigegeben.
 
-In der Security nennt man das Defense in Depth, also mehrere Schutzschichten, von
-denen keine allein perfekt sein muss. Jeder Besucher bekommt jetzt zwei Probegespräche mit höchstens zehn Nachrichten.
-Gezählt wird über ein Cookie und zusätzlich über die IP-Adresse, die aber nur als
-gesalzener Hash im Arbeitsspeicher liegt. Zuerst hatten wir nur ein Probegespräch
-vorgesehen, das kam mir dann aber doch zu knapp vor. Danach erscheint ein kurzer
-Hinweis mit meiner E-Mail-Adresse.
+## Ergebnis
 
-Gegen Bots hatte ich auch eine kleine Rechenaufgabe im Browser überlegt, mich dann
-aber für etwas Einfacheres entschieden: Der Chat antwortet nur, wenn die Anfrage von
-der eigenen Seite kommt, und Suchmaschinen sollen ihn gar nicht erst aufnehmen. Ein
-ferngesteuerter Browser kommt da natürlich trotzdem durch. Deshalb gibt es als harte
-Grenze ein Tagesbudget von 50 Cent, gerechnet aus dem tatsächlichen Verbrauch, den
-OpenAI meldet. Ist es aufgebraucht, ruht WuffChat bis zum nächsten Tag. Und darunter liegt noch das
-Ausgabenlimit in meinem OpenAI-Konto.
-
-## Was nicht perfekt ist
-
-Das sind bewusst in Kauf genommene Kompromisse. Die Zähler liegen nur im Arbeitsspeicher, nach jedem Deployment fangen sie also wieder
-bei null an. Für eine Vorschau finde ich das vertretbar, weil das Budget trotzdem
-greift. Und Menschen hinter derselben IP-Adresse, etwa in einem Büro, teilen sich ihre
-Probegespräche.
-
-## Was ich daraus mitnehme
-
-Keiner dieser Zäune ist für sich allein dicht, aber zusammen halten sie die Kosten
-berechenbar. Am meisten beruhigt mich ehrlich gesagt das Budget, weil es auch dann
-greift, wenn alles andere versagt.
+Seit heute Mittag ist WuffChat öffentlich erreichbar. Sind die zwei Probegespräche
+aufgebraucht, erscheint ein Hinweis mit meiner E-Mail-Adresse, auf Deutsch oder
+Englisch je nach Browsersprache. Die harte Grenze ist das Tagesbudget von 50 Cent,
+berechnet aus dem tatsächlichen Verbrauch, den OpenAI meldet, und darunter liegt noch
+das Limit im OpenAI-Konto. Bewusst in Kauf genommen haben wir, dass die Zähler nach
+einem Deployment wieder bei null beginnen, dass ein ferngesteuerter Browser die
+Herkunftsprüfung besteht und dass sich Menschen hinter derselben IP-Adresse ihre
+Probegespräche teilen. Gegen all das hilft am Ende das Budget.

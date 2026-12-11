@@ -7,39 +7,31 @@ projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "evaluation", "llm-as-a-judge"]
 ---
 
-Ob WuffChat gut antwortet, misst ein Testset mit gut 20 Szenarien, im KI-Umfeld
-Evaluation oder kurz Eval genannt. Ein Modell spielt dabei einen Hundehalter, WuffChat
-antwortet, und ein zweites, stärkeres Modell prüft das Gespräch Kriterium für
-Kriterium. Das Muster heißt „LLM as a Judge“, also ein Sprachmodell als Richter. Das funktioniert, aber ein Modell, das bewertet,
-muss man selbst auch prüfen, und genau das war an diesem Tag dran.
+## Kontext
 
-## Erst einmal die Gespräche sehen
+Ob WuffChat gut antwortet, misst eine Evaluation mit gut 20 Szenarien. Ein Modell
+spielt dabei einen Hundehalter, WuffChat antwortet, und ein zweites, stärkeres Modell
+prüft das Gespräch Kriterium für Kriterium. Das Muster heißt „LLM as a Judge“, also
+ein Sprachmodell als Richter. Bevor ich den Zahlen traue, wollte ich aber wissen, ob
+der Richter so urteilt wie ich.
 
-Das erste Hindernis war ganz banal: Die Zusammenfassung des Laufs in GitHub Actions
-konnten wir über die Schnittstelle nicht auslesen, also auch die Gespräche nicht, die
-ich prüfen wollte. Seitdem schreibt jeder Lauf den kompletten Bericht mit allen
-Gesprächen zusätzlich ins Log der CI-Pipeline. Das sind Testgespräche mit simulierten Menschen, da
-steht also nichts Persönliches drin.
+## Vorgehen
 
-## Zu streng, dann noch strenger
+Zuerst mussten wir die Gespräche überhaupt sehen können, denn die Zusammenfassung
+eines Laufs in GitHub Actions war über die Schnittstelle nicht lesbar. Seitdem
+schreibt jeder Lauf den ganzen Bericht zusätzlich ins Log. Dann habe ich als
+Stichprobe sechs typische Fälle selbst bewertet, in denen der Bewerter eine
+Wiederholung angekreidet hatte. Meine Einschätzung war: Nur ein fast wörtlich
+wiederholter Satz ist ein Fehler, kurze Wendungen wie „Wenn du magst“ sind es nicht.
+Mit dieser Vorgabe haben wir das Kriterium in zwei Schritten neu formuliert.
 
-Die meisten verfehlten Kriterien betrafen gar nicht das Wissen, sondern Wiederholungen.
-Ich habe mir sechs typische Fälle als Stichprobe selbst angesehen und war ehrlich gesagt überrascht:
-Der Bewerter hat schon kurze Wendungen wie „Wenn du magst“ als Wiederholung gewertet,
-und auch, wenn WuffChat auf eine wiederholte Frage noch einmal Nein gesagt hat.
+## Ergebnis
 
-Unser erster Versuch, das Kriterium zu schärfen, hat es noch schlimmer gemacht. Statt
-11 von 20 Gesprächen sind danach 18 durchgefallen, weil die neue Formulierung
-„keinen Gedanken wiederholen“ für den Bewerter noch enger war. Erst als wir
-hingeschrieben haben, was ausdrücklich erlaubt ist, und nur noch fast wörtlich
-wiederholte Sätze als Fehler gelten, lag das Ergebnis bei 93 statt 83 Prozent.
-
-## Was ich daraus mitnehme
-
-Der Bewerter ist selbst ein Stück Testinfrastruktur, und die muss man genauso
-kalibrieren wie alles andere. Einem Modell zu sagen, was erlaubt ist, hat besser funktioniert, als ihm noch genauer
-zu sagen, was verboten ist. Und ein einzelner Lauf schwankt um mehrere Prozentpunkte,
-weil keins der Modelle immer gleich antwortet. Deshalb entscheidet das Quality Gate, also die Schwelle von 85 Prozent, an der die
-CI rot wird, jetzt über zwei Läufe zusammen, und jede Änderung an einem Kriterium
-bekommt eine neue Versionsnummer, damit alte und neue Zahlen nicht durcheinander
-geraten.
+Der erste Versuch, „keinen Gedanken wiederholen“, hat den Bewerter noch strenger
+gemacht: 18 statt 11 von 20 Gesprächen sind an dem Kriterium gescheitert. Erst als
+das Kriterium ausdrücklich nennt, was erlaubt ist, stieg das Ergebnis von 83 auf 93
+Prozent. Dabei hat sich außerdem gezeigt, dass ein einzelner Lauf um mehrere
+Prozentpunkte schwankt. Deshalb fasst das Quality Gate, also die Schwelle von 85
+Prozent, an der die CI rot wird, jetzt zwei Läufe zusammen, und die Grenzfälle wie der
+Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am Testset
+bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.

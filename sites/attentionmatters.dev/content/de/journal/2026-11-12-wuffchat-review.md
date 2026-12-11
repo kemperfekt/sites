@@ -4,42 +4,37 @@ date: 2026-11-12
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
-tags: ["wuffchat", "ki", "review", "lessons-learned"]
+tags: ["wuffchat", "review", "adr", "ci"]
 ---
 
-WuffChat ist nicht mein erster Versuch, einen Hund im Chat sein Verhalten erklären zu
-lassen. Bevor ich im November mit dem Umbau angefangen habe, habe ich deshalb erst
-einmal ein ehrliches Review der alten Versionen geschrieben, also aufgeschrieben, was
-sie konnten, was nicht und was ich daraus lerne.
+## Kontext
 
-## Zwei Anläufe
+WuffChat gab es schon einmal. Die Version 2 lief ab Mai 2025 auf Scalingo, mit einem
+fest programmierten Gesprächsablauf, also einer Zustandsmaschine, und einer
+Vektordatenbank für das Wissen. Ein erster Versuch, das mit einer selbst gebauten
+Agenten-Logik zu ersetzen, wurde im Sommer 2025 abgebrochen, und Ende 2025 habe ich
+V2 aus Kostengründen abgeschaltet. Für Version 3 wollte ich im bestehenden Repository
+weitermachen, aber vorher wissen, worauf ich aufbaue.
 
-Die Version von 2025 lief tatsächlich in Produktion. Der Gesprächsablauf war aber fest
-im Code verdrahtet, als Zustandsmaschine mit vorgegebenen Schritten, und das Wissen kam
-per Suche aus einer Vektordatenbank. Sobald eine Antwort nicht zum erwarteten Schritt
-gepasst hat, hat sich der Bot im Kreis gedreht. Im Sommer habe ich dann versucht, das
-mit einer selbst gebauten Agenten-Architektur zu lösen, mit Zielen und Annahmen über
-den Hund. Der Agent hat Name, Rasse und Anliegen zwar richtig erkannt, die Ziele aber
-nie als erledigt markiert, und deshalb hat er immer wieder nach denselben Dingen
-gefragt. Nach mehreren Runden Debugging habe ich den Versuch abgebrochen, und Ende 2025
-habe ich die alte Version aus Kostengründen abgeschaltet.
+## Vorgehen
 
-## Was im Review steht
+Am 12. November haben wir das an einem Tag in vier Pull Requests vorbereitet. Zuerst
+kam ein [Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2)
+von V2, jede Aussage mit einem Link auf den Code beim Tag `v2-final`: was V2 erreicht
+hat, was nicht, warum der erste Agenten-Versuch gescheitert ist und welche Lessons
+Learned daraus folgen. Offene Punkte hat Claude mir dabei als Fragen gestellt, statt
+sie zu raten. Danach kamen die Struktur für V3 mit einer `CLAUDE.md`, also den
+Arbeitsregeln für die KI mit Ziel, MVP-Definition und Leitplanken, dann die ersten
+sechs Architekturentscheidungen als ADRs und zum Schluss eine CI-Pipeline mit Linter
+und Tests.
 
-Beim Aufschreiben ist mir einiges klarer geworden. Der API-Schlüssel stand im
-Frontend, war also im Grunde öffentlich. Getestet hatte das Ganze nur ich selbst, und
-es gab zwar Unit-Tests für den Code, aber keine Messung, ob eine Änderung die Antworten
-besser gemacht hat. Das habe ich nur gefühlt. Das
-[Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2)
-steht jetzt im README, und aus den Lessons Learned sind die Leitplanken für den
-Umbau entstanden, jede als eigene Architekturentscheidung (ADR): Das Modell führt das
-Gespräch, der Code setzt nur harte Grenzen, es gibt kein selbst gebautes
-Agenten-Framework, Schlüssel liegen nur auf dem Server, und vor allem gibt es ein
-Testset als Qualitätsmaßstab.
+## Ergebnis
 
-## Was ich daraus mitnehme
-
-Ehrlich gesagt war das Aufschreiben unangenehmer als das Programmieren, weil man sich
-dabei die eigenen Umwege noch einmal anschauen muss. Aber es hat sich gelohnt, denn
-jede Leitplanke für den Umbau geht auf einen konkreten Fehler zurück, und wenn eine
-davon später im Weg steht, weiß ich wenigstens, warum sie da ist.
+Am Abend stand das Fundament: Das Modell führt das Gespräch statt einer
+Zustandsmaschine, es gibt keine Vektordatenbank im MVP, Schlüssel liegen nur auf dem
+Server, und ein Testset ist der Maßstab für Qualität, mit dem Ziel von mindestens 85
+Prozent. Die ADRs haben sich später als nützlich erwiesen, weil sich zwei davon
+geändert haben: Gehostet wird WuffChat inzwischen auf meiner eigenen Plattform
+fruehlux statt auf Scalingo, und das Sprachmodell kommt von OpenAI statt von
+Anthropic. Beide Wechsel stehen als neue ADR mit Begründung neben der alten, sodass
+man nachvollziehen kann, was sich wann und warum geändert hat.
