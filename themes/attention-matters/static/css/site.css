@@ -108,6 +108,8 @@ footer { border-top: 1px solid var(--color-border); padding: var(--space-8) 0; f
 .repo-card dt { color: var(--color-text-muted); }
 .repo-card dd { margin: 0; }
 .repo-card .topics { margin: var(--space-4) 0 0; }
+.repo-card .cta { margin-top: var(--space-4); }
+.repo-card a.button { font-family: var(--font-body); font-size: var(--text-base); }
 .story-steps { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(13rem, 1fr)); gap: var(--space-6); counter-reset: step; }
 .story-steps li { counter-increment: step; border-top: 4px solid var(--brand-accent); padding-top: var(--space-4); }
 .story-steps h3 { margin: 0 0 var(--space-2); font-size: var(--text-base); }

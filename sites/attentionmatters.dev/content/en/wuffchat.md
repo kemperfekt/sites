@@ -18,7 +18,8 @@ favicon: "/favicons/wuffchat.svg"
 repo:
   url: "https://github.com/kemperfekt/dogbot"
   name: "kemperfekt/dogbot"
+  chat: "https://app.wuffchat.de/"
   stack: ["AI agent", "OpenAI API", "Evaluation"]
-sourceHash: "8a35fe5afd2ef2fb"
+sourceHash: "217cd62d4a0d92f0"
 machineTranslated: true
 ---
