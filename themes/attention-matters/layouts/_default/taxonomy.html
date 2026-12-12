@@ -1,6 +1,0 @@
-{{ define "main" }}
-<section class="page journal">
-  <h1>{{ T "projects" }}</h1>
-  <ul>{{ range .Data.Terms.ByCount }}<li><a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}</a> ({{ .Count }})</li>{{ end }}</ul>
-</section>
-{{ end }}

@@ -57,6 +57,10 @@ jobs:
           # Language redirect (ADR-0026 in fruehlux): German browsers to /de/, others to /en/.
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: de-DE,de;q=0.9' http://localhost:8080/fruehlux/)" = "/de/fruehlux/"
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: en-US' http://localhost:8080/)" = "/en/"
+          # Moved addresses of layout v4: journal filter and project overview.
+          test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' http://localhost:8080/de/projects/klarflux/)" = "/de/journal/klarflux/"
+          test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' http://localhost:8080/de/projects/)" = "/de/projekte/"
+          curl -fsS -o /dev/null -H 'Host: attentionmatters.dev' http://localhost:8080/en/projects/
           # Search engines and AI assistants: served at the root, without a language redirect.
           for file in robots.txt sitemap.xml llms.txt; do
             curl -fsS -o /dev/null -H 'Host: attentionmatters.dev' "http://localhost:8080/$file"

@@ -1,41 +1,33 @@
-{{- /* A project page under its own path (ADR-0024 in kemperfekt/fruehlux): mark, name, outcome; repository card; story; journal. */ -}}
-<div class="hero-grid">
-  <div class="hero project-hero">
-    <div class="project-title">{{ partial "mark.html" .Params.mark }}<h1>{{ .Title }}</h1></div>
-    {{ with .Params.outcome }}<p class="lead">{{ . }}</p>{{ end }}
-    {{ with .Params.cta }}<p class="cta"><a class="button" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="muted">{{ . }}</span>{{ end }}</p>{{ end }}
+{{- /* A project page under its own path (ADR-0024 in kemperfekt/fruehlux): title, profile card, story, posts. */ -}}
+<div class="page-head">
+  <p class="crumb"><a href="{{ (site.GetPage "/projekte").RelPermalink }}">{{ T "projects" }}</a> / {{ .Title }}</p>
+  <h1 class="ptitle">{{ .Title }}</h1>
+  {{ with .Params.outcome }}<p class="psub">{{ . }}</p>{{ end }}
+</div>
+<div class="banner" data-mark="{{ .Params.mark }}">
+  <span class="bm">{{ partial "mark.html" .Params.mark }}</span>
+  <div class="facts">
+    {{- with .Params.repo }}
+    {{ with .chat }}<a class="fact primary" href="{{ . }}">{{ T "chatWithMe" }}</a>{{ end }}
+    <a class="fact{{ if not .chat }} primary{{ end }}" href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a>
+    {{ range .stack }}<span class="fact">{{ . }}</span>{{ end }}
+    {{- end }}
+    {{- with .Params.cta }}<a class="fact primary" href="{{ .url }}">{{ .label }}</a>{{ with .note }}<span class="fact-note">{{ . }}</span>{{ end }}{{ end }}
   </div>
-  {{ with .Params.repo }}
-  <aside class="about-card repo-card" id="repository">
-    <h2>{{ T "repository" }}</h2>
-    <p><a href="{{ .url }}">{{ partial "icon.html" "github" }}<span>{{ .name }}</span></a></p>
-    {{ with .chat }}<p class="cta"><a class="button" href="{{ . }}">{{ T "chatWithMe" }}</a></p>{{ end }}
-    {{ if or .since .status }}<dl>
-      {{ with .since }}<dt>{{ T "since" }}</dt><dd>{{ . }}</dd>{{ end }}
-      {{ with .status }}<dt>{{ T "status" }}</dt><dd>{{ . }}</dd>{{ end }}
-    </dl>{{ end }}
-    {{ with .stack }}<ul class="topics">{{ range . }}<li>{{ . }}</li>{{ end }}</ul>{{ end }}
-  </aside>
-  {{ end }}
 </div>
 {{ with .Params.story }}
-<section id="story">
+<section class="block" data-mark="{{ $.Params.mark }}">
   <h2>{{ T "story" }}</h2>
-  <ol class="story-steps">
-    {{ range . }}<li><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
+  <ol class="steps">
+    {{ range $i, $s := . }}<li><span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
   </ol>
 </section>
 {{ end }}
 {{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice .Params.project) }}
-<section id="journal">
-  <h2>Journal</h2>
+<section class="block" id="journal">
+  <h2>{{ T "journal" }}</h2>
   {{ with $posts }}
-  <ul class="teasers">
-    {{- range first 5 .ByDate.Reverse }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
-    {{- end }}
-  </ul>
-  <p class="more"><a href="{{ (site.GetPage (printf "/projects/%s" (lower $.Params.project))).RelPermalink }}">{{ T "allProjectPosts" (dict "project" $.Params.project) }}</a></p>
+  <ul class="group">{{ range .ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}</ul>
   {{ else }}
   <p class="muted">{{ T "noPosts" }}</p>
   {{ end }}

@@ -6,7 +6,7 @@ defaultContentLanguageInSubdir = true
 disableDefaultLanguageRedirect = true
 theme = "attention-matters"
 themesDir = "../../themes"
-disableKinds = ["RSS"]
+disableKinds = ["RSS", "taxonomy"]
 # robots.txt is a static file; the sitemap lists both languages with hreflang.
 enableRobotsTXT = false
 
@@ -23,6 +23,11 @@ pluralizeListTitles = false
 [taxonomies]
 project = "projects"
 
+# Journal filter by project: /<lang>/journal/<project>/. The old addresses
+# /<lang>/projects/<project>/ redirect there (deploy/nginx.conf).
+[permalinks.term]
+projects = "/journal/:slug/"
+
 # German is the source, English is written by tools/translate.py (ADR-0026
 # in kemperfekt/fruehlux). Both languages live under a prefix; nginx sends
 # paths without one by Accept-Language.
@@ -38,17 +43,29 @@ legal = [
   { name = "Datenschutz", url = "/de/datenschutz/" },
 ]
 [[languages.de.menus.main]]
-name = "Projekte"
-url = "/de/#projects"
+name = "Start"
+url = "/de/"
 weight = 1
+[languages.de.menus.main.params]
+icon = "home"
+[[languages.de.menus.main]]
+name = "Projekte"
+url = "/de/projekte/"
+weight = 2
+[languages.de.menus.main.params]
+icon = "projects"
 [[languages.de.menus.main]]
 name = "Journal"
 url = "/de/journal/"
-weight = 2
+weight = 3
+[languages.de.menus.main.params]
+icon = "journal"
 [[languages.de.menus.main]]
 name = "Über mich"
-url = "/de/#about"
-weight = 3
+url = "/de/ueber-mich/"
+weight = 4
+[languages.de.menus.main.params]
+icon = "about"
 
 [languages.en]
 languageCode = "en"
@@ -63,20 +80,34 @@ legal = [
   { name = "Privacy", url = "/en/privacy/" },
 ]
 [[languages.en.menus.main]]
-name = "Projects"
-url = "/en/#projects"
+name = "Home"
+url = "/en/"
 weight = 1
+[languages.en.menus.main.params]
+icon = "home"
+[[languages.en.menus.main]]
+name = "Projects"
+url = "/en/projects/"
+weight = 2
+[languages.en.menus.main.params]
+icon = "projects"
 [[languages.en.menus.main]]
 name = "Journal"
 url = "/en/journal/"
-weight = 2
+weight = 3
+[languages.en.menus.main.params]
+icon = "journal"
 [[languages.en.menus.main]]
 name = "About"
-url = "/en/#about"
-weight = 3
+url = "/en/about/"
+weight = 4
+[languages.en.menus.main.params]
+icon = "about"
 
 [params]
 mark = "attention-matters"
+# Full name, approved by the owner for the pages (no photo).
+author = "Philipp Kemper"
 description = "Attention shapes growth. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
 stance = ""

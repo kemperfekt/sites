@@ -1,0 +1,6 @@
+{{- /* Contact actions: icon buttons with a short label (mail, LinkedIn, GitHub, phone). */ -}}
+<ul class="acts">
+  {{- range site.Home.Params.contact }}
+  <li><a href="{{ .url | safeURL }}" title="{{ .label }}">{{ partial "icon.html" .icon }}<span>{{ T (printf "action_%s" .icon) }}</span></a></li>
+  {{- end }}
+</ul>

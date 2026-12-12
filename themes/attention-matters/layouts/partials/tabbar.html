@@ -1,0 +1,5 @@
+{{- /* Bottom tab bar on phones, like an app; the same targets as the header. */ -}}
+{{- $area := partial "area.html" . -}}
+<nav class="tabbar" aria-label="{{ T "navigation" }}">
+  {{- range site.Menus.main }}<a href="{{ .URL }}"{{ if eq .Params.icon $area }} aria-current="page"{{ end }}><span class="ti">{{ partial "icon.html" .Params.icon }}</span>{{ .Name }}</a>{{ end -}}
+</nav>

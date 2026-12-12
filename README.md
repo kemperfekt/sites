@@ -20,7 +20,13 @@ nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `
 
 The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents: write on this repository only).
 
-A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists the newest five journal posts of its project.
+A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists all journal posts of its project.
+
+## Navigation and look
+
+The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
+
+The texts of the About page live in the home page's front matter (`about`); "Why a lab?" (`storyLabel`, `story`) opens under the lab sentence on the home page. The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
 
 ## Search engines and AI assistants
 

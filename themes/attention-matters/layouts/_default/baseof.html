@@ -2,11 +2,13 @@
 <html lang="{{ site.Language.LanguageCode }}">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
 {{- with .Params.robots }}
 <meta name="robots" content="{{ . }}">
 {{- end }}
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} · {{ site.Title }}{{ end }}</title>
+{{- $title := .Title }}{{ if eq .Kind "term" }}{{ $title = printf "%s: %s" (T "journal") .Data.Term }}{{ end }}
+<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}
@@ -21,10 +23,11 @@
 </head>
 <body data-brand="{{ .Params.mark | default site.Params.mark }}">
 <a class="skip" href="#main">{{ T "skip" }}</a>
+{{ partial "header.html" . }}
 <div class="wrap">
-  {{ partial "header.html" . }}
   <main id="main">{{ block "main" . }}{{ end }}</main>
   {{ partial "footer.html" . }}
 </div>
+{{ partial "tabbar.html" . }}
 </body>
 </html>
