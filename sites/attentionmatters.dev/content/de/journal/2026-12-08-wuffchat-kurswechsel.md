@@ -34,7 +34,7 @@ OpenAI-API laufen, mit einem Konto, einem Schlüssel und einem Ausgabenlimit.
 
 ## Ergebnis
 
-Beide Wechsel kosteten keinen Umbau, weil sie vor der ersten Zeile Anwendungscode
+Beide Wechsel kosteten keine Nacharbeit, weil sie vor der ersten Zeile Anwendungscode
 kamen. Der Preis steht in den ADRs: Der MVP von WuffChat hängt seitdem an den
 Stories von fruehlux, und Entwicklung und Betrieb laufen über zwei Anbieter mit
 getrennten Rechnungen. Dafür wurde WuffChat zum echten Testfall für fruehlux, und
