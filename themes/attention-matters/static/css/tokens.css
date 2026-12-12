@@ -36,6 +36,11 @@
   --color-border: #E3E4E6;
   --color-code-bg: var(--am-ink);
   --color-code-text: var(--am-mist);
+  /* App surfaces (layout v4 of attentionmatters.dev) */
+  --color-text-secondary: #3A3F47;  /* body text next to primary text: 10.6:1 on surface, 9.1:1 on mist */
+  --color-fill: #F3F4F5;            /* buttons, chips, contact actions */
+  --color-fill-strong: #E2E4E7;     /* segmented controls (navigation, language) */
+  --color-mark-field: var(--color-surface); /* field behind a project mark in dark mode */
 
   /* Typography */
   --font-wordmark: "Fira Sans", system-ui, sans-serif; /* weight 800 */
@@ -62,5 +67,9 @@
     --color-link: var(--am-mist);
     --color-border: #343943;
     --color-code-bg: #111317;
+    --color-text-secondary: #C3C7CC; /* 8.5:1 on surface, 9.7:1 on ink */
+    --color-fill: #30353D;
+    --color-fill-strong: #2B3038;
+    --color-mark-field: #2B2F36;
   }
 }
