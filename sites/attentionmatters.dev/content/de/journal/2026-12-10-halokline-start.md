@@ -1,52 +1,27 @@
 ---
-title: "halokline startet mit Spielregeln statt mit einem Modell"
+title: "Erst die Spielregeln, dann das Modell"
+description: "Warum das Forschungsprojekt halokline zu lokalen Sprachmodellen mit Definition of Ready, Reproduzierbarkeit und Teach-back startet statt mit einem Benchmark."
 date: 2026-12-10
 draft: false
+textLang: "de"
 projects: ["halokline"]
 tags: ["halokline", "forschung", "llm", "governance", "lernen"]
 ---
 
-halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal
-betreibt, anpasst, bewertet und in Anwendungen einbindet. Seit dem 10. Dezember stehen
-im Repository die Spielregeln, und zwar ganz bewusst noch vor dem ersten Experiment.
-
 ## Kontext
 
-Bei meinen anderen Projekten habe ich gelernt, dass Regeln, die nicht von Anfang an im
-Repository stehen, später mühsam nachgezogen werden müssen. Bei einem Forschungsprojekt
-kommt noch etwas dazu: Ergebnisse sind nur etwas wert, wenn man sie wiederholen und
-nachvollziehen kann. Und es gibt die Versuchung, mit einem schnellen Benchmark
-anzufangen und daraus Aussagen abzuleiten, die der Versuch gar nicht hergibt. Gearbeitet
-wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher, ohne
-neue bezahlte Ressourcen.
+Ein schneller Benchmark verführt zu Aussagen, die der Versuch nicht hergibt. halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal betreibt, anpasst, bewertet und in Anwendungen einbindet. Aus meinen anderen Projekten wusste ich, dass Regeln, die nicht von Anfang an im Repository stehen, später mühsam nachgezogen werden. Bei Forschung kommt hinzu, dass Ergebnisse nur etwas wert sind, wenn man sie wiederholen kann. Gearbeitet wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher.
 
 ## Vorgehen
 
-halokline übernimmt die gemeinsame Qualitätsbasis meiner Projekte, aber angepasst an
-Forschung. Die Qualitätsziele sind deshalb andere als bei einer Anwendung: Sicherheit und
-Herkunft von Modellen und Daten, Reproduzierbarkeit, Modellqualität,
-Ressourcenverbrauch wie Antwortzeit und Speicher, und Austauschbarkeit. Für
-Experimente gilt eine eigene Definition of Ready, also die Bedingungen, bevor die Arbeit
-beginnt: eine klare Frage, eine vorher festgelegte Bewertungsmethode, Datenrechte und
-Ressourcengrenzen. Und eine eigene Definition of Done: Konfiguration, Modellversion,
-Datenherkunft und Umgebung sind dokumentiert, und auch gescheiterte Versuche bleiben
-erhalten. Leistungsziele werden erst festgelegt, wenn eine gemessene Baseline existiert,
-und aus lokalen Experimenten allein wird keine Produktionsreife abgeleitet.
+Wir haben deshalb am 10. Dezember die Spielregeln geschrieben, noch vor dem ersten Experiment. halokline übernimmt die gemeinsame Qualitätsbasis meiner Projekte, angepasst an Forschung: Die Qualitätsziele sind Sicherheit und Herkunft von Modellen und Daten, Reproduzierbarkeit, Modellqualität, Ressourcenverbrauch und Austauschbarkeit.
 
-Anders als bei den anderen Projekten wird hier nichts automatisch gemergt, jede Änderung
-braucht meine Freigabe. Gearbeitet wird in wöchentlichen Sprints mit einem Backlog in
-GitHub-Issues, und am Ende jedes Sprints steht ein Review mit einer
-Architektur-Durchsprache und einem Teach-back, bei dem ich das Gelernte selbst erkläre und
-auf eine neue Aufgabe übertrage. Ob ich etwas technisch fertiggestellt habe und ob ich es
-verstanden habe, wird dabei bewusst getrennt betrachtet, weil das eine das andere nicht
-beweist.
+Experimente haben eine eigene Definition of Ready, also eine klare Frage, eine vorher festgelegte Bewertungsmethode, geklärte Datenrechte und Ressourcengrenzen. Die Definition of Done verlangt, dass Konfiguration, Modellversion, Datenherkunft und Umgebung dokumentiert sind, und auch gescheiterte Versuche bleiben erhalten. Leistungsziele kommen erst, wenn eine gemessene Baseline existiert.
+
+Anders als in den anderen Projekten wird hier nichts automatisch gemergt. Gearbeitet wird in wöchentlichen Sprints, und am Ende steht ein Review mit Teach-back, bei dem ich das Gelernte selbst erkläre und auf eine neue Aufgabe übertrage. Technisch fertig und verstanden werden dabei bewusst getrennt betrachtet, weil das eine das andere nicht beweist.
 
 ## Ergebnis
 
-Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, den Ablauf, die
-übernommene Qualitätsbasis mit ihren Abweichungen, die Qualitätsziele und eine
-Forschungsagenda. Die Forschungsfrage selbst ist ehrlich gesagt noch offen, und das ist
-Absicht: Sie wird gemeinsam ausgewählt, statt sich aus dem ersten verfügbaren Modell zu
-ergeben. Für den ersten Sprint stehen drei Dinge an: die Frage festlegen, eine erste
-lokale Baseline mit einer per ADR gewählten Laufzeitumgebung messen und die ersten
-Qualitätsprüfungen in der CI einrichten.
+Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, die übernommene Qualitätsbasis mit ihren Abweichungen und eine Forschungsagenda. Die eigentliche Forschungsfrage ist noch offen, und das ist Absicht: Sie soll gewählt werden, statt sich aus dem ersten verfügbaren Modell zu ergeben. Der erste Sprint legt die Frage fest, misst eine lokale Baseline mit einer per ADR gewählten Laufzeitumgebung und richtet erste Prüfungen in der CI ein.
+
+**Was ich daraus mitnehme:** Experimente mit Sprachmodellen brauchen vor dem ersten Lauf eine Definition of Ready mit Forschungsfrage und Evaluationsmethode, sonst bestimmt das Modell die Frage. Reproduzierbarkeit (Modellversion, Konfiguration, Datenherkunft) und dokumentierte Fehlschläge sind die Basis jeder belastbaren Aussage, und Teach-back trennt Fertigstellen von Verstehen.

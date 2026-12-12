@@ -1,62 +1,29 @@
 ---
-title: "Ein geplanter Neuaufbau und 30 Minuten ohne Zertifikat"
+title: "Acht Sekunden zu früh"
+description: "Ein Post-Mortem zu SOPS-Secrets im GitOps-Betrieb: Warum ein Handgriff alle Anwendungen stoppte und wie die Pipeline ihn jetzt übernimmt."
 date: 2026-12-12
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "post-mortem", "sops", "gitops", "aws-kms", "oidc"]
 ---
 
-Am 11. Dezember habe ich meinen Cluster planmäßig neu aufgebaut, und danach waren alle
-Websites und WuffChat rund 30 Minuten nicht richtig erreichbar. Kaputt gegangen ist
-dabei nichts, aber der Fehler hat eine Schwachstelle im Ablauf gezeigt, die wir am
-nächsten Tag grundsätzlich behoben haben.
+Am 11. Dezember habe ich meinen Kubernetes-Cluster planmäßig neu aufgebaut, und danach waren alle Websites und WuffChat rund 30 Minuten nicht richtig erreichbar. Kaputt gegangen ist nichts, aber der Ausfall hat eine Schwachstelle in unserem Ablauf gezeigt.
 
 ## Kontext
 
-Der Neuaufbau war nötig, weil der Cluster Logs nur noch höchstens 14 Tage aufbewahren
-soll (ADR-0021), und diese Einstellung greift erst auf einem neuen Server. Geheimnisse
-wie der API-Schlüssel von WuffChat liegen bei mir verschlüsselt in Git, mit SOPS, und
-nur der Cluster kann sie entschlüsseln. Nach dem bisherigen Design erzeugte jeder neue
-Server dafür ein neues Schlüsselpaar, und ich musste den öffentlichen Teil von Hand
-übertragen: per SSH auslesen, in eine Variable bei GitHub eintragen und einen Workflow
-starten, der die Geheimnisse neu verschlüsselt.
+Geheimnisse wie der API-Schlüssel von WuffChat liegen bei mir verschlüsselt in Git, mit SOPS, und nur der Cluster kann sie entschlüsseln. Bisher erzeugte jeder neue Server dafür ein eigenes Schlüsselpaar. Den öffentlichen Teil musste ich von Hand übertragen: per SSH auslesen, bei GitHub als Variable eintragen und einen Workflow starten, der die Geheimnisse neu verschlüsselt.
 
-Genau das ging schief. Der Workflow lief acht Sekunden, nachdem ich die Variable als
-gesetzt gemeldet hatte, und verschlüsselte noch für den Schlüssel des alten Servers.
-Der neue Cluster konnte das Geheimnis nicht lesen, Flux brach die Auslieferung aller
-Anwendungen ab, und ohne Anwendungen gab es auch keine Zertifikate. Bemerkt habe ich es
-im Browser, an einer Zertifikatswarnung auf attentionmatters.dev.
+Genau dabei ging es schief. Der Workflow lief acht Sekunden, nachdem ich die Variable gesetzt hatte, und verschlüsselte noch für den alten Server. Der neue Cluster konnte das Geheimnis nicht lesen, Flux brach deshalb die Auslieferung aller Anwendungen ab, und ohne Anwendungen gab es auch keine Zertifikate. Bemerkt habe ich es erst an einer Zertifikatswarnung im Browser.
 
 ## Vorgehen
 
-Behoben war es schnell: Das Protokoll des Workflows nannte den verwendeten Schlüssel,
-die Ursache stand nach wenigen Minuten fest, und ein zweiter Lauf hat es repariert, ohne
-dass ich am Cluster etwas von Hand ändern musste. Danach haben wir ein Post-Mortem
-geschrieben, also eine Aufarbeitung ohne Schuldfrage, bei der es darum geht, warum der
-Prozess den Fehler zugelassen hat und nicht, wer ihn gemacht hat. Die Antwort war
-ziemlich klar: Drei Handgriffe, auf dem Handy und unter Zeitdruck, tragen früher oder
-später einen falschen Wert, und nichts hat geprüft, ob der Schlüssel zum laufenden
-Cluster passt.
+Die Reparatur ging schnell, weil das Protokoll des Workflows den verwendeten Schlüssel nannte und ein zweiter Lauf genügte. Danach haben wir ein Post-Mortem geschrieben, also eine Aufarbeitung ohne Schuldfrage, die klärt, warum der Prozess den Fehler zugelassen hat. Die Antwort war eindeutig: Drei Handgriffe auf dem Handy und unter Zeitdruck gehen früher oder später schief, und nichts prüfte, ob der Schlüssel zum laufenden Cluster passt.
 
-Daraus sind drei ADRs geworden. Mit ADR-0028 gibt es nur noch einen festen Schlüssel für
-die Plattform, den die Pipeline nach jedem Neuaufbau selbst installiert. Der Aufbau gilt
-erst als erfolgreich, wenn Flux danach alle Anwendungen wieder als bereit meldet, und
-ein neuer Check lässt keine verschlüsselte Datei mehr durch, die für einen anderen
-Schlüssel verschlüsselt ist. Mit ADR-0030 liegt dieser Schlüssel selbst versiegelt in
-Git, verschlüsselt mit AWS KMS, einem Schlüsseldienst, bei dem jeder Zugriff
-protokolliert wird und den nur die Pipeline für den Aufbau benutzen darf. Damit muss ich
-auch beim ersten Mal keinen Schlüssel mehr von Hand kopieren. Und mit ADR-0031 meldet
-sich auch die Einrichtung der AWS-Grundlagen ohne gespeicherten Zugangsschlüssel an,
-über die kurzlebige Anmeldung von GitHub, die schon die übrigen Pipelines nutzen. Weil
-diese Rolle sehr weitreichende Rechte hat, wartet jeder Lauf auf meine ausdrückliche
-Freigabe per Klick.
+Daraus wurden drei ADRs. Es gibt jetzt nur noch einen festen Schlüssel für die Plattform, den die Pipeline nach jedem Neuaufbau selbst installiert. Dieser Schlüssel liegt versiegelt in Git, verschlüsselt mit AWS KMS, und nur die Pipeline darf ihn benutzen. Ein neuer Check lässt keine Datei mehr durch, die für einen anderen Schlüssel verschlüsselt ist, und der Neuaufbau gilt erst als erfolgreich, wenn Flux alle Anwendungen wieder als bereit meldet.
 
 ## Ergebnis
 
-Ein Neuaufbau ist jetzt zwei Workflow-Läufe, ohne einen einzigen kopierten Wert, und er
-ist nur dann grün, wenn die Anwendungen wieder laufen. Ein Ausfall wie am 11. Dezember
-wird damit nicht mehr von mir im Browser entdeckt, sondern von der Pipeline verhindert.
-Beweisen muss sich das beim nächsten Neuaufbau. Offen aus dem Post-Mortem sind noch ein
-Alarm, wenn eine Auslieferung scheitert, und die Frage, ob Websites ohne Geheimnisse
-von den übrigen Anwendungen getrennt werden sollten, damit ein einzelnes Geheimnis sie
-nicht mehr blockieren kann.
+Ein Neuaufbau besteht jetzt aus zwei Workflow-Läufen ohne einen einzigen kopierten Wert, und er ist nur dann grün, wenn die Anwendungen wieder laufen. Ob das trägt, zeigt der nächste Neuaufbau. Offen ist noch ein Alarm, wenn eine Auslieferung scheitert.
+
+**Was ich daraus mitnehme:** Manuelle Schritte im Secrets Management sind ein Betriebsrisiko, auch wenn sie gut dokumentiert sind. In einem GitOps-Setup mit SOPS sollte die Pipeline den Schlüssel selbst bereitstellen, verschlüsselte Dateien gegen den aktiven Schlüssel prüfen und einen Health Check der Anwendungen als Erfolgskriterium haben. Ein Blameless Post-Mortem macht solche Prozesslücken sichtbar, statt nur den einzelnen Fehler zu beheben.

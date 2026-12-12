@@ -1,65 +1,27 @@
 ---
 title: "Der Cluster bekommt eine öffentliche Tür"
+description: "Wie fruehlux mit Primary IPs, Traefik, cert-manager und oauth2-proxy Websites mit HTTPS öffnet, und warum ein harmloser Terraform-Plan fast den Server gestoppt hätte."
 date: 2026-12-10
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy"]
+tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy", "terraform"]
 ---
-
-Bis zum 10. Dezember war mein Cluster von außen nicht erreichbar, die Firewall ließ nur
-Ping herein. Seitdem kommen Websites mit eigenem Namen und gültigem Zertifikat aus dem
-Internet an, und was noch nicht freigegeben ist, steht hinter einem GitHub-Login.
 
 ## Kontext
 
-Auf der Plattform sollen mehrere eigenständige Websites laufen, jede unter ihrer
-eigenen Domain: die Projektseiten, meine Homepage und WuffChat. Dafür braucht es drei
-Dinge, die wir in ADR-0018 entschieden haben: eine feste Adresse, einen Eingang, der
-Anfragen nach Domain verteilt, und Zertifikate für HTTPS. Die Adresse war das
-eigentliche Problem, weil sie bei Hetzner am Server hängt und sich mit jedem Neuaufbau
-ändert, und der Server wird bei mir regelmäßig neu gebaut, weil Terraform Änderungen an
-der Startkonfiguration nur so umsetzt. Jedes Mal hätte ich dann die DNS-Einträge
-anpassen müssen und die Seiten wären so lange weg gewesen.
-
-Dazu kam eine zweite Frage: WuffChat kostet bei jeder Nachricht Geld für das
-Sprachmodell und war noch im Test. So eine Anwendung soll im Internet stehen, aber
-erst einmal nur für mich.
+Eine Adresse, die sich bei jedem Neuaufbau ändert, taugt nicht als Eingang. Bis zum 10. Dezember war mein Cluster von außen nicht erreichbar, und nun sollten mehrere Websites mit eigener Domain darauf laufen. Dafür brauchte es laut ADR-0018 eine feste Adresse, einen Eingang, der Anfragen nach Domain verteilt, und Zertifikate für HTTPS. Bei Hetzner hängt die Adresse aber am Server, und der wird bei mir regelmäßig neu gebaut. Dazu kam WuffChat, das bei jeder Nachricht Geld kostet und erst einmal nur für mich erreichbar sein sollte.
 
 ## Vorgehen
 
-Die Adressen sind jetzt eigene Ressourcen in Terraform, sogenannte Primary IPs, die
-einen Neuaufbau des Servers überleben und gegen versehentliches Löschen geschützt sind.
-Sie kosten im laufenden Betrieb nichts extra. Ein Load Balancer hätte das auch gelöst,
-aber für rund 6 Euro im Monat und mit einer zusätzlichen Station, die die echte Adresse
-der Besucher verdeckt.
+Die Adressen sind jetzt eigene Ressourcen in Terraform, sogenannte Primary IPs, die einen Neuaufbau überleben, gegen Löschen geschützt sind und nichts extra kosten. Ein Load Balancer hätte das auch gelöst, aber für rund 6 Euro im Monat und mit verdeckter Besucheradresse.
 
-Spannend war die Übernahme der laufenden Adressen. Der erste Plan im Pull Request, also
-die Vorschau dessen, was Terraform tun würde, zeigte eine harmlos aussehende Änderung
-am Server. Im Code des Hetzner-Providers stand aber, dass er dafür den Server
-ausschalten, die Adresse abziehen und versuchen würde, sie zu löschen. Wir haben das
-Feld deshalb bewusst von Terraform ignorieren lassen, und die Regel für den Merge war:
-Zeigt der Plan irgendeine Änderung am Server, wird nicht gemergt.
+Heikel war die Übernahme der laufenden Adressen. Der Terraform-Plan im Pull Request zeigte eine harmlos aussehende Änderung am Server, doch im Code des Hetzner-Providers stand, dass er dafür den Server ausschalten und die Adresse abziehen würde. Wir haben das Feld deshalb bewusst ignorieren lassen, und die Merge-Regel lautete: Zeigt der Plan irgendeine Änderung am Server, wird nicht gemergt.
 
-Als Eingang nutzen wir Traefik, der bei k3s ohnehin schon mitläuft. Die lange übliche
-Standardlösung ingress-nginx wird seit März 2026 nicht mehr gepflegt, und Envoy Gateway
-hätte für diese Größe nur Speicher gekostet. Traefik leitet HTTP auf HTTPS um, setzt
-auf jeder Route Sicherheits-Header und gibt die echte Besucheradresse weiter, die
-WuffChat für seine Limits braucht. Die Zertifikate holt cert-manager von Let's Encrypt
-und erneuert sie selbst, sichtbar als normale Kubernetes-Objekte. Jede neue Domain
-startet mit einem Test-Zertifikat und wechselt erst danach auf das echte, damit ein
-Fehler nicht in die Grenzen von Let's Encrypt läuft.
-
-Für den Schutz unfertiger Anwendungen haben wir in ADR-0019 vier Wege verglichen und
-oauth2-proxy gewählt: ein kleiner Dienst vor der Anwendung, der nur mein GitHub-Konto
-durchlässt, mit dessen Zwei-Faktor-Anmeldung und ohne ein eigenes Passwort. Eine
-Anwendung schaltet ihn mit einer Zeile ein, und freigegeben ist sie, wenn diese Zeile
-wieder verschwindet.
+Als Eingang nutzen wir Traefik, das bei k3s ohnehin mitläuft, weil ingress-nginx seit März 2026 nicht mehr gepflegt wird. Traefik leitet auf HTTPS um, setzt Sicherheits-Header und gibt die echte Besucheradresse weiter. Die Zertifikate holt cert-manager von Let's Encrypt, und jede neue Domain startet mit einem Test-Zertifikat, damit ein Fehler nicht in die Limits läuft. Unfertige Anwendungen schützt oauth2-proxy (ADR-0019), der nur mein GitHub-Konto mit Zwei-Faktor-Anmeldung durchlässt und sich mit einer Zeile ein- und ausschalten lässt.
 
 ## Ergebnis
 
-Am selben Abend lief attentionmatters.dev mit gültigem Zertifikat, attentionmatters.de
-leitet dorthin um, und wuffchat.de stand hinter dem Login. Eine neue Website ist seitdem
-ein Ordner im Repository und ein DNS-Eintrag, die Plattform selbst ändert sich dafür
-nicht mehr. Was die Plattform liefert und was jede Anwendung mitbringen muss, steht
-jetzt in einem Plattformvertrag. Die Verwaltung des Clusters bleibt dabei
-geschlossen, offen sind nur die Ports für Webseiten.
+Am selben Abend lief attentionmatters.dev mit gültigem Zertifikat, und wuffchat.de stand hinter dem Login. Eine neue Website ist seitdem ein Ordner im Repository und ein DNS-Eintrag, und ein Plattformvertrag beschreibt, was die Plattform liefert und was jede Anwendung mitbringen muss. Die Verwaltung des Clusters bleibt geschlossen.
+
+**Was ich daraus mitnehme:** Ein Terraform-Plan zeigt, was sich ändert, aber nicht immer, was der Provider dafür tut. Bei zustandsbehafteten Ressourcen gehört ein Blick in den Provider-Code und eine harte Merge-Regel dazu. Für Ingress auf einem kleinen Cluster reichen Traefik, cert-manager mit Staging-Zertifikaten und oauth2-proxy als Zugangsschutz.
