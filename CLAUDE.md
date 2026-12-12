@@ -18,6 +18,7 @@ Static landing pages for the Attention Matters brand family (ADR-0020 in kemperf
 
 - Talk to the owner in German. Code, docs, commits and page texts are in English.
 - The owner approves every user-facing text one item at a time, by multiple choice; do not invent page texts without that.
+- Write every page text and journal post by [`docs/tone-of-voice.md`](docs/tone-of-voice.md), then check it against its questions in a separate step before showing it to the owner. When the owner marks a passage that does not sound like him, add the rule to its calibration table in the same pull request.
 - One change per branch and pull request, Conventional Commits for commits and pull request titles; never push to `main` directly. The PR template asks for `Shared building blocks: none | aligned | deviation documented` and "Risks and side effects".
 - Content changes and fixes with green checks merge automatically; a new domain, a change of the image or its security headers waits for the owner's merge.
 - Run `tools/check.sh` before pushing.
