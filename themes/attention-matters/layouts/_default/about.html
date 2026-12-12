@@ -1,16 +1,10 @@
 {{ define "main" }}
-{{- /* About me: the texts live on the home page (front matter about, storyLabel, story). */ -}}
+{{- /* About me: the texts live on the home page (front matter about). */ -}}
 {{ $home := site.Home }}
 <div class="me-head">{{ partial "avatar.html" . }}<div><h1>{{ site.Params.author }}</h1></div></div>
 <div class="cols">
   <div>
     <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}</div>
-    {{ with $home.Params.story }}
-    <details class="more">
-      <summary>{{ $home.Params.storyLabel | default (T "readStory") }}</summary>
-      {{ range . }}<p>{{ . }}</p>{{ end }}
-    </details>
-    {{ end }}
   </div>
   <aside class="side">
     <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>
