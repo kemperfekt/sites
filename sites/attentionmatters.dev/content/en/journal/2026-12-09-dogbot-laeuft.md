@@ -1,61 +1,47 @@
 ---
-title: "WuffChat is running on my cluster"
+title: "WuffChat runs on my cluster"
 date: 2026-12-09
 draft: false
+textLang: "de"
 projects: ["fruehlux", "WuffChat"]
-tags: ["fruehlux", "dogbot", "gitops", "flux", "sops", "kubernetes"]
-sourceHash: "14659f685147e1ed"
+tags: ["fruehlux", "wuffchat", "gitops", "flux", "sops", "kubernetes"]
+sourceHash: "79cfee0f5b09b4be"
 machineTranslated: true
 ---
 
-Tonight at 22:35 UTC I merged a pull request that replaced a 0 with a 1 in a file.
-Just over a minute later, DogBot was running on fruehlux, my first application of
-my own on the cluster.
+## Context
+
+Since the change of course on 8 December, WuffChat was meant to run on fruehlux, my
+own Kubernetes platform. The split was clear: the dogbot repository builds
+and tests the application, fruehlux delivers it. On the morning of 9 December,
+though, there was still no path on either side, and WuffChat itself still had no
+agent core and no chat interface.
+
+## Approach
+
+On the dogbot side, that day brought the agent core, the chat interface with limits
+on length and on the number of requests, and a container image that is built for each
+pull request and checked with a short smoke test, just as fruehlux later starts it.
+Every merge to `main` publishes a new image.
+
+On the fruehlux side, Flux runs, a GitOps tool that looks in the repository every
+minute and brings the cluster to the state described there. A scheduled job fetches
+new images and opens its own pull request for that. When CI is green, it is
+automatically merged, and a revert is the rollback. dogbot has no write access to
+fruehlux. SOPS encrypts the OpenAI key, so it can live in the public repository and
+only the cluster can read it. The cluster has its own key with its own spending
+limit, separate from the one for development and measurement. We did not resolve
+open questions between the projects in chat, but as questions and answers via pull
+request in the dogbot repository.
+
+## Result
+
+At 23:35 I merged the pull request that sets the number of instances from 0 to 1 in
+one file, and shortly afterwards WuffChat was running on fruehlux, my first
+application of my own on my own platform. Since then, every version on the cluster
+has had an entry in the Git history, and starting or stopping is a change in a single
+line. WuffChat was not yet reachable from outside that evening; that only came later
+with the public address. One weakness showed up in the days after that: the scheduled
+job for new images did not run reliably on its own and had to be started by hand.
 
 ![kubectl shows the DogBot pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
-
-## How DogBot gets onto the cluster
-
-I did not log into the server to install anything. Flux runs on the cluster and checks
-my repository every minute. What is under `apps/` there, Flux creates, and what is
-missing, it removes. Starting and stopping is therefore a single line in the repository:
-one instance or none.
-
-New versions arrive the same way. DogBot builds its container image in its own
-repository and has no write access on fruehlux. A scheduled job in fruehlux checks
-whether there is a newer image, and then opens a pull request itself. If the CI is green,
-it is merged automatically, and Flux delivers it. Every version on the cluster therefore
-has an entry in Git history.
-
-The OpenAI key is stored encrypted in the public repository. The server creates the
-matching private key itself on first start, and it never leaves the cluster. I only enter
-the plain text once in GitHub; a workflow encrypts it. The cluster has its own key,
-separate from the one DogBot uses for development and measurement. That way I can
-see the costs separately and block each one individually.
-
-## Where the two projects stand
-
-Since the last post, DogBot has gained an agent core, a chat interface with limits for
-length and requests, and a public container image. fruehlux now has a cluster made
-from code, a pipeline with security checks, and now delivery from Git. The two projects
-have coordinated through a list of questions in the DogBot repository, not in chat.
-Six questions, six answers by pull request, all easy to look up later.
-
-WuffChat is not reachable from outside yet. It only runs in the cluster; I access it
-through Tailscale. A public address with a certificate will follow in the next story.
-Before that, the cluster key will get a spending limit, because every reply costs money,
-and DogBot's own limits per user and day are only the first line of defence.
-
-## What did not go smoothly
-
-So that Flux would already be there on the first start, I had to rebuild the cluster
-from scratch once. That was a click, but a deliberate one. While setting up the bot that
-opens the pull requests, I copied the wrong key on my phone. And the scheduled job
-that fetches new versions has so far never run on its own, only when I press the button.
-I will look into that next.
-
-## What I am taking away from this
-
-The platform has grown around a real application, not around a sample app. Every
-requirement from DogBot triggered a decision on fruehlux, and none was unnecessary.
-Next, WuffChat will get a public address.
