@@ -8,9 +8,9 @@ tags: ["klarflux", "release", "budget", "llm", "jobsuche"]
 
 Seit dem 12. Dezember hat klarflux die Version `1.0.0-rc.1`, den ersten Release
 Candidate. Das MVP läuft also täglich: Stellen sammeln, grob einschätzen, und im Chat
-gehe ich die Shortlist durch und bereite Bewerbungen vor. Am selben Tag hat der
-tägliche Lauf gleich zwei Schwachstellen gezeigt, und beide sind noch am selben Tag
-behoben worden.
+gehe ich die Shortlist durch und bereite Bewerbungen vor. Am selben Tag sind
+gleich zwei Schwachstellen aufgefallen, und beide sind noch am selben Tag behoben
+worden.
 
 ## Kontext
 
