@@ -5,10 +5,10 @@
 :root {
   --bg: var(--am-mist);
   --card: var(--color-surface);
-  --soft: #F3F4F5;
-  --seg: #E2E4E7;
+  --soft: var(--color-fill);
+  --seg: var(--color-fill-strong);
   --tx: var(--color-text);
-  --tx2: #3A3F47;
+  --tx2: var(--color-text-secondary);
   --mu: var(--color-text-muted);
   --line: var(--color-border);
   --edge: transparent;
@@ -23,11 +23,8 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --bg: var(--am-ink);
-    --card: #262A31;
-    --soft: #30353D;
-    --seg: #2B3038;
-    --tx2: #C3C7CC;
-    --edge: #343943;
+    --card: var(--color-surface);
+    --edge: var(--color-border);
     --glass: rgba(28, 31, 36, 0.78);
     --tint: 28%;
     --lift: none;
@@ -116,7 +113,7 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .tile-text { color: var(--tx2); font-size: 0.98rem; line-height: 1.45; }
 .tags { margin-top: var(--space-2); font: 400 0.8rem var(--font-code); color: var(--mu); }
 @media (prefers-color-scheme: dark) {
-  .art { background: radial-gradient(closest-side, color-mix(in srgb, var(--t) 38%, transparent), transparent) center / 180px 140px no-repeat, #2B2F36; --mark-cutout: #2B2F36; }
+  .art { background: radial-gradient(closest-side, color-mix(in srgb, var(--t) 38%, transparent), transparent) center / 180px 140px no-repeat, var(--color-mark-field); --mark-cutout: var(--color-mark-field); }
   .art svg, .banner .bm svg { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--t) 50%, transparent)); }
 }
 
@@ -144,7 +141,7 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .banner::before { content: ""; position: absolute; inset: 0 0 auto 0; height: 4px; background: var(--t); }
 .banner .bm { width: 132px; height: 132px; border-radius: 30px; display: grid; place-items: center; background: color-mix(in srgb, var(--t) var(--tint), var(--card)); --mark-cutout: color-mix(in srgb, var(--t) var(--tint), var(--card)); }
 .banner .bm svg { width: 92px; color: var(--tx); }
-@media (prefers-color-scheme: dark) { .banner .bm { background: radial-gradient(closest-side, color-mix(in srgb, var(--t) 38%, transparent), transparent), #2B2F36; --mark-cutout: #2B2F36; } }
+@media (prefers-color-scheme: dark) { .banner .bm { background: radial-gradient(closest-side, color-mix(in srgb, var(--t) 38%, transparent), transparent), var(--color-mark-field); --mark-cutout: var(--color-mark-field); } }
 .facts { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); }
 .fact { display: inline-flex; align-items: center; gap: 8px; min-height: 40px; padding: 0 14px; border-radius: 999px; background: var(--soft); font-size: 0.9rem; color: var(--tx2); text-decoration: none; }
 a.fact { background: var(--card); border: 1px solid var(--line); color: var(--tx); font-weight: 600; }
