@@ -97,3 +97,5 @@ The owner marks passages that do not sound like him. Each mark becomes a rule or
 | 2026-12-12 | Takeaway too colloquial | Factual takeaway naming method and technique |
 | 2026-12-12 | "ich" and "wir" mixed | Fixed meanings of "ich" and "wir" |
 | 2026-12-12 | Technical term in the title | Title without technical term, light hook |
+| 2026-12-12 | „Tempo des Fachs“ sounded old-fashioned | Current words: „Entwicklung der KI“, not dated phrases |
+| 2026-12-12 | „neue berufliche Perspektive suchen“ sounded dependent | Job search in active, confident words: „Ich will meinen Traumjob für die Zukunft finden.“ |
