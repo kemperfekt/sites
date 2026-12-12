@@ -48,7 +48,7 @@ Ein Gespräch kostet im Mittel etwa 1,5 Cent, eine Antwort dauert im Median 2,4 
 ## Wo die Messung steht
 
 Das Testset aus 21 Szenarien und 163 Kriterien bleibt der Maßstab, wie im
-[Beitrag zur Evaluation](/de/journal/2026-12-10-dogbot-evaluation/) beschrieben. Nach
+[Beitrag zur Evaluation](/de/journal/2026-12-09-wuffchat-testset-und-prompt/) beschrieben. Nach
 den neuen Erste-Hilfe-Texten musste ich ein Szenario anpassen: S04 erwartete noch den
 alten Rat zum Alleinbleiben und wertete Balus richtige Antwort als Fehler. Der letzte
 volle Lauf liegt bei 86,8 % über zwei Läufe, das Ziel sind 85 %.

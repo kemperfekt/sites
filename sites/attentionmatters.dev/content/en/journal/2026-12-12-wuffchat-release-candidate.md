@@ -50,7 +50,7 @@ median.
 ## Where the measurement stands
 
 The test set of 21 scenarios and 163 criteria remains the benchmark, as described in the
-[post on evaluation](/de/journal/2026-12-10-dogbot-evaluation/). After the new first-aid
+[post on evaluation](/en/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first-aid
 texts, I had to adjust one scenario: S04 was still expecting the old advice on staying
 alone and marked Balu’s correct answer as a failure. The latest full run is at 86.8%
 across two runs; the target is 85%.
