@@ -22,6 +22,10 @@ The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKE
 
 A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists the newest five journal posts of its project.
 
+## Search engines and AI assistants
+
+attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page names its canonical URL and its other language (`hreflang`, plus `x-default` for `/`); Hugo writes a sitemap per language and an index at `/sitemap.xml`. A page with `robots: "noindex"` and `sitemap: {disable: true}` in its front matter stays out (the legal texts). `static/robots.txt` lets AI assistants search and cite the pages but keeps crawlers that collect training data out. `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) is built from the English home page: projects, journal posts and contact, as plain text.
+
 ## Layout
 
 | Path | Content |

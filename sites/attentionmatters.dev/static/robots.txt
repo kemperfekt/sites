@@ -1,0 +1,26 @@
+# attentionmatters.dev is open to search engines and to AI assistants that
+# search and cite pages. Crawlers that collect training data are kept out for
+# now (owner, 2026-12-12); the legal pages carry their own noindex.
+
+User-agent: *
+Allow: /
+
+# Search and retrieval for AI assistants (allowed, listed for clarity)
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+Allow: /
+
+# Model training
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Google-Extended
+User-agent: Applebot-Extended
+User-agent: CCBot
+User-agent: meta-externalagent
+Disallow: /
+
+Sitemap: https://attentionmatters.dev/sitemap.xml

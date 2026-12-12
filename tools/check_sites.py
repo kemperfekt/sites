@@ -2,7 +2,8 @@
 
 Checks every site in the given output directory (one folder per domain):
 
-- every internal link and asset points to a file that exists;
+- every internal link and asset points to a file that exists, including the
+  absolute canonical and hreflang links, which must stay on the site's origin;
 - no page loads anything from another origin (no external scripts, styles,
   fonts or images), and no page uses inline scripts or style attributes,
   which the Content-Security-Policy would block;
@@ -36,6 +37,10 @@ class Collector(HTMLParser):
             self.problems.append("inline style element")
         if "style" in values:
             self.problems.append(f"style attribute on <{tag}>")
+        # Canonical and hreflang links must be absolute; they are checked
+        # like internal links when they point to the site's own origin.
+        if tag == "link" and values.get("rel") in ("canonical", "alternate"):
+            tag = "link-self"
         for name in ("href", "src"):
             if values.get(name):
                 self.refs.append((tag, values[name] or ""))
@@ -64,6 +69,14 @@ def check_site(site: Path) -> list[str]:
         for tag, ref in collector.refs:
             if re.match(r"^(mailto:|tel:)", ref):
                 continue
+            if tag == "link-self":
+                own = f"https://{site.name}/"
+                if not ref.startswith(own):
+                    problems.append(f"{site.name}/{rel}: canonical or hreflang link to {ref}")
+                    continue
+                if ref == own:
+                    continue  # hreflang x-default: nginx answers / by language
+                ref = "/" + ref[len(own) :]
             if re.match(r"^(https?:)?//", ref):
                 if tag != "a":
                     problems.append(f"{site.name}/{rel}: external resource {ref}")
