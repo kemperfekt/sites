@@ -1,13 +1,21 @@
-<header>
-  <a class="brand" href="{{ site.Home.RelPermalink }}">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
-  <nav>
-    {{- range site.Menus.main }}<a href="{{ .URL }}">{{ .Name }}</a>{{ end }}
+{{- $area := partial "area.html" . -}}
+{{- /* Back link on phones: to the page's area, or home from an area's own page. */ -}}
+{{- $back := index site.Menus.main 0 -}}
+{{- range site.Menus.main }}{{ if and (eq .Params.icon $area) (ne .URL $.RelPermalink) }}{{ $back = . }}{{ end }}{{ end }}
+<header class="top">
+  <div class="in">
+    {{- if not .IsHome }}<a class="back" href="{{ $back.URL }}"><span aria-hidden="true">‹</span>{{ $back.Name }}</a>{{ end }}
+    <a class="brand{{ if not .IsHome }} brand-sub{{ end }}" href="{{ site.Home.RelPermalink }}">{{ partial "mark.html" site.Params.mark }}<span class="wordmark">{{ site.Title }}</span></a>
+    <nav class="seg" aria-label="{{ T "navigation" }}">
+      {{- range site.Menus.main }}<a href="{{ .URL }}"{{ if eq .Params.icon $area }} aria-current="page"{{ end }}>{{ .Name }}</a>{{ end -}}
+    </nav>
     {{- /* Language switch (ADR-0026): the same page in the other language, else its home page. */}}
     <span class="lang" role="group" aria-label="{{ T "language" }}">
-    {{- range $i, $l := site.Languages }}{{ if $i }}<span class="sep" aria-hidden="true">|</span>{{ end }}
-      {{- if eq $l.Lang site.Language.Lang }}<span aria-current="true" lang="{{ $l.LanguageCode }}">{{ $l.LanguageName }}</span>
-      {{- else }}{{ $target := printf "/%s/" $l.Lang }}{{ range where $.Translations "Lang" $l.Lang }}{{ $target = .RelPermalink }}{{ end }}<a href="{{ $target }}" hreflang="{{ $l.LanguageCode }}" lang="{{ $l.LanguageCode }}">{{ $l.LanguageName }}</a>
+    {{- range site.Languages }}
+      {{- if eq .Lang site.Language.Lang }}<span aria-current="true" lang="{{ .LanguageCode }}">{{ .LanguageName }}</span>
+      {{- else }}{{ $l := . }}{{ $target := printf "/%s/" .Lang }}{{ range where $.Translations "Lang" .Lang }}{{ $target = .RelPermalink }}{{ end }}<a href="{{ $target }}" hreflang="{{ $l.LanguageCode }}" lang="{{ $l.LanguageCode }}">{{ $l.LanguageName }}</a>
       {{- end }}
     {{- end }}</span>
-  </nav>
+    {{- range site.Home.Params.contact }}{{ if eq .icon "mail" }}<a class="contact" href="{{ .url | safeURL }}" aria-label="{{ T "contact" }}">{{ partial "icon.html" "mail" }}<span>{{ T "contact" }}</span></a>{{ end }}{{ end }}
+  </div>
 </header>

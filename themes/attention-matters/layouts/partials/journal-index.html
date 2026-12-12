@@ -1,0 +1,16 @@
+{{- /* Journal: filter by project (one page per project, no script), posts by month. */ -}}
+{{- $page := .page -}}
+<div class="page-head">
+  <h1 class="ptitle">{{ T "journal" }}</h1>
+  {{ with (site.GetPage "/journal").Description }}<p class="psub">{{ . }}</p>{{ end }}
+</div>
+<nav class="filters" aria-label="{{ T "filter" }}">
+  <a href="{{ (site.GetPage "/journal").RelPermalink }}"{{ if not .active }} aria-current="page"{{ end }}>{{ T "all" }}</a>
+  {{- range site.Taxonomies.projects.ByCount }}
+  <a href="{{ .Page.RelPermalink }}" data-mark="{{ .Page.Data.Term | lower | urlize }}"{{ if eq $.active .Page.Data.Term }} aria-current="page"{{ end }}><i aria-hidden="true"></i>{{ .Page.Data.Term }}</a>
+  {{- end }}
+</nav>
+{{- range .pages.GroupByDate "January 2006" }}
+<h2 class="month">{{ (index .Pages 0).Date | time.Format "January 2006" }}</h2>
+<ul class="group">{{ range .Pages }}{{ partial "post-row.html" . }}{{ end }}</ul>
+{{- end }}

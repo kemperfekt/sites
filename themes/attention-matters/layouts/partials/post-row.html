@@ -1,0 +1,8 @@
+{{- /* One journal post as a list row: project mark, title, date and project. */ -}}
+{{- $terms := .GetTerms "projects" -}}
+{{- $mark := "attention-matters" }}{{ with index $terms 0 }}{{ $mark = lower .Data.Term | urlize }}{{ end -}}
+<li><a class="row" href="{{ .RelPermalink }}" data-mark="{{ $mark }}">
+  <span class="ico">{{ partial "mark.html" $mark }}</span>
+  <span class="tx"><span class="tt">{{ .Title }}</span><span class="mt"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2. Jan 2006" }}</time>{{ range $terms }} · {{ .Data.Term }}{{ end }}</span></span>
+  <span class="chev" aria-hidden="true">›</span>
+</a></li>

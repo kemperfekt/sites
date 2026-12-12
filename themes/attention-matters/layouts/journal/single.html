@@ -1,7 +1,9 @@
 {{ define "main" }}
-<article class="page post-single">
-  <p class="post-meta"><a href="{{ (site.GetPage "/journal").RelPermalink }}">Journal</a> · <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>{{ with .GetTerms "projects" }} · {{ range $i, $t := . }}{{ if $i }}, {{ end }}<a href="{{ $t.RelPermalink }}">{{ $t.LinkTitle }}</a>{{ end }}{{ end }}</p>
-  <h1>{{ .Title }}</h1>
-  {{ .Content }}
+<article class="post-single">
+  {{- $terms := .GetTerms "projects" }}
+  <p class="crumb"><a href="{{ (site.GetPage "/journal").RelPermalink }}">{{ T "journal" }}</a>{{ range $terms }} / <a href="{{ .RelPermalink }}">{{ .Data.Term }}</a>{{ end }}</p>
+  <h1 class="ptitle">{{ .Title }}</h1>
+  <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2. January 2006" }}</time>{{ range $terms }} · <a href="{{ .RelPermalink }}" data-mark="{{ .Data.Term | lower | urlize }}" class="tag-link"><i aria-hidden="true"></i>{{ .Data.Term }}</a>{{ end }}</p>
+  <div class="prose">{{ .Content }}</div>
 </article>
 {{ end }}

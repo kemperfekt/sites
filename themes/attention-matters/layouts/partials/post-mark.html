@@ -1,2 +1,0 @@
-{{- /* The mark of the post's first project, small. */ -}}
-{{- with index (.GetTerms "projects") 0 }}<span class="post-mark" data-mark="{{ lower .LinkTitle | urlize }}" title="{{ .LinkTitle }}">{{ partial "mark.html" (lower .LinkTitle | urlize) }}</span>{{ end -}}

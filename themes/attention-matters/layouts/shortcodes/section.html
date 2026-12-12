@@ -1,6 +1,9 @@
-<section id="{{ .Get "id" }}">
-  <h2>{{ .Get "title" }}</h2>
-  {{ with .Inner }}{{ $.Page.RenderString (dict "display" "block") . }}{{ end }}
+{{- $all := "" }}{{ $label := "" -}}
+{{- if eq (.Get "projects") "true" }}{{ $all = (site.GetPage "/projekte").RelPermalink }}{{ $label = T "all" }}{{ end -}}
+{{- with .Get "posts" }}{{ $all = (site.GetPage "/journal").RelPermalink }}{{ $label = T "allPosts" }}{{ end -}}
+<section class="block" id="{{ .Get "id" }}">
+  <div class="sec-h"><h2>{{ .Get "title" }}</h2>{{ with $all }}<a href="{{ . }}">{{ $label }} <span aria-hidden="true">›</span></a>{{ end }}</div>
+  {{ with .Inner }}<div class="intro">{{ $.Page.RenderString (dict "display" "block") . }}</div>{{ end }}
   {{ if eq (.Get "projects") "true" }}{{ partial "projects.html" . }}{{ end }}
   {{ with .Get "posts" }}{{ partial "latest-posts.html" (int .) }}{{ end }}
 </section>

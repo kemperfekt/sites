@@ -1,9 +1,6 @@
-{{- /* Compact teasers for the home page: mark, title, date. */ -}}
+{{- /* The newest posts as a list (home page). */ -}}
 {{- with where site.RegularPages "Section" "journal" -}}
-<ul class="teasers">
-  {{- range first $ .ByDate.Reverse }}
-  <li>{{ partial "post-mark.html" . }}<a href="{{ .RelPermalink }}">{{ .Title }}</a><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time></li>
-  {{- end }}
+<ul class="group">
+  {{- range first $ .ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}
 </ul>
-<p class="more"><a href="{{ (site.GetPage "/journal").RelPermalink }}">{{ T "allPosts" }}</a></p>
 {{- end -}}

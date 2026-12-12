@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="page-head">
+  <h1 class="ptitle">{{ .Title }}</h1>
+  {{ with .Description }}<p class="psub">{{ . }}</p>{{ end }}
+</div>
+{{ partial "projects.html" . }}
+{{ end }}

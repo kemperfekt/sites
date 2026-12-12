@@ -1,6 +1,14 @@
-<div class="grid">
+{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags. */ -}}
+<div class="tiles">
   {{- range site.Params.projects }}
   {{- $page := site.GetPage .page }}
-  <div class="card" data-mark="{{ .mark }}"><div class="mark">{{ partial "mark.html" .mark }}</div><h3>{{ with $page }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></h3><p>{{ .Params.outcome }}</p>{{ else }}{{ .name }}</h3>{{ end }}{{ with .tags }}<p class="tags">{{ delimit . " · " }}</p>{{ end }}</div>
+  <a class="tile" data-mark="{{ .mark }}"{{ with $page }} href="{{ .RelPermalink }}"{{ end }}>
+    <span class="art">{{ partial "mark.html" .mark }}</span>
+    <span class="bd">
+      <span class="tile-name">{{ with $page }}{{ .Title }}{{ else }}{{ .name }}{{ end }}<span class="chev" aria-hidden="true">›</span></span>
+      {{ with $page }}<span class="tile-text">{{ .Params.outcome }}</span>{{ end }}
+      {{ with .tags }}<span class="tags">{{ delimit . " · " }}</span>{{ end }}
+    </span>
+  </a>
   {{- end }}
 </div>
