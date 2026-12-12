@@ -1,0 +1,24 @@
+# {{ site.Title }}
+
+> {{ .Description }}
+
+{{ .Params.lead }}
+
+{{ .Params.lab }}
+
+{{ range .Params.about }}{{ . }}
+
+{{ end -}}
+The posts are written in German and translated by machine. German version: {{ "/de/" | absURL }}
+
+## Projects
+{{ range site.Params.projects }}{{ with site.GetPage .page }}
+- [{{ .Title }}]({{ .Permalink }}): {{ .Params.outcome }}{{ end }}{{ end }}
+
+## Journal
+{{ range (where site.RegularPages "Section" "journal").ByDate.Reverse }}
+- [{{ .Title }}]({{ .Permalink }}) ({{ .Date.Format "2006-01-02" }}){{ with .Description }}: {{ . }}{{ end }}{{ end }}
+
+## Contact
+{{ range .Params.contact }}
+- [{{ .label }}]({{ .url }}){{ end }}

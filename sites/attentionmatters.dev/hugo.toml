@@ -6,8 +6,17 @@ defaultContentLanguageInSubdir = true
 disableDefaultLanguageRedirect = true
 theme = "attention-matters"
 themesDir = "../../themes"
-disableKinds = ["RSS", "sitemap"]
+disableKinds = ["RSS"]
+# robots.txt is a static file; the sitemap lists both languages with hreflang.
 enableRobotsTXT = false
+
+# llms.txt (llmstxt.org): a plain-text map of the site for AI assistants,
+# built from the English home page and written to the root.
+[outputFormats.llms]
+mediaType = "text/plain"
+baseName = "llms"
+isPlainText = true
+root = true
 capitalizeListTitles = false
 pluralizeListTitles = false
 
@@ -46,6 +55,8 @@ languageCode = "en"
 languageName = "EN"
 contentDir = "content/en"
 weight = 2
+[languages.en.outputs]
+home = ["html", "llms"]
 [languages.en.params]
 legal = [
   { name = "Imprint", url = "/en/imprint/" },

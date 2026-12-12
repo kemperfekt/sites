@@ -1,5 +1,9 @@
 ---
 title: "Datenschutzerklärung"
+# Legal texts stay out of search engines (owner, 2026-12-12).
+robots: "noindex"
+sitemap:
+  disable: true
 translationKey: "privacy"
 translate: false
 ---
