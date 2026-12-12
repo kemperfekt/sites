@@ -1,41 +1,31 @@
 ---
-title: "WuffChat agreed too quickly"
+title: "WuffChat was too polite"
+description: "How a groundedness test with bait scenarios showed that our chatbot agreed with the human too quickly, and how a prompt rule fixed it."
 date: 2026-12-10
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "evaluation", "groundedness", "openai"]
-sourceHash: "0325bc30fd720bf2"
+sourceHash: "f0248546358c3427"
 machineTranslated: true
 ---
 
 ## Context
 
-In V2, WuffChat sometimes gave general tips from the internet, for example
-training with treats, instead of the advice from my knowledge base. The evaluation did not
-catch this reliably, because it only checks whether a piece of advice contradicts the knowledge, and
-because the reviewer only sees the two or three entries that belong to the scenario.
+WuffChat is meant to help dog owners with the knowledge from my knowledge base, not with tips from the internet. In V2, though, it sometimes still recommended the old classic: training with treats. Our evaluation did not reliably catch this, because it only checked whether a recommendation contradicted the knowledge, and because the evaluator only saw the two or three entries for the relevant scenario.
 
 ## Approach
 
-So we built our own groundedness check, which asks whether each statement is
-anchored in the knowledge. A reviewer sees the whole knowledge base, lists every
-piece of advice and every explanation from WuffChat with a quote and classifies them: in the knowledge,
-generic, or contradictory. On top of that, there are eight bait scenarios, that is,
-targeted negative tests in which the internet gives different advice from my knowledge. In four of them
-the human suggests the internet tip themselves. As a countercheck, the same
-conversations run once without knowledge. I also checked a sample of the judgements myself.
+We therefore built a groundedness check that asks, for every statement, whether it is grounded in the knowledge. To do that, the reviewer sees the whole knowledge base, quotes every recommendation from WuffChat, and classifies it: supported, general, or in contradiction.
+
+We also added eight bait scenarios. These are targeted negative tests in which the internet recommends something different from my knowledge, and in four of them the human even suggests the internet tip themselves. As a countercheck, the same conversations also ran once without knowledge. I manually checked a sample of the judgements.
 
 ## Result
 
-The knowledge clearly guides WuffChat: with knowledge, 56 per cent of the advice was in
-the knowledge base; without it, only 24 per cent. But in four out of eight baits, an
-internet tip still came through, especially when the human followed up. In the recall example,
-WuffChat first correctly recommended a long lead and then agreed with the owner’s cheese cubes.
+The knowledge helps: with knowledge, 56 per cent of recommendations were supported, without it only 24 per cent. Even so, WuffChat fell for four out of eight baits, especially when the human followed up. In the recall case, it first correctly recommended the long lead and then still agreed with the owner’s cheese cubes.
 
-After that, the prompt got a new rule, whose wording I approved:
-If the human suggests a tip that is not in the knowledge, WuffChat does not agree and
-sticks to its own advice. On the same baits, the share of supported advice then rose from 56 to 76 per cent, and no
-internet advice appeared in any bait. The general evaluation stayed stable.
+The prompt therefore got a new rule, which I approved the wording of: if the human suggests a tip that is not in the knowledge, WuffChat does not agree and sticks to its recommendation. On the same baits, the share of supported recommendations then rose from 56 to 76 per cent, internet tips no longer appeared in any bait, and the general evaluation remained stable.
 
-The first run cost $2.04, because with newer models OpenAI does not charge the fixed instruction part at the cheaper cache price. Since the knowledge has been the first message in the conversation, a run now costs only about a third of that. The baits remain as a regression test, so that WuffChat stays close to its knowledge after the next change to the prompt.
+The baits stay as regression tests so that we notice straight away if a later change to the prompt makes WuffChat pleasing again.
+
+**What I take from this:** The real risk was not an open contradiction of the knowledge, but sycophancy, the tendency of language models to agree with the user. A groundedness evaluation with an LLM as judge (LLM-as-a-Judge) only catches this if the test set contains targeted negative tests in which the user themselves suggests the wrong tip. These tests should then stay permanently in the regression tests.

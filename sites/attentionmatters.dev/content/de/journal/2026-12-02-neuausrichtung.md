@@ -1,46 +1,25 @@
 ---
-title: "Neuausrichtung: Weniger Vision, ein Ziel, das ich abschließen kann"
+title: "Weniger Vision, ein Ziel, das ich abschließen kann"
+description: "Warum fruehlux nach neun Monaten Pause auf ein kleines MVP schrumpfte: k3s auf Hetzner statt EKS, festgehalten in vier ADRs."
 date: 2026-12-02
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "adr", "kubernetes", "mvp"]
+tags: ["fruehlux", "adr", "kubernetes", "mvp", "k3s"]
 ---
 
-## Neun Monate Pause
+## Kontext
 
-Im Februar stand das Fundament: Terraform-State in S3, IAM mit geringsten Rechten,
-Devcontainer, ein ADR-Prozess. Darüber spannte sich eine Vision über fünf Epics, von
-der Kubernetes-Plattform über KI-Workloads bis zu DORA, NIS2 und ISO 27001 als
-Policy-as-Code. Dann ruhte das Projekt.
+Eine große Vision motiviert, aber sie lässt sich nicht abschließen. Im Februar stand das Fundament von fruehlux: Terraform-State in S3, IAM mit geringsten Rechten, ein Devcontainer und ein ADR-Prozess. Darüber spannte sich eine Vision über fünf Epics, von der Kubernetes-Plattform über KI-Workloads bis zu DORA, NIS2 und ISO 27001 als Policy-as-Code. Dann ruhte das Projekt neun Monate, und beim Wiederaufnehmen stand die ehrliche Frage im Raum, ob ich damit in absehbarer Zeit fertig werde.
 
-Beim Wiederaufnehmen war die ehrliche Frage: Wofür baue ich das eigentlich? Und
-werde ich damit in absehbarer Zeit fertig?
+## Vorgehen
 
-## Was sich geändert hat
+Mein Ziel ist heute konkreter: fruehlux wird meine eigene Cloud-Plattform, gebaut mit Infrastructure as Code, und darauf laufen meine eigenen Anwendungen. Daraus haben wir vier Entscheidungen abgeleitet, jede als eigener ADR.
 
-Mein Ziel ist heute konkreter. fruehlux wird meine eigene Cloud-Plattform: aufgebaut
-mit Infrastructure as Code, und darauf laufen meine eigenen Anwendungen. Und ich will
-Projekte abschließen, statt neue anzufangen.
+ADR-0008 schneidet ein kleines, öffentliches MVP zu: CI mit Sicherheitsprüfungen, Cluster aus Code, GitOps, Observability-Grundlagen und eine öffentliche URL. Die Regulatorik wird ein eigenes, späteres Projekt. ADR-0009 wählt k3s auf einem Hetzner-Server statt EKS, für rund 10 bis 12 Euro im Monat statt dauerhaft über 150 Euro oder ständigem Auf- und Abbauen. ADR-0010 ersetzt die alten Multiple-Choice-Tests, die aufwendig waren und nicht hängen blieben, durch ein Briefing pro Technologie, das ich danach in eigenen Worten erkläre. Und ADR-0011 korrigiert einen Fehler: Die alte Entscheidung beschrieb State-Locking mit DynamoDB, gebaut war aber gar keines, also kommt das Locking jetzt direkt in S3.
 
-Daraus folgen vier Entscheidungen, jede als eigene ADR:
+## Ergebnis
 
-- **ADR-0008: Ein kleines MVP, öffentlich.** Eine Plattform, auf der Anwendungen
-  automatisiert und reproduzierbar laufen: CI mit Sicherheitsprüfungen, Cluster aus
-  Code, GitOps, Observability-Grundlagen, öffentliche URL. Die Regulatorik wird ein
-  eigenes, späteres Projekt. Das Repository wird öffentlich.
-- **ADR-0009: k3s auf einem Hetzner-Server statt EKS.** Rund 10 bis 12 Euro im Monat,
-  dauerhaft erreichbar, deutscher Anbieter. EKS hätte dauerhaft über 150 Euro gekostet
-  oder ständiges Auf- und Abbauen bedeutet.
-- **ADR-0010: Lernen durch Briefing und Erklären statt Multiple-Choice.** Die alten
-  Tests waren aufwendig und blieben nicht hängen. Jetzt gibt es vor jeder Story eine
-  Seite pro Technologie, die ich anschließend in eigenen Worten erkläre.
-- **ADR-0011: State-Locking direkt in S3.** Eine Korrektur: Die alte ADR beschrieb
-  DynamoDB, gebaut war gar kein Locking.
+Aus einer Vision ohne Ende wurde ein MVP mit sechs prüfbaren Punkten und einem Termin, dem Jahreswechsel. Der Rest ist nicht gestrichen, er steht auf der Roadmap unter „später“. Im Nachhinein war die Korrektur in ADR-0011 fast der wichtigste Fund: Dokumentation und Wirklichkeit waren still auseinandergelaufen.
 
-## Was ich daraus mitnehme
-
-Eine große Vision motiviert, aber sie lässt sich nicht abschließen. Ein MVP mit sechs
-prüfbaren Punkten schon. Der Rest ist nicht gestrichen, er steht auf der Roadmap unter
-„später“.
-
-Ziel ist der Jahreswechsel. Dieser Blog wird dann selbst auf der Plattform laufen.
+**Was ich daraus mitnehme:** Ein MVP mit wenigen prüfbaren Kriterien schlägt eine Roadmap über viele Epics, weil es sich abschließen lässt. Bei der Wahl der Plattform entscheiden Betriebskosten und Einfachheit (k3s auf einem Server statt Managed Kubernetes) mehr als Größe, und ADRs müssen gegen den gebauten Zustand geprüft werden, nicht nur geschrieben.

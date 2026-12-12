@@ -1,47 +1,27 @@
 ---
 title: "My first cluster is up, without an open door"
+description: "How fruehlux builds a k3s cluster on Hetzner via a Terraform pipeline, with OIDC instead of cloud keys and Tailscale instead of an open port."
 date: 2026-12-09
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "kubernetes", "k3s", "hetzner", "terraform", "tailscale", "oidc"]
-sourceHash: "99c89a49e160e52e"
+sourceHash: "383dbfdb1c8986cc"
 machineTranslated: true
 ---
 
-Since yesterday, fruehlux has been running a Kubernetes cluster. `kubectl get nodes` shows
-one node in the `Ready` state. It was created entirely from code; the pipeline set it up
-after a merge, not me by hand.
+## Context
 
-## What I built
+A server that lets nobody in is hard to attack. For fruehlux, the first Kubernetes cluster was meant to come entirely from code, created by the pipeline after a merge and not by me by hand. The small, affordable server types at Hetzner had been sold out for months, so we compared alternatives in France and Germany. I stayed with Hetzner, at around 17 euros a month for 2 CPUs and 4 GB of RAM.
 
-A server at Hetzner in Helsinki, where k3s is installed on first start, a slim Kubernetes
-distribution. The small, inexpensive server types have been sold out at Hetzner for months.
-So I compared alternatives in France and Germany and stayed with Hetzner: around 17 euros a
-month for 2 CPUs and 4 GB of RAM.
+## Approach
 
-Pull requests show only what would change, with read access. The pipeline may only write
-after the merge. There are no saved cloud keys for this any more: GitHub issues a short-lived
-credential for each run, which AWS and Tailscale verify. Budget alerts at AWS and Hetzner
-let me know before the costs start to hurt.
+We created a server in Helsinki with Terraform, and on first start it installs k3s, a lean Kubernetes distribution. Pull requests only show, with read-only rights, what would change, and only after the merge may the pipeline write. There are no stored cloud keys for this: GitHub issues a short-lived credential for each run via OIDC, which AWS and Tailscale verify. Budget alerts at AWS and Hetzner let us know before the costs start to hurt.
 
-## No open door
+What mattered most to me was that the server has no open port for administration and that the firewall only lets ping through. Access happens via Tailscale, a private network between my phone and the server, which the server sets up itself. Changes happen through GitHub anyway; Tailscale is only there for checking things and for emergencies.
 
-The decision that mattered most to me: the server has no open port for administration. The
-firewall only allows ping. Access is via Tailscale, a private network between my phone and
-the server that the server sets up on its own. Changes anyway go through GitHub; Tailscale is
-only there for checking in and for emergencies.
+## Result
 
-## What did not go smoothly
+On 8 December, `kubectl get nodes` showed a node in the `Ready` state. To get there took, admittedly, three attempts: once AWS permissions were missing, once GitHub had changed the format of its credentials for new repositories, and once Tailscale was missing a setting. Each time, the pipeline stopped cleanly before anything wrong could be created, and the lessons are now in the runbook. Since then, a change means a pull request, and tearing everything down means one click.
 
-The first setup took three attempts. Once, permissions were missing in AWS. Once, GitHub had
-changed the format of its credentials for new repositories, and AWS rejected them. And
-Tailscale needed a value that had been overlooked during the build. Each time, the pipeline
-stopped cleanly before anything wrong could be created, and that is exactly what it is for.
-The lessons are now in the runbook.
-
-## What I take from this
-
-Initial setup across three providers was the most tedious part, and it is hardly possible to
-test in advance. What comes after that is simple: a change means a pull request, a tear-down
-means a click. Next, I want my applications to come onto the cluster from the repository on
-their own.
+**What I take from this:** Infrastructure as Code with Terraform in a pipeline (plan on pull request, apply after merge) and OIDC instead of stored cloud keys make changes traceable. Zero-trust access via an overlay network like Tailscale replaces open management ports. Initial setup across several providers, on the other hand, can hardly be tested in advance and needs a runbook.

@@ -1,66 +1,27 @@
 ---
 title: "Ich lese nicht mehr jeden Pull Request"
+description: "Warum ich in fruehlux vom Entwickler im Dialog zum Architekten mit KI-Agenten wurde (Agentic Engineering), und wie ich trotzdem die Kontrolle behalte."
 date: 2026-12-04
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
 ---
 
-## Wie ich bisher gearbeitet habe
+## Kontext
 
-In fruehlux habe ich bisher die Rolle eines Full-Stack-Entwicklers im Dialog
-gespielt. Bevor ich eine Technologie eingesetzt habe, wollte
-ich sie komplett verstanden haben. Jeden Umsetzungsschritt habe ich mit Claude
-besprochen, jeden Pull Request selbst gelesen und gemergt. So ist das Fundament
-entstanden, und ich habe viel dabei gelernt.
+Wer jeden Schritt freigibt, wird selbst zum Engpass. In fruehlux habe ich bisher wie ein Full-Stack-Entwickler im Dialog gearbeitet: jede Technologie erst verstehen, jeden Schritt mit Claude besprechen, jeden Pull Request selbst lesen und mergen. So ist das Fundament entstanden, und ich habe viel gelernt. Mit der Zeit wartete aber jeder Schritt auf mich, und zugegebenermaßen habe ich viele Details freigegeben, die ich gar nicht beurteilen konnte. Das war keine echte Kontrolle, sondern ein Gefühl davon.
 
-## Was mich zum Umdenken gebracht hat
+## Vorgehen
 
-Mit der Zeit habe ich gemerkt, dass ich der Engpass bin. Jeder Schritt wartete auf
-mich. Und ehrlich betrachtet habe ich viele Details freigegeben, die ich gar nicht im
-Einzelnen beurteilen konnte. Das war keine echte Kontrolle, sondern ein Gefühl davon.
+Ich arbeite deshalb jetzt wie ein Architekt mit eigenem Entwicklungsteam, und dieses Team sind KI-Agenten. Ich entscheide, was gebaut wird und warum, setze pro Story Ziel und Rahmen und beurteile das Ergebnis. Wie gebaut wird, entscheiden die Agenten. Die Arbeitsweise heißt Agentic Engineering und steht in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
 
-Dazu kam eine Frage, die ich mir immer wieder gestellt habe: Ist es noch zeitgemäß,
-jede Technologie bis ins Detail zu lernen, bevor ich sie einsetze? Die Werkzeuge
-ändern sich schneller, als ich sie lernen kann. Was bleibt, sind die Konzepte und das
-Zusammenspiel der Bausteine.
+Kontrolle heißt nun, den Rahmen zu gestalten statt Zeilen zu lesen. Die CI prüft jede Änderung mit Sicherheitschecks, Infrastruktur ändert sich nur über die Pipeline, und ein Budget-Alarm begrenzt die Kosten. Weil auch ein guter Rahmen Lücken hat, vergleicht eine Drift-Prüfung Code und Wirklichkeit, und jede Woche bekomme ich eine kurze Zusammenfassung.
 
-## Meine neue Rolle
+Viele Risiken kenne ich heute noch nicht, also gilt eine Sorgfaltspflicht: Jede Änderung, die Betriebsrisiko, Kosten, Angriffsfläche oder Wartungsaufwand spürbar erhöht oder schwer umkehrbar ist, muss gemeldet werden und wartet auf meine Entscheidung. Vor jeder neuen Technologie muss ich vier Fragen beantworten können: Welches Problem löst sie, warum sie und nicht die Alternative, was sind Stärken und Schwächen, und was geht typischerweise schief?
 
-Deshalb arbeite ich ab jetzt wie ein Architekt mit eigenem Entwicklungsteam, und dieses
-Team sind KI-Agenten. Ich entscheide, was gebaut wird und warum. Ich setze pro Story Ziel
-und Rahmen. Und ich beurteile die Ergebnisse. Wie gebaut wird, entscheiden die Agenten.
-Für diese Arbeitsweise gibt es seit diesem Jahr einen Namen: Agentic Engineering. Für mich
-ist es eine Mischung aus Architekt, Product Owner und Entwicklungsleiter.
+## Ergebnis
 
-Festgehalten ist das in
-[ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
+Das Tempo hängt nicht mehr an meiner freien Zeit, und Vorhaben, die früher zu groß gewesen wären, werden machbar. Leichter ist die Rolle dadurch nicht: Den Rahmen zu gestalten, verlangt mehr als jeden Schritt abzunicken, und meine Vorgaben müssen präziser werden, weil ein Agent genau das baut, was dort steht.
 
-## Wie ich die Kontrolle behalte
-
-Kontrolle heißt für mich jetzt nicht mehr, jede Zeile zu lesen. Ich gestalte den
-Rahmen: Die CI prüft jede Änderung mit Sicherheitschecks, Infrastruktur ändert sich nur
-über die Pipeline, und ein Budget-Alarm begrenzt die Kosten. Weil auch ein guter Rahmen
-Lücken hat, will ich merken, wenn etwas durchrutscht: Eine Drift-Prüfung vergleicht
-Code und Wirklichkeit, Monitoring schlägt Alarm, und jede Woche bekomme ich eine kurze
-Zusammenfassung der Änderungen.
-
-Viele Risiken kenne ich heute noch gar nicht, also kann ich sie auch nicht vorab
-aufzählen. Deshalb gilt ein Prinzip: Jede Änderung, die Betriebsrisiko, Kosten,
-Angriffsfläche, Komplexität oder Testaufwand spürbar erhöht oder schwer umkehrbar
-ist, muss gemeldet werden, auch wenn niemand dieses Risiko vorher benannt hat. Solche
-Änderungen warten auf meine Entscheidung. Das verstehe ich als die Sorgfaltspflicht
-meiner neuen Rolle.
-
-Architekturentscheidungen gebe ich weiterhin selbst frei. Bevor eine neue Technologie
-dazukommt, muss ich vier Fragen beantworten können: Welches Problem löst sie? Warum sie
-und nicht die Alternative? Was sind ihre Stärken und Schwächen? Was geht typischerweise
-schief? Und bevor ich den Betrieb übernehme, will ich die Plattform einmal unter
-Druck erlebt haben, mit Runbook und einem Ausfalltest.
-
-## Was ich daraus mitnehme
-
-Den Rahmen zu gestalten, ist anspruchsvoller als jeden Schritt abzunicken. Meine
-Vorgaben müssen präziser werden, denn ein Agent baut genau das, was dort steht. Dafür
-bestimmt jetzt nicht mehr meine freie Zeit das Tempo, und Vorhaben, die früher zu groß
-gewesen wären, werden machbar. Ich bin gespannt, wohin das fruehlux trägt.
+**Was ich daraus mitnehme:** Beim Agentic Engineering verschiebt sich Kontrolle vom Code-Review zu Guardrails: CI als Quality Gate, Infrastruktur nur über die Pipeline, Drift-Erkennung, Budget-Alarme und eine Meldepflicht für Risiken. Die eigene Aufgabe wird Architektur und Product Ownership, und die Qualität der Vorgaben bestimmt die Qualität des Ergebnisses.

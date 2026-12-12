@@ -1,47 +1,25 @@
 ---
 title: "Mein erster Cluster steht, ohne offene Tür"
+description: "Wie fruehlux einen k3s-Cluster auf Hetzner per Terraform-Pipeline aufbaut, mit OIDC statt Cloud-Schlüsseln und Tailscale statt offenem Port."
 date: 2026-12-09
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "kubernetes", "k3s", "hetzner", "terraform", "tailscale", "oidc"]
 ---
 
-Seit gestern läuft auf fruehlux ein Kubernetes-Cluster. `kubectl get nodes` zeigt
-einen Knoten im Zustand `Ready`. Entstanden ist er komplett aus Code, angelegt hat ihn
-die Pipeline nach einem Merge, nicht ich von Hand.
+## Kontext
 
-## Was gebaut wurde
+Ein Server, der niemanden hereinlässt, ist schwer anzugreifen. Für fruehlux sollte der erste Kubernetes-Cluster komplett aus Code entstehen, angelegt von der Pipeline nach einem Merge und nicht von mir von Hand. Die kleinen, günstigen Servertypen bei Hetzner waren seit Monaten ausverkauft, also haben wir Alternativen in Frankreich und Deutschland verglichen. Ich bin bei Hetzner geblieben, mit rund 17 Euro im Monat für 2 CPUs und 4 GB RAM.
 
-Ein Server bei Hetzner in Helsinki, auf dem beim ersten Start k3s installiert wird,
-eine schlanke Kubernetes-Distribution. Die kleinen, günstigen Servertypen sind bei
-Hetzner seit Monaten ausverkauft. Ich habe deshalb Alternativen in Frankreich und
-Deutschland verglichen und bin bei Hetzner geblieben: rund 17 Euro im Monat für
-2 CPUs und 4 GB RAM.
+## Vorgehen
 
-Pull Requests zeigen nur mit Lese-Rechten, was sich ändern würde. Erst nach dem Merge
-darf die Pipeline schreiben. Gespeicherte Cloud-Schlüssel gibt es dafür nicht mehr:
-GitHub stellt pro Lauf einen kurzlebigen Ausweis aus, den AWS und Tailscale prüfen.
-Budget-Alarme bei AWS und Hetzner melden sich, bevor die Kosten wehtun.
+Wir haben einen Server in Helsinki per Terraform angelegt, auf dem beim ersten Start k3s installiert wird, eine schlanke Kubernetes-Distribution. Pull Requests zeigen nur mit Leserechten, was sich ändern würde, und erst nach dem Merge darf die Pipeline schreiben. Gespeicherte Cloud-Schlüssel gibt es dafür nicht: GitHub stellt pro Lauf einen kurzlebigen Ausweis per OIDC aus, den AWS und Tailscale prüfen. Budget-Alarme bei AWS und Hetzner melden sich, bevor die Kosten wehtun.
 
-## Keine offene Tür
+Am wichtigsten war mir, dass der Server keinen offenen Port für die Verwaltung hat und die Firewall nur Ping hereinlässt. Zugang gibt es über Tailscale, ein privates Netz zwischen meinem Handy und dem Server, das der Server von sich aus aufbaut. Änderungen laufen ohnehin über GitHub, Tailscale ist nur zum Nachsehen da und für den Notfall.
 
-Die Entscheidung, die mir am wichtigsten war: Der Server hat keinen offenen Port für
-die Verwaltung. Die Firewall lässt nur Ping herein. Zugang gibt es über Tailscale, ein
-privates Netz zwischen meinem Handy und dem Server, das der Server von sich aus
-aufbaut. Änderungen laufen ohnehin über GitHub, Tailscale ist nur zum Nachsehen da und
-für den Notfall.
+## Ergebnis
 
-## Was nicht glatt lief
+Am 8. Dezember zeigte `kubectl get nodes` einen Knoten im Zustand `Ready`. Bis dahin brauchte es zugegebenermaßen drei Anläufe: Einmal fehlten Rechte in AWS, einmal hatte GitHub das Format seiner Ausweise für neue Repositories geändert, und einmal fehlte Tailscale eine Angabe. Jedes Mal hat die Pipeline sauber abgebrochen, bevor etwas Falsches entstanden ist, und die Lehren stehen jetzt im Runbook. Seitdem heißt eine Änderung ein Pull Request und ein Abriss ein Klick.
 
-Der erste Aufbau brauchte drei Anläufe. Einmal fehlten Rechte in AWS. Einmal hatte
-GitHub das Format seiner Ausweise für neue Repositories geändert, und AWS lehnte sie
-ab. Und Tailscale brauchte eine Angabe, die beim Bauen übersehen worden war. Jedes Mal hat die
-Pipeline sauber abgebrochen, bevor etwas Falsches entstanden ist, und genau dafür ist
-sie da. Die Lehren stehen jetzt im Runbook.
-
-## Was ich daraus mitnehme
-
-Die Ersteinrichtung über drei Anbieter hinweg war der mühsamste Teil, und sie lässt sich
-vorab kaum testen. Was danach kommt, ist einfach: Eine Änderung heißt ein Pull Request,
-ein Abriss heißt ein Klick. Als Nächstes sollen meine Anwendungen von selbst aus dem
-Repository auf den Cluster kommen.
+**Was ich daraus mitnehme:** Infrastructure as Code mit Terraform in einer Pipeline (Plan bei Pull Request, Apply nach Merge) und OIDC statt gespeicherter Cloud-Keys macht Änderungen nachvollziehbar. Ein Zero-Trust-Zugang über ein Overlay-Netz wie Tailscale ersetzt offene Management-Ports. Die Ersteinrichtung über mehrere Anbieter lässt sich dagegen kaum vorab testen und braucht ein Runbook.

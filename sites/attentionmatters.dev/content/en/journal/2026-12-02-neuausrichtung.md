@@ -1,48 +1,27 @@
 ---
-title: "Reorientation: Less vision, a goal I can finish"
+title: "Less vision, a goal I can finish"
+description: "Why fruehlux shrank to a small MVP after nine months’ pause: k3s on Hetzner instead of EKS, captured in four ADRs."
 date: 2026-12-02
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "adr", "kubernetes", "mvp"]
-sourceHash: "e9cc2d40cb26383f"
+tags: ["fruehlux", "adr", "kubernetes", "mvp", "k3s"]
+sourceHash: "3bbb815bbb1e0e31"
 machineTranslated: true
 ---
 
-## Nine months' pause
+## Context
 
-In February, the foundation was in place: Terraform state in S3, IAM with least privilege,
-a dev container, an ADR process. Built on top of that was a vision across five epics, from
-the Kubernetes platform through AI workloads to DORA, NIS2 and ISO 27001 as
-policy as code. Then the project rested.
+A big vision is motivating, but it cannot be finished. In February, the foundations of fruehlux were in place: Terraform state in S3, IAM with least privilege, a devcontainer and an ADR process. Above that sat a vision across five epics, from the Kubernetes platform to AI workloads to DORA, NIS2 and ISO 27001 as policy as code. Then the project rested for nine months, and when I picked it up again, the honest question was whether I would be able to finish it in the foreseeable future.
 
-When I picked it up again, the honest question was: what am I actually building this for?
-And will I finish it in the foreseeable future?
+## Approach
 
-## What has changed
+My goal today is more concrete: fruehlux will be my own cloud platform, built with Infrastructure as Code, and my own applications will run on it. From that, we derived four decisions, each as its own ADR.
 
-My goal is more concrete now. fruehlux will be my own cloud platform: built
-with infrastructure as code, and my own applications will run on it. And I want to
-finish projects, rather than start new ones.
+ADR-0008 cuts down to a small, public MVP: CI with security checks, a cluster from code, GitOps, basic observability and a public URL. Regulatory compliance becomes its own later project. ADR-0009 chooses k3s on a Hetzner server instead of EKS, for around 10 to 12 euros a month instead of permanently over 150 euros or constant setup and teardown. ADR-0010 replaces the old multiple-choice tests, which were time-consuming and did not stick, with a briefing for each technology that I then explain in my own words. And ADR-0011 corrects a mistake: the old decision described state locking with DynamoDB, but nothing of the sort had actually been built, so the locking now comes directly in S3.
 
-That leads to four decisions, each as its own ADR:
+## Result
 
-- **ADR-0008: A small MVP, public.** A platform on which applications run
-  automatically and reproducibly: CI with security checks, cluster from
-  code, GitOps, basic observability, public URL. The regulatory side will be a
-  separate, later project. The repository will be public.
-- **ADR-0009: k3s on a Hetzner server instead of EKS.** Around 10 to 12 euros a month,
-  permanently reachable, German provider. EKS would have cost over 150 euros a month
-  or meant constant building up and tearing down.
-- **ADR-0010: Learning through briefing and explaining instead of multiple choice.** The old
-  tests were time-consuming and did not stick. Now, before each story, there is a
-  page per technology, which I then explain in my own words.
-- **ADR-0011: State locking directly in S3.** A correction: the old ADR described
-  DynamoDB, but no locking was built at all.
+A vision without an end became an MVP with six verifiable points and a deadline: the turn of the year. The rest has not been deleted; it sits on the roadmap under “later”. In hindsight, the correction in ADR-0011 was almost the most important find: documentation and reality had silently drifted apart.
 
-## What I take from this
-
-A big vision is motivating, but it cannot be finished. An MVP with six
-verifiable points can. The rest is not deleted, it sits on the roadmap under
-“later”.
-
-The goal is the turn of the year. This blog will then run on the platform itself.
+**What I take from this:** An MVP with a few verifiable criteria beats a roadmap with many epics, because it can be finished. When choosing the platform, operating costs and simplicity (k3s on a single server instead of managed Kubernetes) matter more than size, and ADRs must be checked against the built state, not just written.

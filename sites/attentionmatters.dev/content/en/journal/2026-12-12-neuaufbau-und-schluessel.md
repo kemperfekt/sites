@@ -1,27 +1,31 @@
 ---
-title: "A planned rebuild and 30 minutes without a certificate"
+title: "Eight Seconds Too Early"
+description: "A post-mortem on SOPS secrets in GitOps operations: why one manual step stopped all applications and how the pipeline now handles it."
 date: 2026-12-12
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "post-mortem", "sops", "gitops", "aws-kms", "oidc"]
-sourceHash: "45ffa1b53b4479a2"
+sourceHash: "62e62adb0da54b2a"
 machineTranslated: true
 ---
 
-On 11 December, I rebuilt my cluster as planned, and after that all the websites and WuffChat were not properly reachable for around 30 minutes. Nothing broke permanently, but the error showed a weak point in the process, which we fixed in principle the next day.
+On 11 December, I rebuilt my Kubernetes cluster as planned, and afterwards all websites and WuffChat were not properly reachable for around 30 minutes. Nothing broke, but the outage exposed a weak spot in our process.
 
 ## Context
 
-The rebuild was necessary because the cluster should only keep logs for up to 14 days (ADR-0021), and this setting only takes effect on a new server. Secrets such as WuffChat’s API key are stored by me encrypted in Git, with SOPS, and only the cluster can decrypt them. Under the previous design, every new server created a new key pair for this, and I had to transfer the public part by hand: read it out over SSH, enter it into a variable in GitHub, and start a workflow that re-encrypts the secrets.
+Secrets such as the API key for WuffChat are stored encrypted in Git with SOPS, and only the cluster can decrypt them. Until now, each new server created its own key pair for this. I had to transfer the public part by hand: read it out over SSH, add it as a variable on GitHub, and start a workflow that re-encrypts the secrets.
 
-That was exactly where things went wrong. The workflow ran eight seconds after I reported the variable as set, and was still encrypting for the old server’s key. The new cluster could not read the secret, Flux stopped delivering all applications, and without applications there were no certificates either. I noticed it in the browser, from a certificate warning on attentionmatters.dev.
+That is exactly where it went wrong. The workflow ran eight seconds after I had set the variable, and was still encrypting for the old server. The new cluster could not read the secret, so Flux stopped delivering all applications, and without applications there were no certificates either. I only noticed it because of a certificate warning in the browser.
 
 ## Approach
 
-It was fixed quickly: the workflow log named the key that had been used, the cause was clear after a few minutes, and a second run repaired it without me having to change anything on the cluster by hand. Afterwards, we wrote a post-mortem, a review without blame, focused on why the process allowed the error rather than who made it. The answer was quite clear: three manual steps, on a phone and under time pressure, will sooner or later carry the wrong value, and nothing checked whether the key matched the running cluster.
+The repair was quick because the workflow log named the key that was used, and a second run was enough. Afterwards, we wrote a post-mortem, meaning a review without assigning blame, to clarify why the process allowed the error. The answer was clear: three manual steps on a phone and under time pressure will sooner or later go wrong, and nothing checked whether the key matched the running cluster.
 
-Three ADRs came out of that. With ADR-0028 there is now only one fixed key for the platform, which the pipeline installs itself after every rebuild. The rebuild only counts as successful once Flux then reports all applications ready again, and a new check no longer lets any encrypted file through that was encrypted for a different key. With ADR-0030, that key itself is stored sealed in Git, encrypted with AWS KMS, a key service where every access is logged and which only the build pipeline may use. That means I no longer have to copy a key by hand even the first time. And with ADR-0031, the setup of the AWS basics also signs in without a stored access key, using GitHub’s short-lived login, which the other pipelines already use. Because this role has very broad permissions, each run waits for my explicit approval by click.
+From that, three ADRs emerged. There is now only one fixed key for the platform, which the pipeline installs itself after every rebuild. This key is stored sealed in Git, encrypted with AWS KMS, and only the pipeline is allowed to use it. A new check no longer lets any file through that is encrypted for a different key, and the rebuild only counts as successful once Flux reports all applications as ready again.
 
 ## Result
 
-A rebuild is now two workflow runs, without a single copied value, and it only goes green when the applications are running again. A failure like the one on 11 December will no longer be noticed by me in the browser, but prevented by the pipeline. The next rebuild will show whether this holds up. Still open from the post-mortem are an alert for when a delivery fails, and the question of whether websites without secrets should be separated from the other applications, so that a single secret can no longer block them.
+A rebuild now consists of two workflow runs without a single copied value, and it is only green when the applications are running again. Whether this will hold up will be shown by the next rebuild. One thing still open is an alert when a delivery fails.
+
+**What I take away from this:** Manual steps in secrets management are an operational risk, even when they are well documented. In a GitOps setup with SOPS, the pipeline should provide the key itself, check encrypted files against the active key, and use a health check of the applications as the success criterion. A blameless post-mortem makes such process gaps visible instead of only fixing the individual mistake.

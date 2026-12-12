@@ -1,25 +1,29 @@
 ---
 title: "Filtering out what I would reject anyway"
+description: "How a no-go filter in klarflux was first measured in shadow mode and then switched on, with LLM extraction and rules in code."
 date: 2026-12-09
 draft: false
+textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "schattenmodus", "llm", "jobsuche"]
-sourceHash: "d9b01d6d789c46e5"
+tags: ["klarflux", "shadow mode", "llm", "job search"]
+sourceHash: "b526447f36e844a1"
 machineTranslated: true
 ---
 
-klarflux gives me a shortlist of jobs every day. On 9 December, when I went through it, I rejected all the new entries, and about half for reasons the system already knew about. Since then, klarflux has filtered out such jobs itself, after practising that in the background for two days.
-
 ## Context
 
-In klarflux I keep a list of my no-gos, that is, conditions under which I would not accept a job, for example a lot of travel or too many days in the office. Since the post-mortem on 7 December, there has been a check for this that compares the must-have criteria of an advert with these no-gos. But it deliberately ran in shadow mode: it wrote down its results without changing anything in the shortlist. That way I could see how well it judged things before it took anything away from me.
+I only wanted an AI to take something away from me once I had seen how well it judged. On 9 December, when I reviewed the shortlist, I rejected all new entries, about half of them for reasons that klarflux already knew about. I keep a list there of my no-gos, for example lots of travel or too many days in the office, and since 7 December there has been a check that compares the must-have criteria of a listing against them. But it deliberately ran in shadow mode: it logged its results without changing the shortlist.
 
 ## Approach
 
-The check has two parts. A small language model only reads the facts from the advert, such as the amount of travel or the place of work, and does not see my no-gos at all. The actual comparison is then done by normal code, in a way that is traceable and testable. In shadow mode, every result was compared with my earlier decisions, and the most important figure was: how often does the check report a conflict for a job I had kept? The answer was zero in both runs. Only then did I allow the check to leave shadow mode.
+The check has two parts. A small language model reads facts such as the amount of travel or the place of work from the listing, and it does not see my no-gos at all. The comparison is then done by normal code, in a way that is transparent and testable.
 
-There was also a second gap. Job adverts from email alerts, for example from LinkedIn, have no text, only a title, employer and location, and so the check could never see the place of work. But if the location says “On site” or “Hybrid”, that is enough for the comparison, and once again code does it without a model call. If there is no such hint, nothing is filtered out, so in doubt the job stays in. And if I had explicitly wanted to keep a job last time, my decision always wins.
+In shadow mode, we compared every result with my earlier decisions. The most important figure was: how often does the check report a conflict for a job I had kept? In both runs, the answer was zero, and only then did I switch the check on.
+
+A second gap concerned listings from email alerts, for example from LinkedIn, which only have a title, employer and location. If the location says “On-site” or “Hybrid”, that is enough for the comparison, and again code does the job without a model call. If there is no such clue, the job stays in by default, and if I had explicitly kept a job last time, my decision always wins.
 
 ## Result
 
-Jobs with a conflict now disappear from the shortlist, but not just like that: they appear in a separate list with the reason why they were filtered out. That was important to me, because I can only trust a shortlist if I can see what it leaves out. That makes the review shorter, and my attention goes to the jobs worth thinking about. Shadow mode has proved to be a good pattern for measuring an AI decision first and only then turning it on.
+Jobs with a conflict now disappear from the shortlist, but not without a trace: they appear in a separate list with the reason. I can only trust a shortlist if I see what it leaves out. The review is shorter, and my attention goes to the jobs where it is worth thinking things through.
+
+**What I take from this:** A shadow mode in which an AI decision is first logged and measured against real human decisions is a safe way to switch it on. Separating LLM extraction from a deterministic rule in code makes the decision testable, and the false positive rate is the metric that matters.

@@ -1,38 +1,29 @@
 ---
 title: "I no longer read every pull request"
+description: "Why in fruehlux I moved from developer-in-dialogue to architect with AI agents (agentic engineering), and how I still keep control."
 date: 2026-12-04
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
-sourceHash: "03e680ad07c30423"
+sourceHash: "0d9674ce2017e3a7"
 machineTranslated: true
 ---
 
-## How I have worked so far
+## Context
 
-In fruehlux, I have so far played the role of a full-stack developer in dialogue. Before I used a technology, I wanted to have understood it completely. I discussed every implementation step with Claude, and I read and merged every pull request myself. That is how the foundation was built, and I learnt a lot along the way.
+Anyone who approves every step becomes the bottleneck themselves. In fruehlux, I have so far worked like a full-stack developer in dialogue: first understanding every technology, discussing every step with Claude, and reading and merging every pull request myself. That is how the foundation was built, and I learnt a lot. Over time, though, every step was waiting on me, and to be honest I approved many details that I could not really judge. That was not real control, but only a feeling of it.
 
-## What made me rethink it
+## Approach
 
-Over time, I realised that I was the bottleneck. Every step waited for me. And if I am honest, I approved many details that I could not really judge individually. That was not real control, just a feeling of it.
+So now I work like an architect with my own development team, and that team is made up of AI agents. I decide what is built and why, set the goal and the framework for each story, and judge the result. The agents decide how it is built. This way of working is called agentic engineering and is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
 
-Then there was a question I kept asking myself: is it still up to date to learn every technology in detail before using it? The tools change faster than I can learn them. What remains are the concepts and how the building blocks fit together.
+Control now means shaping the framework rather than reading lines. CI checks every change with security checks, infrastructure changes only through the pipeline, and a budget alert limits costs. Because even a good framework has gaps, a drift check compares code and reality, and every week I get a short summary.
 
-## My new role
+Today I still do not know many risks, so a duty of care applies: any change that noticeably increases operational risk, costs, attack surface or maintenance effort, or that is hard to reverse, must be reported and waits for my decision. Before any new technology, I must be able to answer four questions: what problem does it solve, why it and not the alternative, what are its strengths and weaknesses, and what typically goes wrong?
 
-That is why I now work like an architect with my own development team, and that team is made up of AI agents. I decide what is built and why. For each story, I set the goal and the framework. And I assess the results. The agents decide how it is built. There is a name for this way of working since this year: Agentic Engineering. For me, it is a mix of architect, product owner and development lead.
+## Result
 
-I have set this out in
-[ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
+The pace no longer depends on my free time, and projects that would previously have been too large become feasible. It does not make the role any easier: shaping the framework requires more than approving every step, and my specifications have to become more precise, because an agent builds exactly what is written there.
 
-## How I keep control
-
-For me, control no longer means reading every line. I design the framework: CI checks every change with security checks, infrastructure only changes through the pipeline, and a budget alert limits the costs. Because even a good framework has gaps, I want to notice if something slips through: a drift check compares code and reality, monitoring raises an alarm, and every week I get a short summary of the changes.
-
-I still do not know many risks today, so I cannot list them in advance either. That is why one principle applies: any change that noticeably increases operational risk, costs, attack surface, complexity or testing effort, or is hard to reverse, must be reported, even if no one has named that risk beforehand. Such changes wait for my decision. I understand that as the duty of care in my new role.
-
-I still approve architecture decisions myself. Before a new technology is added, I need to be able to answer four questions: what problem does it solve? Why this one and not the alternative? What are its strengths and weaknesses? What typically goes wrong? And before I take over operations, I want to have seen the platform under pressure once, with a runbook and a failure test.
-
-## What I take away from this
-
-Designing the framework is more demanding than rubber-stamping every step. My guidelines have to become more precise, because an agent builds exactly what is written there. In return, it is no longer my free time that sets the pace, and projects that would once have been too large are now doable. I am curious where this takes fruehlux.
+**What I take away from this:** In agentic engineering, control shifts from code review to guardrails: CI as the quality gate, infrastructure only through the pipeline, drift detection, budget alerts and a duty to report risks. The role itself becomes architecture and product ownership, and the quality of the specifications determines the quality of the result.

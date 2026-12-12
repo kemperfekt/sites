@@ -1,27 +1,29 @@
 ---
 title: "When is a platform stable?"
+description: "How ADR-0029 defines verifiable criteria for a release candidate for fruehlux, with a Production Readiness Review and an SLO of 99 per cent."
 date: 2026-12-12
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "release", "slo", "betrieb", "adr"]
-sourceHash: "bb0cfcefea24aea4"
+sourceHash: "19c675dede0c781e"
 machineTranslated: true
 ---
 
-On fruehlux, my websites and WuffChat now run, so the applications are further along than the operation of the platform underneath them. Before I call it stable, I wanted to define what that actually means. That is now in ADR-0029, as criteria for an initial release candidate.
-
 ## Context
 
-Of the nine stories in the MVP, six were done and one was practically done. Still open were monitoring and a runbook with an emergency drill. But my aim goes beyond the MVP: the platform should be usable without restriction, run without daily maintenance, and recover to the desired state after disruptions. For that, I needed a name, testable criteria, and a step at which this state is officially reached, so that “stable” is not just a feeling.
+“Stable” is a feeling as long as no one writes down what it means. On fruehlux, my websites and WuffChat now run there, so the applications are further along than the operation underneath them. Of nine MVP stories, six were done; still open were monitoring, a runbook and an emergency drill. But my goal goes beyond the MVP: the platform should run without daily care and recover to the intended state by itself after disruptions.
 
 ## Approach
 
-First we looked at how this is usually handled in software development. An MVP proves an idea with known gaps, in alpha and beta the functions are still changing, and a release candidate is a version that is considered shippable: from that point on, only bug fixes are added, and if nothing blocking turns up in a test phase, exactly that state becomes the release. In operations, there is also the production readiness review, a checklist covering monitoring, alerts, runbooks, recovery, security and capacity before something goes live.
+First, we looked at how the industry handles this. A release candidate is a version that you consider ready to ship, after which only bug fixes are added. In operations, there is the Production Readiness Review, a checklist covering monitoring, alerts, runbooks, recovery and security.
 
-Three options were on the table: simply call the current state stable, make a release candidate with criteria and a probation period, or first build a complete enterprise foundation with signed images and a second environment. To be honest, the first option was not one, because the outage on 11 December was noticed in the browser, not through an alert. The third would have cost around four more days and more storage on a server with 4 GB. So the middle way it was.
+Three paths were up for choice: simply calling the current state stable, a release candidate with criteria and a probation period, or first building a complete enterprise base with signed images and a second environment. The first path was ruled out because the outage on 11 December was noticed in the browser, not by an alert. The third would have taken around four days and more storage on a server with 4 GB. So we chose the middle path.
 
-The criteria are split into three groups. For usage, it is about each website responding with a valid certificate and a new application version being on the cluster within 30 minutes without any manual intervention. For operations, it is about me being informed on my phone within 15 minutes if something fails, that a rebuild works without copied values and all pages are back within an hour, and that there is a runbook for every alert and a drill with an intentionally introduced error has taken place. As a service level objective, or availability target, the figure is 99 per cent per month for each public address, measured from outside. That is a good seven hours of downtime per month, which sounds little, but with a single server it would not be serious to promise more. For security and costs, it is about there being no open critical findings, costs staying within the limits, and keys actually having been rotated once.
+The criteria in ADR-0029 cover three areas. For usage, every website responds with a valid certificate, and a new version reaches the cluster within 30 minutes without any manual step. For operations, I learn about an outage within 15 minutes on my phone, a rebuild brings all sites back within an hour, and every alert has a runbook that has been tested in an exercise with a deliberate fault. The Service Level Objective is 99 per cent availability per month, measured from the outside. That works out to a little over seven hours of downtime, which sounds generous, but with a single server it is not serious to promise more.
 
 ## Result
 
-When all criteria are met, a pull request checks them off with evidence, namely links to runs, alerts and the log of the drill, and my merge is the acceptance. Then the state gets the version `v1.0.0-rc.1`, and for 14 days only bug fixes are added. If the platform stays free of a blocking incident during that time, exactly that state becomes `v1.0.0`; otherwise there is a second candidate with a new deadline. The applications on the platform decide their own releases. For fruehlux, that means the roadmap now has a clear end, and next up are the monitoring and the emergency drill.
+Once all criteria are met, a pull request checks them off with evidence, and my merge is the acceptance. The state then gets the version `v1.0.0-rc.1`, and if the platform stays free of any blocking incident for 14 days, exactly this state becomes `v1.0.0`. That gives the fruehlux roadmap a clear end, and next up are monitoring and the emergency drill.
+
+**What I take from this:** Release criteria in the style of a Production Readiness Review turn “stable” into something that can be checked. An SLO has to fit the architecture, and a probation period for the release candidate shows whether the criteria hold up in operation.

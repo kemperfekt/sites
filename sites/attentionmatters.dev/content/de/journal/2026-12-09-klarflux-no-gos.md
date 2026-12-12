@@ -1,47 +1,27 @@
 ---
 title: "Aussortieren, was ich ohnehin ablehne"
+description: "Wie ein No-Go-Filter in klarflux erst im Schattenmodus gemessen und dann eingeschaltet wurde, mit LLM-Extraktion und Regeln im Code."
 date: 2026-12-09
 draft: false
+textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "schattenmodus", "llm", "jobsuche"]
 ---
 
-klarflux legt mir jeden Tag eine Shortlist mit Stellen vor. Am 9. Dezember habe ich bei
-der Durchsicht alle neuen Einträge abgelehnt, und etwa die Hälfte aus Gründen, die das
-System eigentlich schon kannte. Seitdem sortiert klarflux solche Stellen selbst aus,
-nachdem es das zwei Tage lang nur im Hintergrund geübt hatte.
-
 ## Kontext
 
-Ich pflege in klarflux eine Liste meiner No-Gos, also Bedingungen, unter denen ich eine
-Stelle nicht annehme, zum Beispiel viel Reisen oder zu viele Tage im Büro. Seit dem
-Post-Mortem vom 7. Dezember gab es dafür eine Prüfung, die Muss-Kriterien einer Anzeige
-mit diesen No-Gos abgleicht. Sie lief aber bewusst im Schattenmodus: Sie hat ihre
-Ergebnisse aufgeschrieben, ohne etwas an der Shortlist zu ändern. So konnte ich sehen,
-wie gut sie urteilt, bevor sie mir etwas wegnimmt.
+Eine KI sollte mir erst dann etwas wegnehmen, wenn ich gesehen habe, wie gut sie urteilt. Am 9. Dezember habe ich bei der Durchsicht der Shortlist alle neuen Einträge abgelehnt, etwa die Hälfte aus Gründen, die klarflux eigentlich kannte. Ich pflege dort eine Liste meiner No-Gos, zum Beispiel viel Reisen oder zu viele Tage im Büro, und seit dem 7. Dezember gab es eine Prüfung, die Muss-Kriterien einer Anzeige damit abgleicht. Sie lief aber bewusst im Schattenmodus: Sie schrieb ihre Ergebnisse auf, ohne die Shortlist zu ändern.
 
 ## Vorgehen
 
-Die Prüfung ist zweigeteilt. Ein kleines Sprachmodell liest aus der Anzeige nur die
-Fakten heraus, etwa Reiseanteil oder Arbeitsort, und bekommt meine No-Gos dabei gar
-nicht zu sehen. Den eigentlichen Vergleich macht danach normaler Code, nachvollziehbar
-und testbar. Im Schattenmodus wurde jedes Ergebnis mit meinen früheren Entscheidungen
-abgeglichen, und die wichtigste Zahl war: Wie oft meldet die Prüfung einen Konflikt bei
-einer Stelle, die ich behalten hatte? Die Antwort war in beiden Läufen null. Erst danach
-habe ich freigegeben, dass die Prüfung den Schattenmodus verlässt.
+Die Prüfung ist zweigeteilt. Ein kleines Sprachmodell liest aus der Anzeige nur Fakten wie Reiseanteil oder Arbeitsort heraus und bekommt meine No-Gos dabei gar nicht zu sehen. Den Vergleich macht danach normaler Code, nachvollziehbar und testbar.
 
-Dazu kam eine zweite Lücke. Anzeigen aus E-Mail-Alerts, zum Beispiel von LinkedIn,
-haben keinen Text, nur Titel, Arbeitgeber und Ort, und so konnte die Prüfung den
-Arbeitsort nie sehen. Steht beim Ort aber „Vor Ort“ oder „Hybrid“, reicht das für den
-Abgleich, und den macht wieder Code ohne Modellaufruf. Fehlt so ein Hinweis, wird nichts
-aussortiert, im Zweifel bleibt die Stelle also drin. Und wenn ich eine Stelle zuletzt
-ausdrücklich behalten wollte, gewinnt immer meine Entscheidung.
+Im Schattenmodus haben wir jedes Ergebnis mit meinen früheren Entscheidungen abgeglichen. Die wichtigste Zahl war: Wie oft meldet die Prüfung einen Konflikt bei einer Stelle, die ich behalten hatte? In beiden Läufen war die Antwort null, und erst danach habe ich die Prüfung eingeschaltet.
+
+Eine zweite Lücke betraf Anzeigen aus E-Mail-Alerts, etwa von LinkedIn, die nur Titel, Arbeitgeber und Ort haben. Steht beim Ort „Vor Ort“ oder „Hybrid“, reicht das für den Abgleich, und den macht wieder Code ohne Modellaufruf. Fehlt so ein Hinweis, bleibt die Stelle im Zweifel drin, und wenn ich eine Stelle zuletzt ausdrücklich behalten wollte, gewinnt immer meine Entscheidung.
 
 ## Ergebnis
 
-Stellen mit einem Konflikt verschwinden jetzt von der Shortlist, aber nicht einfach so:
-Sie stehen in einer eigenen Liste mit dem Grund, warum sie aussortiert wurden. Das war
-mir wichtig, weil ich einer Shortlist nur vertrauen kann, wenn ich sehe, was sie
-weglässt. Die Durchsicht wird damit kürzer, und meine Aufmerksamkeit geht auf die
-Stellen, bei denen sich das Nachdenken lohnt. Der Schattenmodus hat sich dabei als
-gutes Muster erwiesen, um eine KI-Entscheidung erst zu messen und dann einzuschalten.
+Stellen mit Konflikt verschwinden jetzt von der Shortlist, aber nicht spurlos: Sie stehen in einer eigenen Liste mit dem Grund. Einer Shortlist kann ich nur vertrauen, wenn ich sehe, was sie weglässt. Die Durchsicht wird kürzer, und meine Aufmerksamkeit geht auf die Stellen, bei denen sich Nachdenken lohnt.
+
+**Was ich daraus mitnehme:** Ein Shadow Mode, in dem eine KI-Entscheidung erst protokolliert und gegen echte menschliche Entscheidungen gemessen wird, ist ein sicherer Weg zum Einschalten. Die Trennung von LLM-Extraktion und deterministischer Regel im Code macht die Entscheidung testbar, und die Falsch-Positiv-Rate ist dabei die Kennzahl, die zählt.

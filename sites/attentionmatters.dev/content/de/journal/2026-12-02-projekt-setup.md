@@ -1,50 +1,25 @@
 ---
-title: "Projekt-Setup: Regeln, die im Repository stehen statt im Chat"
+title: "Regeln gehören ins Repository, nicht in den Chat"
+description: "Wie fruehlux Arbeitsregeln für KI-Sessions in CLAUDE.md, CONTRIBUTING.md und einem einzigen Check-Skript festhält, als Teil einer kleinen Software Factory."
 date: 2026-12-02
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "setup", "ci", "software-factory"]
 ---
 
-## Worum es ging
+## Kontext
 
-Bevor auf fruehlux ein Cluster entsteht, sollte das Projekt so aufgestellt sein, wie
-ich es betreibe: Claude setzt um, ich entscheide und prüfe. Bisher standen viele
-Absprachen nur im Chat. Eine neue Session musste sie jedes Mal neu lernen.
+Was nur im Chat steht, muss jede neue Session wieder lernen. In fruehlux arbeite ich so, dass Claude umsetzt und ich entscheide und prüfe, aber viele Absprachen dazu standen bisher nur im Chat. In meinem zweiten Projekt klarflux war diese Arbeitsweise schon recht ausgereift, und Story 2 sollte sie bewusst übernehmen: Was sich in zwei Projekten bewährt, wird ein gemeinsamer Baustein meiner kleinen Software Factory.
 
-In meinem zweiten Projekt, Klarflux, ist diese Arbeitsweise schon ausgereift. Story 2
-übernimmt sie, und zwar bewusst: Was sich in zwei Projekten bewährt, wird ein
-gemeinsamer Baustein meiner eigenen kleinen „Software Factory“.
+## Vorgehen
 
-## Was jetzt im Repository steht
+Wir haben die Regeln dorthin geschrieben, wo jede Session sie findet. Die `CLAUDE.md` enthält die harten Regeln, etwa keine Secrets und keine manuellen Änderungen an der Infrastruktur, und die Arbeitsweise: erst erklären, dann bauen, eine Frage nach der anderen. Die `CONTRIBUTING.md` beschreibt, wie eine Idee zur Änderung wird, mit Definition of Ready und Definition of Done. Fertig ist eine Story erst, wenn sich ihre Infrastruktur aus Code anlegen und wieder abbauen lässt und ich sie erklären kann.
 
-- **CLAUDE.md:** harte Regeln (keine Secrets, keine manuellen Änderungen an der
-  Infrastruktur, erst lernen, dann bauen, keine Tool-Attribution) und die
-  Arbeitsweise: erst erklären, dann bauen; eine Frage nach der anderen; ehrliche
-  Einschätzungen.
-- **CONTRIBUTING.md:** wie eine Idee zur Änderung wird, mit Definition of Ready und
-  Definition of Done. Eine Story ist erst fertig, wenn sich ihre Infrastruktur aus
-  Code anlegen und wieder abbauen lässt und ich sie erklären kann.
-- **ADR-0012 und docs/factory.md:** eine Liste der Bausteine, die fruehlux mit anderen
-  Projekten teilt, mit Herkunft und Abweichungen. Jeder Pull Request sagt, ob er einen
-  davon berührt.
-- **tools/check.sh:** ein einziger Einstiegspunkt für alle Prüfungen. Lokal, im
-  Pre-commit-Hook und in der CI läuft dasselbe Skript.
-- **Gepinnte Versionen und Dependabot:** Werkzeuge laufen in festen Versionen,
-  Updates kommen jede Woche als Pull Request.
-- **Ordnerstruktur:** Der Terraform-Code für das AWS-Fundament liegt jetzt in
-  `infra/aws-bootstrap/`. Der Cluster bekommt später einen eigenen Ordner.
+ADR-0012 führt eine Liste der Bausteine, die fruehlux mit anderen Projekten teilt, mit Herkunft und Abweichungen, und jeder Pull Request sagt, ob er einen davon berührt. Alle Prüfungen haben mit `tools/check.sh` einen einzigen Einstiegspunkt, sodass lokal, im Pre-commit-Hook und in der CI dasselbe läuft. Werkzeuge laufen in festen Versionen, und Updates kommen wöchentlich per Dependabot.
 
-## Warum ich es so aufgebaut habe
+## Ergebnis
 
-Regeln, die nur im Chat stehen, gehen verloren. Deshalb stehen sie im Repository,
-und die CI prüft, was sich prüfen lässt. Alle Prüfungen haben einen Einstiegspunkt,
-damit lokal nichts anderes läuft als in der Pipeline. Und was ich in mehreren
-Projekten gleich mache, halte ich in einer Liste fest, damit die Projekte nicht
-unbemerkt auseinanderlaufen.
+Eine neue Session startet jetzt mit denselben Regeln wie die letzte, und die CI prüft, was sich prüfen lässt. Eine Lücke zeigte sich allerdings sofort: In meinen Cloud-Sessions vom Smartphone laufen die Pre-commit-Hooks gar nicht. Verbindlich ist deshalb die CI, und wie Prüfungen auch dort zuverlässig früh greifen, schaue ich mir nach dem MVP an.
 
-## Was ich daraus mitnehme
-
-Eine Kontrolle, die nur dokumentiert ist, wirkt nicht. Die Hooks laufen in meinen
-Cloud-Sessions vom Smartphone gar nicht. Verbindlich ist deshalb die CI. Wie
-Prüfungen auch dort zuverlässig laufen, untersuche ich nach dem MVP.
+**Was ich daraus mitnehme:** Bei der Arbeit mit KI-Agenten gehören Regeln als Docs-as-Code ins Repository, und eine Kontrolle wirkt erst, wenn sie automatisiert ist. Ein einziges Check-Skript für lokal und CI verhindert, dass beide auseinanderlaufen, und eine Liste gemeinsamer Bausteine hält mehrere Projekte auf derselben Linie.
