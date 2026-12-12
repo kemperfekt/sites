@@ -22,6 +22,10 @@ The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKE
 
 A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists all journal posts of its project.
 
+## Writing
+
+Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice.md): one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing.
+
 ## Navigation and look
 
 The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
@@ -40,6 +44,7 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 | `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
 | `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy. |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
+| `docs/tone-of-voice.md` | How texts are written and checked. |
 | `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
 
 ## Add a project page
