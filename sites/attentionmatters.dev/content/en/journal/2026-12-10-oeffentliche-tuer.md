@@ -1,65 +1,29 @@
 ---
 title: "The cluster gets a public door"
+description: "How fruehlux opens websites with HTTPS using Primary IPs, Traefik, cert-manager and oauth2-proxy, and why a harmless-looking Terraform plan nearly stopped the server."
 date: 2026-12-10
 draft: false
+textLang: "de"
 projects: ["fruehlux"]
-tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy"]
-sourceHash: "c9dab3d2b5a2cef6"
+tags: ["fruehlux", "kubernetes", "traefik", "cert-manager", "tls", "oauth2-proxy", "terraform"]
+sourceHash: "aaa3d6fbab1c19df"
 machineTranslated: true
 ---
 
-Until 10 December, my cluster was not reachable from outside; the firewall only allowed
-ping through. Since then, websites with their own name and valid certificate have been
-coming in from the internet, and anything that is not yet approved sits behind a GitHub login.
-
 ## Context
 
-Several independent websites are meant to run on the platform, each under its own
-domain: the project pages, my homepage, and WuffChat. That needs three things that we
-decided on in ADR-0018: a fixed address, an entry point that routes requests by domain,
-and certificates for HTTPS. The address was the real problem, because at Hetzner it is
-tied to the server and changes with every rebuild, and I regularly rebuild the server,
-because that is the only way Terraform applies changes to the start-up configuration.
-Each time, I would then have had to adjust the DNS records, and the sites would have
-been down for as long.
-
-There was also a second question: every message sent through WuffChat costs money for
-the language model, and it was still in testing. An application like that should be on
-the internet, but at first only for me.
+An address that changes every time I rebuild something is no good as an entrance. Until 10 December, my cluster was not reachable from outside, and now several websites with their own domains were supposed to run on it. According to ADR-0018, that needed a fixed address, an entrance that distributes requests by domain, and certificates for HTTPS. But at Hetzner, the address hangs off the server, and I rebuild that regularly. On top of that came WuffChat, which costs money for every message and at first should only be reachable by me.
 
 ## Approach
 
-The addresses are now separate resources in Terraform, so-called Primary IPs, which
-survive a server rebuild and are protected against accidental deletion. They cost
-nothing extra to run. A load balancer would have solved it too, but for around 6 euros
-a month and with an extra station that hides the visitors' real address.
+The addresses are now separate resources in Terraform, called Primary IPs, which survive a rebuild, are protected against deletion, and do not cost anything extra. A load balancer would have solved this too, but for around 6 euros a month and with a hidden visitor address.
 
-Taking over the existing addresses was the interesting part. The first plan in the pull
-request, in other words the preview of what Terraform would do, showed a harmless-looking
-change to the server. But in the Hetzner provider code it said that to do this, it would
-shut the server down, detach the address and try to delete it. So we deliberately had
-Terraform ignore that field, and the rule for merging was: if the plan shows any change
-to the server, it does not get merged.
+Taking over the running addresses was the tricky part. The Terraform plan in the pull request showed a change to the server that looked harmless, but the Hetzner provider code said it would shut the server down and detach the address to do it. So we deliberately had that field ignored, and the merge rule was: if the plan shows any change to the server, it does not get merged.
 
-As the entry point, we use Traefik, which already runs with k3s. The long-standing
-standard solution, ingress-nginx, has not been maintained since March 2026, and Envoy
-Gateway would only have used memory at this scale. Traefik redirects HTTP to HTTPS, adds
-security headers to every route, and passes on the real visitor address, which WuffChat
-needs for its limits. cert-manager fetches the certificates from Let's Encrypt and
-renews them on its own, visible as normal Kubernetes objects. Every new domain starts
-with a test certificate and only then switches to the real one, so that a mistake does
-not run into Let's Encrypt's limits.
-
-For protecting unfinished applications, we compared four approaches in ADR-0019 and
-chose oauth2-proxy: a small service in front of the application that only lets through
-my GitHub account, with its two-factor login and without a separate password. An
-application turns it on with one line, and it is released when that line disappears again.
+As the entrance we use Traefik, which already runs with k3s anyway, because ingress-nginx has not been maintained since March 2026. Traefik redirects to HTTPS, sets security headers and forwards the real visitor address. cert-manager gets the certificates from Let's Encrypt, and every new domain starts with a test certificate so that a mistake does not run into the limits. Unfinished applications are protected by oauth2-proxy (ADR-0019), which lets through only my GitHub account with two-factor authentication and can be switched on and off with a single line.
 
 ## Result
 
-That same evening, attentionmatters.dev was running with a valid certificate,
-attentionmatters.de redirects there, and wuffchat.de stood behind the login. Since
-then, a new website has just been a folder in the repository and a DNS record; the
-platform itself no longer needs to change for it. What the platform provides and what
-each application has to bring is now set out in a platform contract. Cluster management
-remains closed; only the ports for websites are open.
+That same evening, attentionmatters.dev was running with a valid certificate, and wuffchat.de was sitting behind the login. Since then, a new website is just a folder in the repository and a DNS entry, and a platform contract describes what the platform provides and what each application has to bring. The cluster administration remains closed.
+
+**What I take away from this:** A Terraform plan shows what changes, but not always what the provider does to make it happen. For stateful resources, that needs a look into the provider code and a strict merge rule. For ingress on a small cluster, Traefik, cert-manager with staging certificates and oauth2-proxy as access protection are enough.

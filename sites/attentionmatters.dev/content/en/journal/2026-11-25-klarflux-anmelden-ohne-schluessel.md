@@ -1,46 +1,27 @@
 ---
-title: "Sign in without a key: GitHub shows Google its ID"
+title: "Signing in without managing a key"
+description: "How Workload Identity Federation signs GitHub Actions into Google Cloud, without a service account key as a secret."
 date: 2026-11-25
 draft: false
+textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "google", "github-actions", "sicherheit"]
-sourceHash: "880f01d092aac40b"
+tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-federation"]
+sourceHash: "15bd53ae2f9d480b"
 machineTranslated: true
 ---
 
-klarflux reads the job alerts from a folder in Google Drive and writes the
-results to a Google Sheet. The daily run happens in GitHub Actions, though, and
-it has to sign in to Google somehow for that. Normally you store a key for a service
-account as a secret in GitHub. I wanted to avoid that, and it really does work
-without it.
+## Context
 
-## GitHub shows Google its ID
+The safest key is the one that does not exist. klarflux reads job alerts from a folder in Google Drive and writes the results to a Google Sheet, but the daily run happens in GitHub Actions. Normally, I would store a service account key as a secret in GitHub for that, and that is exactly what I wanted to avoid.
 
-The method is called Workload Identity Federation, and to be honest I had not come
-across it like that before. Each workflow run gets a short-lived, signed token from
-GitHub, something like an ID card that says: I am a run from the repository
-kemperfekt/klarflux. Google checks the signature and also a condition I defined,
-namely that only runs from exactly this repository are allowed in. Only then does
-Google issue an access token for the service account, and that expires again after
-an hour.
+## Approach
 
-That means there is no key lying around somewhere that could be stolen. In the
-workflow, all that is needed is the line `id-token: write`. On top of that, the
-service account can only see the one folder and the sheet I shared with it, and not
-my inbox.
+Instead, we set up Workload Identity Federation, a method I must admit I did not know before. Each workflow run gets a short-lived, signed token from GitHub, almost like an ID card saying: I am a run from the repository kemperfekt/klarflux. Google checks the signature and, on top of that, a condition I defined: only runs from exactly this repository are allowed in. Only then does Google issue an access token for the service account, which expires after an hour. In the workflow, that is just the line `id-token: write`, and the service account can only see the one folder and sheet I shared with it.
 
-## What tripped me up during setup
+I set this up from my smartphone, and a few things caught on the way. Drive does not suggest service accounts when sharing, so you have to type the address in full. The folder ID has to be cut exactly from the URL, otherwise you get a 404. And the first version of our access check reported success even though Drive had rejected the request.
 
-I set the whole thing up from my phone, through the consoles for Google Cloud,
-Drive and Apps Script. A few things tripped me up: Drive does not suggest service
-accounts when sharing, so you have to type the address in full. The folder ID has to
-be cut out of the URL exactly, otherwise you get a 404. And the first version of the
-access check reported success even though Drive had rejected the request. We have
-included these stumbling blocks in the
-[guide](https://github.com/kemperfekt/klarflux/blob/main/docs/setup-google.md).
+## Outcome
 
-## What I take away from it
+There is no key lying around that could be stolen, and therefore none that I need to protect or renew. The stumbling blocks are now in the [guide](https://github.com/kemperfekt/klarflux/blob/main/docs/setup-google.md), and the access check now fails when it is supposed to.
 
-What convinced me most was that the key simply does not exist, so I do not have to
-worry about protecting or renewing it. And the faulty access check reminded me that a
-test is only any good if it can also fail.
+**What I take from this:** Workload Identity Federation with OIDC tokens from GitHub Actions replaces long-lived service account keys and limits access to a single repository by condition. A test that cannot fail is not a test: checking scripts need a negative case too.

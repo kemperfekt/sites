@@ -1,25 +1,27 @@
 ---
-title: "Not just wanting to, but being able to"
+title: "Not just wanting, but being able to"
+description: "How klarflux now also checks skills when matching a role, using a short competence profile in the prompt and a rule in the code."
 date: 2026-12-10
 draft: false
+textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "llm", "prompt", "evaluation", "jobsuche"]
-sourceHash: "fa284af18f05e66b"
+sourceHash: "2e02ad662460fb98"
 machineTranslated: true
 ---
 
-The most important check in klarflux, how well a job fits my profile, has until 10 December mainly asked one question: do I want this role? Since then it also asks whether I can do it, and it no longer gives a “match” just because the title sounds good.
-
 ## Context
 
-When reviewing the shortlist, I looked at why I reject jobs that klarflux had marked as a fit. The most common reasons were missing experience or skills that the job clearly requires, then location, travel, and a missing subject area. And I kept the fewest jobs that were only considered a fit based on their title, because there was no job description. So the check was too generous in two places: it only knew my role profile and not my skills, and it inferred more from a title than is actually there.
+A role that sounds good is not yet a role I can fill. Up to 10 December, the matching check in klarflux mainly asked whether I want a role. When reviewing the shortlist, I therefore looked at why I rejected roles that had been marked as a match. Most often, there was a lack of experience that the role absolutely requires, and I kept roles based only on their title as a match least often. So the check was too generous in two places.
 
 ## Approach
 
-The obvious idea would have been to give the model my complete set of experience. But that would be around 70,000 characters per call, full of details that do not matter for this question. Instead, we added a short section to my profile in three groups: what I can do, what I am currently building, and what I lack. I checked and approved it myself, and it lives only in the profile, not in the repository. If a listing requires something essential and central that I lack, the job is not a fit. Desirable or learnable things, by contrast, never rule it out, and the model does not draw conclusions from words like “Senior” or “Lead” alone.
+The obvious thing would have been to give the model my complete experience inventory. But that is around 70,000 characters per call, full of details that do not matter for this question. Instead, we created a short section in my profile, in three groups: what I can do, what I am currently building, and what I am missing. I checked and approved it myself, and it lives only in the profile, not in the repository.
 
-That a title on its own is never enough for “match” is a rule, not an assessment, so the code enforces it as well: if “match” still comes back without a job description, the code turns it into “uncertain”. We recorded the decision in ADR-0033 because it replaces the previous, deliberately generous line. And because a changed profile would otherwise only apply to new jobs, open jobs are reassessed once after that.
+If an advert requires something essential and central that I do not have, the role is not a match. Desirable or learnable things, by contrast, never rule it out, and the model draws no conclusions from words like “Senior” or “Lead” alone. A title alone is never enough for “match”; that is a rule, not an assessment, so the code enforces it as well: if “match” comes back without advert text, the code turns it into “unsure”. The decision is set out in ADR-0033, because it replaces the previous, deliberately generous approach.
 
 ## Result
 
-The test set was expanded for this purpose, including jobs that lack a mandatory requirement and jobs with only desirable requirements. Over ten runs, the new prompt did not lose a single matching job, and the quality gate now measures against this new baseline. For me, that means a shortlist that is closer to what I can realistically get, and fewer jobs that I have to filter out only once I start reading them.
+The test set was deliberately expanded with roles that were missing a mandatory requirement and roles with only desirable requirements. In ten runs, the new prompt did not lose a single suitable role, and the quality gate now measures against this new baseline. Open roles were then reassessed once more. The shortlist is now closer to what I can realistically get.
+
+**What I take from this:** A short, curated competence profile in the prompt works better than the whole experience inventory, because context engineering sharpens the question rather than blurring it. Anything that is a fixed rule belongs as a guardrail in the code, not just in the prompt, and every prompt change needs expanded test cases and a new baseline.
