@@ -3,7 +3,7 @@ title: "klarflux"
 outcome: "KI-gestützte Jobsuche mit System."
 story:
   - label: "Ausgangslage"
-    text: "Ich will meinen Traumjob für die Zukunft finden."
+    text: "Ich will zur richtigen Zeit mit den richtigen Leuten am richtigen Ort sein."
   - label: "Problem"
     text: "Zu viele Stellenangebote, zu wenig relevante Treffer und ein hoher manueller Aufwand bei der Suche, Bewertung und Bewerbung."
   - label: "Lösungsansatz"
