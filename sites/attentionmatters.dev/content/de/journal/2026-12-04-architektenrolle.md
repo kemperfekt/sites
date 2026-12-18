@@ -14,7 +14,7 @@ Wer jeden Schritt freigibt, wird selbst zum Engpass. In fruehlux habe ich bisher
 
 ## Vorgehen
 
-Ich arbeite deshalb jetzt wie ein Architekt mit eigenem Entwicklungsteam, und dieses Team sind KI-Agenten. Ich entscheide, was gebaut wird und warum, setze pro Story Ziel und Rahmen und beurteile das Ergebnis. Wie gebaut wird, entscheiden die Agenten. Die Arbeitsweise heißt Agentic Engineering und steht in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
+Ich arbeite deshalb jetzt wie ein Architekt mit eigenem Entwicklungsteam, und dieses Team sind KI-Agenten. Ich entscheide, was gebaut wird und warum, setze pro Story Ziel und Rahmen und beurteile das Ergebnis. Wie gebaut wird, entscheiden die Agenten. Die Arbeitsweise heißt Agentic Engineering und steht in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md).
 
 Kontrolle heißt nun, den Rahmen zu gestalten statt Zeilen zu lesen. Die CI prüft jede Änderung mit Sicherheitschecks, Infrastruktur ändert sich nur über die Pipeline, und ein Budget-Alarm begrenzt die Kosten. Weil auch ein guter Rahmen Lücken hat, vergleicht eine Drift-Prüfung Code und Wirklichkeit, und jede Woche bekomme ich eine kurze Zusammenfassung.
 

@@ -16,7 +16,7 @@ Anyone who approves every step becomes the bottleneck themselves. In fruehlux, I
 
 ## Approach
 
-So now I work like an architect with my own development team, and that team is made up of AI agents. I decide what is built and why, set the goal and the framework for each story, and judge the result. The agents decide how it is built. This way of working is called agentic engineering and is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/content/adr/0013-owner-as-architect-agentic-delivery.md).
+So now I work like an architect with my own development team, and that team is made up of AI agents. I decide what is built and why, set the goal and the framework for each story, and judge the result. The agents decide how it is built. This way of working is called agentic engineering and is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md).
 
 Control now means shaping the framework rather than reading lines. CI checks every change with security checks, infrastructure changes only through the pipeline, and a budget alert limits costs. Because even a good framework has gaps, a drift check compares code and reality, and every week I get a short summary.
 
