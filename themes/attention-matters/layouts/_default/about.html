@@ -5,6 +5,7 @@
 <div class="cols">
   <div>
     <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}</div>
+    {{ with $home.Params.concern }}<section class="prose card concern"><h2>{{ $home.Params.concernLabel }}</h2>{{ range . }}<p>{{ . }}</p>{{ end }}</section>{{ end }}
   </div>
   <aside class="side">
     <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>

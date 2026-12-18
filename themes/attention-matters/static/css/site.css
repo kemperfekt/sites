@@ -189,6 +189,8 @@ code { font-family: var(--font-code); background: var(--color-code-bg); color: v
 .card { background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); padding: var(--space-6) var(--space-8); box-shadow: var(--lift); }
 .card p { margin: 0 0 var(--space-4); }
 .card p:last-child { margin: 0; }
+.card.concern { margin-top: var(--space-6); }
+.card.concern h2 { margin-top: 0; }
 .side .box { background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); padding: var(--space-6); box-shadow: var(--lift); }
 .side h2 { margin: 0; font-size: 1rem; }
 .side .acts { grid-template-columns: repeat(2, 1fr); }
