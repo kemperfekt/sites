@@ -13,6 +13,7 @@ Static landing pages for the Attention Matters brand family (ADR-0020 in kemperf
 3. **Design comes from the design system** in kemperfekt/Attention-Matters (`docs/brand/`). Change tokens and marks there first, then copy them here.
 4. **No tool attribution.** Do not add co-author trailers, session links or "generated with" footers to commits, pull requests, issues, comments or files. Tools are named once, in the README.
 5. **Commit identity:** `kemperfekt <206081446+kemperfekt@users.noreply.github.com>`.
+6. **No open weaknesses in public places.** This repository is public. Never write an open, unmitigated weakness with a concrete attack path (hosts, ports, users, credential handling, configuration gaps) into issues, pull requests, commits, comments or files. Track it privately in kemperfekt/Attention-Matters and refer to it publicly only as "open risk, tracked privately". The hook `tools/public_write_guard.py` (copied from kemperfekt/fruehlux, tested there) holds public writes with security terms for the owner's decision.
 
 ## Working agreement
 
