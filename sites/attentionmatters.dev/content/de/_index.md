@@ -15,11 +15,6 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Ich bin Philipp. Mich fasziniert, was möglich wird, wenn Menschen und Technologie gut zusammenspielen. Entscheidend sind dafür die Schnittstellen zwischen Business, Technik und den Menschen, die damit arbeiten, und genau dort bewege ich mich am liebsten. Ich baue Softwareunternehmen auf, bringe Technologien auf internationale Märkte und gestalte komplexe IT-Landschaften mit."
-  - "Künstliche Intelligenz eröffnet mir heute einen neuen Gestaltungsspielraum. Ich entwickle KI-Anwendungen, baue meine eigene Cloud-Plattform und beschäftige mich mit der Frage, wie Menschen und KI-Agenten gemeinsam Software entwickeln und betreiben können."
-  - "Mich treibt dabei an, Zusammenhänge zu verstehen, Möglichkeiten zu entdecken und aus Ideen etwas Wirksames entstehen zu lassen."
-concernLabel: "Mein Anliegen"
-concern:
   - "Mit Attention Matters gehe ich der Frage nach, welche Möglichkeiten uns künstliche Intelligenz eröffnet und wo wir bewusst Grenzen setzen müssen."
   - "Die Fähigkeit, Ideen unmittelbar in Software umzusetzen, auf einen nahezu unerschöpflichen Wissensfundus zuzugreifen und die eigenen Fähigkeiten durch KI zu erweitern, eröffnet uns einen neuen Gestaltungsspielraum."
   - "Doch welche Rolle nehmen wir als Menschen darin ein? Welche Aufgaben wollen wir weiterhin selbst übernehmen, welche Fähigkeiten entwickeln und welche Verantwortung können und wollen wir nicht abgeben?"

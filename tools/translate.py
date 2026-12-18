@@ -41,8 +41,7 @@ The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
   Translate only the values of these keys: title, description, lead, lab,
-  storyLabel, story, about, concernLabel, concern, outcome, label, text,
-  summary, alt.
+  storyLabel, story, about, outcome, label, text, summary, alt.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url).
 - Keep Markdown structure, links and their targets, image paths, code blocks,
