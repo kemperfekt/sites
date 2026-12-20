@@ -57,7 +57,7 @@ A site on its own domain (a folder under `sites/`, a line in the map in `deploy/
 
 ## Outcome figures
 
-The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days and fruehlux's time from change to live with its DORA level. It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The pages do not show the figures yet.
+The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days and fruehlux's time from change to live with its DORA level, plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The pages do not show the figures yet.
 
 ## Checks
 

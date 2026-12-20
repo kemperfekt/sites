@@ -4,7 +4,8 @@ Reads an allowlist of series from Prometheus on the owner's NAS, reached over
 Tailscale (``PROMETHEUS_URL``), and writes
 ``sites/attentionmatters.dev/data/outcome.json``. Only the queries in
 ``QUERIES`` are read; every value is a number, never content. The pages decide
-later how to show the figures.
+later how to show the figures. ``status`` is the state at export time
+(every public address answers for fruehlux, the chat for WuffChat).
 
 Usage: ``PROMETHEUS_URL=http://<host>:9090 python3 tools/outcome_export.py``
 """
@@ -21,10 +22,12 @@ from pathlib import Path
 
 OUTPUT = Path("sites/attentionmatters.dev/data/outcome.json")
 LEVELS = {4: "elite", 3: "high", 2: "medium", 1: "low"}
+WUFFCHAT_APP = "https://app.wuffchat.de/healthz"
 
 # name -> (PromQL, label that splits the result or None for a single value)
 QUERIES: dict[str, tuple[str, str | None]] = {
     "availability_30d": ('avg_over_time(probe_success{job="blackbox-https"}[30d])', "instance"),
+    "up_now": ('probe_success{job="blackbox-https"}', "instance"),
     "availability_since": ('min_over_time(timestamp(probe_success{job="blackbox-https"})[30d:1h])', "instance"),
     "lead_time_last_seconds": ('outcome_fruehlux_lead_time_last_seconds{app="all"}', None),
     "lead_time_avg30d_seconds": ('outcome_fruehlux_lead_time_avg30d_seconds{app="all"}', None),
@@ -56,9 +59,12 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
     since = by_label(results["availability_since"], "instance")
     level = single(results["lead_time_level"])
     first = min(since.values(), default=None)
+    up = by_label(results["up_now"], "instance")
     return {
         "updated": now.strftime("%Y-%m-%d"),
+        "wuffchat": {"status": _status([up[WUFFCHAT_APP]] if WUFFCHAT_APP in up else [])},
         "fruehlux": {
+            "status": _status(list(up.values())),
             "availability_30d_percent": {
                 "overall": round(100 * sum(availability.values()) / len(availability), 2) if availability else None,
                 "sites": {site: round(100 * value, 2) for site, value in sorted(availability.items())},
@@ -73,6 +79,13 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
             },
         },
     }
+
+
+def _status(values: list[float]) -> str | None:
+    """"up" if every probe succeeds at export time, "down" if one fails, None without data."""
+    if not values:
+        return None
+    return "up" if all(v == 1 for v in values) else "down"
 
 
 def _minutes(seconds: float | None) -> int | None:
