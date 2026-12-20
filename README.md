@@ -18,7 +18,7 @@ German is the source: pages and journal posts are written in `content/de/`. The 
 
 nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `/de/…` if German is the browser's first language, otherwise to `/en/…` (302, no script, no cookie). The header links to the same page in the other language.
 
-The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents: write on this repository only).
+The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents and pull requests: write on this repository only).
 
 A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists all journal posts of its project.
 
@@ -54,6 +54,10 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 3. If the project has its own domain, add a redirect to the page in fruehlux (`apps/redirects/`).
 
 A site on its own domain (a folder under `sites/`, a line in the map in `deploy/nginx.conf`, an `Ingress` in fruehlux) is for a product that is more than a project page.
+
+## Outcome figures
+
+The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days and fruehlux's time from change to live with its DORA level, plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The pages do not show the figures yet.
 
 ## Checks
 
