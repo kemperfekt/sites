@@ -22,6 +22,9 @@ python3 tools/check_sites.py "$out"
 echo "== English pages (informational; binding for ready pull requests in CI)"
 python3 tools/translate.py --check || true
 
+echo "== Tool tests"
+python3 -m unittest discover -s tools -p 'test_*.py'
+
 echo "== Hugo pin (Dockerfile)"
 python3 tools/check_dockerfile_hugo.py
 
