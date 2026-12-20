@@ -43,6 +43,8 @@ Beim Aufruf einer Seite verarbeitet der Webserver automatisch technische Daten, 
 
 Diese Daten brauche ich, um die Seiten auszuliefern, Fehler zu finden und Angriffe abzuwehren. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist der sichere und stabile Betrieb. Die Logdateien werden nach spätestens 14 Tagen gelöscht, es sei denn, ein konkreter Sicherheitsvorfall erfordert eine längere Aufbewahrung zur Aufklärung. Eine Zusammenführung mit anderen Daten findet nicht statt.
 
+Zur Fehlersuche überträgt der Server die Logdateien zusätzlich über eine verschlüsselte Verbindung an einen Speicher, den ich selbst betreibe und der bei mir in Deutschland steht. Ein Dienstleister ist dabei nicht beteiligt. Dort gelten derselbe Zweck und dieselbe Löschfrist von 14 Tagen.
+
 ## 5. Verschlüsselung und Zertifikate
 
 Alle Seiten werden nur über HTTPS ausgeliefert. Die TLS-Zertifikate stellt die gemeinnützige Zertifizierungsstelle Let's Encrypt (Internet Security Research Group, USA) aus. Dabei werden keine Daten von Besucherinnen und Besuchern an Let's Encrypt übermittelt.

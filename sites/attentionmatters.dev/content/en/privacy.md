@@ -44,6 +44,8 @@ When you open a page, the web server automatically processes technical data sent
 
 I need this data to deliver the pages, find errors and fend off attacks. The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is secure and stable operation. Log files are deleted after 14 days at the latest, unless a specific security incident requires longer retention for investigation. The data is not combined with other data.
 
+For troubleshooting, the server also sends the log files over an encrypted connection to storage that I run myself, located with me in Germany. No service provider is involved. The same purpose and the same 14-day deletion period apply there.
+
 ## 5. Encryption and certificates
 
 All pages are served over HTTPS only. The TLS certificates are issued by the non-profit certificate authority Let's Encrypt (Internet Security Research Group, USA). No visitor data is transmitted to Let's Encrypt.
