@@ -1,5 +1,5 @@
-{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags, and a status line that links
-       to the tab "Leistung" (status from data/outcome.json; preparing = true in params.projects). */ -}}
+{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags and status
+       (from data/outcome.json; preparing = true in params.projects). The whole tile links to the page. */ -}}
 {{- $out := site.Data.outcome | default dict -}}
 <div class="tiles">
   {{- range site.Params.projects }}
@@ -14,15 +14,12 @@
         {{ with $page }}<span class="tile-text">{{ .Params.outcome }}</span>{{ end }}
         {{ with .tags }}<span class="tags">{{ delimit . " · " }}</span>{{ end }}
       </span>
+      {{- if $status }}
+      <span class="tile-state"><i class="dot {{ $status }}" aria-hidden="true"></i>{{ T (printf "status_%s" $status) }}</span>
+      {{- else if $proj.preparing }}
+      <span class="tile-state"><i class="dot prep" aria-hidden="true"></i>{{ T "status_preparing" }}</span>
+      {{- end }}
     </a>
-    {{- with $page }}
-    <a class="tile-state" href="{{ .RelPermalink }}#performance">
-      {{- if $status }}<span><i class="dot {{ $status }}" aria-hidden="true"></i>{{ T (printf "status_%s" $status) }}</span>
-      {{- else if $proj.preparing }}<span><i class="dot prep" aria-hidden="true"></i>{{ T "status_preparing" }}</span>
-      {{- else }}<span></span>{{ end }}
-      <span class="more">{{ T "tabPerformance" }} ›</span>
-    </a>
-    {{- end }}
   </div>
   {{- end }}
 </div>
