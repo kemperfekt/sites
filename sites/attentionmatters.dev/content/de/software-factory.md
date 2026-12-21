@@ -5,8 +5,8 @@ layout: "factory"
 area: "factory"
 slug: "software-factory"
 text:
-  - "In meiner Software Factory baut ein Team aus KI-Agenten Software, und ich führe es als Product Owner und Architekt: Ich setze die Ziele, entscheide und gebe jede wichtige Änderung frei. Claude Code plant, baut, testet und dokumentiert, ChatGPT berät mich bei strategischen Fragen. Alle Projekte folgen denselben Regeln."
-  - "Jede Änderung beginnt als Issue und endet als Pull Request, der erst gemergt wird, wenn alle Prüfungen grün sind. Dabei prüft die CI Tests, Commit-Regeln und Secrets, und bei KI-Anwendungen misst eine Evaluation die Antwortqualität, bevor etwas live geht. Schwer umkehrbare Entscheidungen halten wir als ADR fest, damit sie auch Monate später nachvollziehbar sind."
+  - "In meiner Software Factory planen, bauen, testen, prüfen und betreiben KI-Agenten Software. Ich führe sie als Product Owner und Architekt und bringe mit, was ich aus Enterprise-Projekten kenne: einen sauberen Entwicklungsprozess (SDLC), Qualitätsziele nach ISO 25010, KI-Management nach ISO/IEC 42001 im Aufbau und regulatorische Anforderungen wie DSGVO und EU AI Act. Claude Code liefert, ChatGPT berät mich strategisch."
+  - "Jede Änderung läuft vom Issue über einen Pull Request bis zum Merge, und zwar nur, wenn alle Prüfungen grün sind: Tests, Secret-Scan und bei KI-Anwendungen eine Evaluation der Antwortqualität. Schwer umkehrbare Entscheidungen halten wir als ADR fest."
 # Figures: a one-off evaluation of all six repositories over the 30 days up to
 # 2026-12-21 (merged pull requests without bots). Benchmarks: DORA, State of
 # AI-assisted Software Development 2025, figures 11 to 14. A figure without
