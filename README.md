@@ -8,7 +8,7 @@ Landing pages of the Attention Matters brand family, built with [Hugo](https://g
 | attentionmatters.dev/fruehlux/ | `sites/attentionmatters.dev/content/de/fruehlux.md` | Project page |
 | attentionmatters.dev/klarflux/ | `sites/attentionmatters.dev/content/de/klarflux.md` | Project page |
 | attentionmatters.dev/halokline/ | `sites/attentionmatters.dev/content/de/halokline.md` | Project page |
-| attentionmatters.dev/wuffchat/ | `sites/attentionmatters.dev/content/de/wuffchat.md` | Project page; a button to the chat on app.wuffchat.de follows once the chat runs there |
+| attentionmatters.dev/wuffchat/ | `sites/attentionmatters.dev/content/de/wuffchat.md` | Project page with a link to the chat on app.wuffchat.de |
 
 The site is German and English (ADR-0026 in fruehlux), under `/de/` and `/en/`; the table leaves the prefix out. The project pages live under their own path on attentionmatters.dev (ADR-0024 in fruehlux). The project domains fruehlux.de, klarflux.de, halokline.de and wuffchat.de redirect there permanently; fruehlux answers those redirects, this image does not serve them.
 
