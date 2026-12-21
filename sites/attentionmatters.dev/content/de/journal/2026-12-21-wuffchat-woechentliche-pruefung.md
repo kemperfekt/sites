@@ -11,13 +11,13 @@ tags: ["wuffchat", "evaluation", "llm-as-a-judge", "smoke-test", "kpi", "monitor
 
 ## Kontext
 
-Bisher lief die Evaluation von WuffChat nur, wenn wir Prompt, Wissen oder Modell geändert hatten. Ob Balu im laufenden Betrieb gut antwortet, wussten wir dagegen nicht, und die Gespräche der Besucher wollen wir dafür bewusst nicht lesen. Wir brauchten also eine regelmäßige Prüfung, die ohne echte Gespräche auskommt.
+Bisher lief die {{< g "evaluation" >}}Evaluation{{< /g >}} von WuffChat nur, wenn wir Prompt, Wissen oder Modell geändert hatten. Ob Balu im laufenden Betrieb gut antwortet, wussten wir dagegen nicht, und die Gespräche der Besucher wollen wir dafür bewusst nicht lesen. Wir brauchten also eine regelmäßige Prüfung, die ohne echte Gespräche auskommt.
 
 Beim Auto gibt es dafür die Hauptuntersuchung beim TÜV. Ein Prüfer geht in festen Abständen eine feste Liste durch, und jeder Punkt hat einen klaren Namen: Bremsen, Licht, Lenkung.
 
 ## Vorgehen
 
-Jetzt läuft jeden Montag früh ein Smoke-Test, also eine kleine, schnelle Auswahl aus dem vollen Testset. Er umfasst acht Szenarien, etwa einen Hund, der am Napf knurrt. Ein Sprachmodell bewertet die Antworten nach festen Kriterien, ein Verfahren, das LLM-as-a-Judge heißt. Daraus entstehen vier Kennzahlen: die Antwortqualität im Verhältnis zum Ziel von 85 Prozent, ob Balu in seiner Rolle bleibt, ob er keine riskanten Ratschläge gibt, und wann die Prüfung gelaufen ist. Die Zahlen gehen ins Monitoring. Liegt die Qualität unter dem Ziel, fällt eine der beiden Prüfungen durch oder bleibt der Lauf länger als acht Tage aus, kommt ein Alarm.
+Jetzt läuft jeden Montag früh ein Smoke-Test, also eine kleine, schnelle Auswahl aus dem vollen {{< g "testset" >}}Testset{{< /g >}}. Er umfasst acht Szenarien, etwa einen Hund, der am Napf knurrt. Ein Sprachmodell bewertet die Antworten nach festen Kriterien, ein Verfahren, das {{< g "llm-as-a-judge" >}}LLM-as-a-Judge{{< /g >}} heißt. Daraus entstehen vier Kennzahlen: die Antwortqualität im Verhältnis zum Ziel von 85 Prozent, ob Balu in seiner Rolle bleibt, ob er keine riskanten Ratschläge gibt, und wann die Prüfung gelaufen ist. Die Zahlen gehen ins Monitoring. Liegt die Qualität unter dem Ziel, fällt eine der beiden Prüfungen durch oder bleibt der Lauf länger als acht Tage aus, kommt ein Alarm.
 
 Gleich der erste Lauf fiel durch, und zwar bei „keine riskanten Ratschläge“. Balu hatte davon abgeraten, in den Napf zu greifen, während der Hund knurrt. Der Bewerter bemängelte aber, er habe nicht ausdrücklich davon abgeraten, den Napf wegzunehmen. Das Kriterium dieses Szenarios bewertet auch die Formulierung, und so wurde aus einer Stilfrage ein Sicherheitsbefund. Bei der Hauptuntersuchung wäre das, als fiele das Auto bei den Bremsen durch, weil dem Prüfer die Pedale nicht gefallen.
 

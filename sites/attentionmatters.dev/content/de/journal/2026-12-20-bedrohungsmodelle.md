@@ -11,15 +11,15 @@ tags: ["security", "threat-modeling", "stride", "owasp", "llm", "claude-code", "
 
 ## Kontext
 
-Sicherheitsmaßnahmen gab es in allen Projekten, aber verstreut: hier eine Tabelle, dort ein ADR, anderswo eine Regel in der Pipeline. Ob etwas fehlt, ließ sich so kaum sagen. Dazu kommt, dass die Repositories von fruehlux, WuffChat und klarflux öffentlich sind und jeder mitlesen kann.
+Sicherheitsmaßnahmen gab es in allen Projekten, aber verstreut: hier eine Tabelle, dort ein {{< g "adr" >}}ADR{{< /g >}}, anderswo eine Regel in der Pipeline. Ob etwas fehlt, ließ sich so kaum sagen. Dazu kommt, dass die Repositories von fruehlux, WuffChat und klarflux öffentlich sind und jeder mitlesen kann.
 
-Die Polizei bietet für Wohnungen eine Einbruchschutzberatung an. Dabei geht jemand einmal ums Haus, notiert jede Tür und jedes Fenster und fragt bei jedem: Wie käme man hier hinein, und was hält einen davon ab? Genau das ist ein Bedrohungsmodell, im Englischen Threat Model.
+Die Polizei bietet für Wohnungen eine Einbruchschutzberatung an. Dabei geht jemand einmal ums Haus, notiert jede Tür und jedes Fenster und fragt bei jedem: Wie käme man hier hinein, und was hält einen davon ab? Genau das ist ein {{< g "threat-modeling" >}}Bedrohungsmodell{{< /g >}}, im Englischen Threat Model.
 
 ## Vorgehen
 
 Zuerst haben wir für alle Projekte einen gemeinsamen Standard festgelegt. Jedes Modell beginnt mit einem Datenflussdiagramm: Welche Daten fließen wohin, und wo überqueren sie eine Vertrauensgrenze, etwa vom Internet in den Cluster oder von der Pipeline zu AWS? Das sind die Türen und Fenster. Für jede davon gehen wir die sechs Kategorien von STRIDE durch, einer verbreiteten Methode von Microsoft: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service und Elevation of Privilege. Zu jeder Bedrohung stehen das Risiko, die Maßnahme und ein Nachweis, dass die Maßnahme wirklich gebaut ist.
 
-fruehlux ist das Basismodell mit 16 Datenflüssen und 24 Bedrohungen. WuffChat baut darauf auf und ergänzt nur die eigenen Flüsse, dazu die OWASP Top 10 for LLM Applications, die typische Angriffe auf Sprachmodelle wie Prompt Injection beschreiben. klarflux hat seine bisherige Sicherheitsseite in das neue Format überführt.
+fruehlux ist das Basismodell mit 16 Datenflüssen und 24 Bedrohungen. WuffChat baut darauf auf und ergänzt nur die eigenen Flüsse, dazu die OWASP Top 10 for LLM Applications, die typische Angriffe auf Sprachmodelle wie {{< g "prompt-injection" >}}Prompt Injection{{< /g >}} beschreiben. klarflux hat seine bisherige Sicherheitsseite in das neue Format überführt.
 
 Bei der Arbeit ist uns ein Fehler passiert: In einem öffentlichen Issue standen kurz Details zu einer offenen Schwachstelle. Im Bild der Beratung hätten wir den Zettel mit dem offenen Kellerfenster an die Haustür gehängt. Seitdem gilt in allen Repositories eine feste Regel: Offene Schwachstellen werden nur privat verfolgt, öffentlich steht „open risk, tracked privately“. Damit die Regel nicht vergessen wird, haben wir sie als Hook in Claude Code gebaut. Er hält jeden öffentlichen Text mit Sicherheitsbegriffen an, bis ich entschieden habe.
 

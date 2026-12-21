@@ -24,4 +24,4 @@ Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und 
 
 An einer Stelle hinkt das Bild vom Ausweis: Ein echter Ausweis gilt jahrelang, dieser nur für einen einzigen Lauf. Genau darin liegt seine Stärke, denn wer ihn abfängt, kann wenig damit anfangen.
 
-**Was ich daraus mitnehme:** Workload Identity Federation mit OIDC-Tokens aus GitHub Actions ersetzt langlebige Service-Account-Keys und schränkt den Zugriff per Bedingung auf ein einzelnes Repository ein. Ein Test, der nicht scheitern kann, ist kein Test: Auch Prüfskripte brauchen einen Negativfall.
+**Was ich daraus mitnehme:** Workload Identity Federation mit {{< g "oidc" >}}OIDC{{< /g >}}-Tokens aus GitHub Actions ersetzt langlebige Service-Account-Keys und schränkt den Zugriff per Bedingung auf ein einzelnes Repository ein. Ein Test, der nicht scheitern kann, ist kein Test: Auch Prüfskripte brauchen einen Negativfall.

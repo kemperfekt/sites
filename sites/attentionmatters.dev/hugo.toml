@@ -72,6 +72,12 @@ languageCode = "en"
 languageName = "EN"
 contentDir = "content/en"
 weight = 2
+# The glossary lives in content/<lang>/glossar/; English addresses use
+# /en/glossary/ with the German file names as slugs.
+[languages.en.permalinks.page]
+glossar = "/glossary/:contentbasename/"
+[languages.en.permalinks.section]
+glossar = "/glossary/"
 [languages.en.outputs]
 home = ["html", "llms"]
 [languages.en.params]

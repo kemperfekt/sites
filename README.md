@@ -31,6 +31,8 @@ The project tiles on the home page and on the projects page show the status from
 
 Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice.md): one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in the guide) wait for the owner: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
 
+The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) explains one term per page by the same guide, as schema.org `DefinedTerm` in microdata. Its front matter lists the spellings under `match`; `tools/link_glossary.py` links the first use of each term in every German post and entry with the shortcode `{{< g "key" >}}…{{< /g >}}`, which shows the definition on hover and leads to the entry. *Checks* fails when a term is used without its link. Each entry lists the posts that link to it.
+
 ## Navigation and look
 
 The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.

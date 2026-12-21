@@ -10,13 +10,13 @@ tags: ["fruehlux", "wuffchat", "gitops", "flux", "sops", "kubernetes"]
 
 ## Kontext
 
-Am 9. Dezember sollte WuffChat zum ersten Mal auf fruehlux laufen, meiner eigenen Kubernetes-Plattform. Die Aufteilung stand fest: Das dogbot-Repository baut und testet die Anwendung, fruehlux liefert sie aus. Am Morgen gab es dafür aber auf beiden Seiten noch keinen Weg, und WuffChat selbst hatte noch keinen Agent-Kern und keine Chat-Schnittstelle.
+Am 9. Dezember sollte WuffChat zum ersten Mal auf fruehlux laufen, meiner eigenen {{< g "kubernetes" >}}Kubernetes{{< /g >}}-Plattform. Die Aufteilung stand fest: Das dogbot-Repository baut und testet die Anwendung, fruehlux liefert sie aus. Am Morgen gab es dafür aber auf beiden Seiten noch keinen Weg, und WuffChat selbst hatte noch keinen Agent-Kern und keine Chat-Schnittstelle.
 
 ## Vorgehen
 
 Auf der dogbot-Seite haben wir an diesem Tag den Agent-Kern gebaut, dazu die Chat-Schnittstelle mit Grenzen für Länge und Anzahl der Anfragen und ein Container-Image. Das Image wird bei jedem Pull Request gebaut und mit einem kurzen Smoke-Test geprüft, so wie fruehlux es später startet, und jeder Merge auf `main` veröffentlicht ein neues.
 
-Auf der fruehlux-Seite läuft Flux, ein GitOps-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt SOPS, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
+Auf der fruehlux-Seite läuft {{< g "flux" >}}Flux{{< /g >}}, ein {{< g "gitops" >}}GitOps{{< /g >}}-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt {{< g "sops" >}}SOPS{{< /g >}}, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
 
 ## Ergebnis
 

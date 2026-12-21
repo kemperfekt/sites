@@ -10,7 +10,7 @@ tags: ["klarflux", "release", "budget", "llm", "jobsuche"]
 
 ## Kontext
 
-Der echte Betrieb findet die Fehler, die ein Testsatz nicht findet. Am 12. Dezember bekam klarflux die Version `1.0.0-rc.1`, den ersten Release Candidate, also einen Stand, den wir für fertig halten und ab dem nur noch Fehlerbehebungen dazukommen. Vorher musste klarflux noch ein Versprechen aus seinen Prinzipien einlösen: Die KI-Kosten haben eine feste Obergrenze. Bis dahin hatte jeder Schritt nur ein eigenes Limit pro Lauf, aber nichts behielt den Monat im Blick.
+Der echte Betrieb findet die Fehler, die ein Testsatz nicht findet. Am 12. Dezember bekam klarflux die Version `1.0.0-rc.1`, den ersten {{< g "release-candidate" >}}Release Candidate{{< /g >}}, also einen Stand, den wir für fertig halten und ab dem nur noch Fehlerbehebungen dazukommen. Vorher musste klarflux noch ein Versprechen aus seinen Prinzipien einlösen: Die KI-Kosten haben eine feste Obergrenze. Bis dahin hatte jeder Schritt nur ein eigenes Limit pro Lauf, aber nichts behielt den Monat im Blick.
 
 ## Vorgehen
 

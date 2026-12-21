@@ -1,5 +1,5 @@
 <footer>
   {{- if .Params.machineTranslated }}<span class="muted">{{ T "machineTranslated" }}</span>{{ end }}
   {{ with site.Params.stance }}<span class="stance">{{ . }}</span>{{ end }}
-  <span>{{ range $i, $l := site.Params.legal }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</span>
+  <span>{{ with site.GetPage "/glossar" }}<a href="{{ .RelPermalink }}">{{ T "glossary" }}</a> · {{ end }}{{ range $i, $l := site.Params.legal }}{{ if $i }} · {{ end }}<a href="{{ $l.url }}">{{ $l.name }}</a>{{ end }}</span>
 </footer>

@@ -18,11 +18,11 @@ Wer ein altes Haus umbaut, lässt zuerst einen Gutachter durch den Bestand gehen
 
 Am Anfang stand deshalb dieses Gutachten, ein [Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2) von V2, also ein sachlicher Rückblick auf das Produkt. Jede Aussage darin verweist auf den Code beim Tag `v2-final`: was V2 erreicht hat, was nicht, warum der Agenten-Versuch gescheitert ist und welche Lessons Learned daraus folgen. Offene Punkte hat Claude mir als Fragen gestellt, statt sie zu erraten.
 
-Auf dem Review haben wir am selben Tag in vier Pull Requests aufgebaut: eine `CLAUDE.md` mit Ziel, MVP-Definition und Leitplanken als Arbeitsregeln für die KI, die ersten sechs Architekturentscheidungen als ADRs und eine CI-Pipeline mit Linter und Tests.
+Auf dem Review haben wir am selben Tag in vier Pull Requests aufgebaut: eine `CLAUDE.md` mit Ziel, MVP-Definition und Leitplanken als Arbeitsregeln für die KI, die ersten sechs Architekturentscheidungen als {{< g "adr" >}}ADRs{{< /g >}} und eine CI-Pipeline mit Linter und Tests.
 
 ## Ergebnis
 
-Am Abend stand das Fundament: Das Modell führt das Gespräch statt einer Zustandsmaschine, im MVP gibt es keine Vektordatenbank, Schlüssel liegen nur auf dem Server, und ein Testset mit dem Ziel von 85 Prozent ist der Maßstab für Qualität.
+Am Abend stand das Fundament: Das Modell führt das Gespräch statt einer Zustandsmaschine, im MVP gibt es keine Vektordatenbank, Schlüssel liegen nur auf dem Server, und ein {{< g "testset" >}}Testset{{< /g >}} mit dem Ziel von 85 Prozent ist der Maßstab für Qualität.
 
 Im Nachhinein haben sich die ADRs recht schnell bezahlt gemacht, denn zwei davon haben sich geändert: WuffChat läuft inzwischen auf meiner Plattform fruehlux statt auf Scalingo, und das Sprachmodell kommt von OpenAI statt von Anthropic. Beide Wechsel stehen als neue ADR neben der alten, sodass nachvollziehbar bleibt, was sich wann und warum geändert hat.
 

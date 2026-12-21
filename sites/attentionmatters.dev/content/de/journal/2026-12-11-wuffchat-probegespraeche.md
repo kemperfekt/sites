@@ -14,7 +14,7 @@ Ein Chat ohne Anmeldung ist schnell gebaut, seine Rechnung allerdings auch. Bis 
 
 ## Vorgehen
 
-Ein Freibad löst dasselbe Problem mit Kasse, Drehkreuz und Bademeister, und keine Schicht muss alles allein schaffen. Wir haben deshalb mehrere Schutzschichten hintereinander gelegt, in der Security heißt das Defense in Depth. Die erste Version hatte ein Probegespräch pro Besucher, ein Tagesbudget und höchstens zehn Nachrichten pro Gespräch. Nach meinem Feedback wurden daraus zwei Probegespräche, gezählt über ein Cookie und über die IP-Adresse, die nur als gesalzener Hash im Arbeitsspeicher liegt.
+Ein Freibad löst dasselbe Problem mit Kasse, Drehkreuz und Bademeister, und keine Schicht muss alles allein schaffen. Wir haben deshalb mehrere Schutzschichten hintereinander gelegt, in der Security heißt das {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}}. Die erste Version hatte ein Probegespräch pro Besucher, ein Tagesbudget und höchstens zehn Nachrichten pro Gespräch. Nach meinem Feedback wurden daraus zwei Probegespräche, gezählt über ein Cookie und über die IP-Adresse, die nur als gesalzener Hash im Arbeitsspeicher liegt.
 
 Gegen Bots habe ich mich für eine Herkunftsprüfung entschieden und gegen eine Rechenaufgabe im Browser: Der Chat antwortet nur auf Anfragen von der eigenen Seite, und Suchmaschinen sollen ihn nicht aufnehmen. Danach hat fruehlux den Chat ohne Anmeldung freigegeben.
 
@@ -26,4 +26,4 @@ Bewusst in Kauf genommen haben wir, dass einzelne Schichten nicht perfekt sind. 
 
 An einer Stelle hinkt das Bild vom Freibad: Dort ist irgendwann das Becken voll. Bei WuffChat ist es das Tagesbudget, das die Grenze zieht, nicht der Platz.
 
-**Was ich daraus mitnehme:** Bei einem öffentlichen LLM-Endpunkt ist das Kostenrisiko die eigentliche Angriffsfläche. Defense in Depth aus Rate Limiting, Origin-Prüfung und einem harten Tagesbudget auf Basis des gemeldeten Token-Verbrauchs ist einfacher als perfekte Bot-Erkennung, solange die letzte Schicht verlässlich hält.
+**Was ich daraus mitnehme:** Bei einem öffentlichen LLM-Endpunkt ist das Kostenrisiko die eigentliche Angriffsfläche. Defense in Depth aus {{< g "rate-limiting" >}}Rate Limiting{{< /g >}}, Origin-Prüfung und einem harten Tagesbudget auf Basis des gemeldeten Token-Verbrauchs ist einfacher als perfekte Bot-Erkennung, solange die letzte Schicht verlässlich hält.

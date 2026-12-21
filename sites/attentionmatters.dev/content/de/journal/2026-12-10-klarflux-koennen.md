@@ -20,7 +20,7 @@ Fordert eine Anzeige etwas zwingend und zentral, das mir fehlt, passt die Stelle
 
 ## Ergebnis
 
-Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das Quality Gate misst ab jetzt gegen diese neue Baseline. Offene Stellen wurden danach einmal neu bewertet. Die Shortlist liegt damit näher an dem, was ich realistisch bekommen kann.
+Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst ab jetzt gegen diese neue Baseline. Offene Stellen wurden danach einmal neu bewertet. Die Shortlist liegt damit näher an dem, was ich realistisch bekommen kann.
 
 An einer Stelle hinkt das Bild vom Bergführer: Er sieht seine Gruppe vor sich. Das Modell kennt mich nur aus dem kurzen Steckbrief, den ich selbst geprüft und freigegeben habe.
 

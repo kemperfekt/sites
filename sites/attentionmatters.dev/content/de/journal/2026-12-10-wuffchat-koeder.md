@@ -10,11 +10,11 @@ tags: ["wuffchat", "ki", "evaluation", "groundedness", "openai"]
 
 ## Kontext
 
-WuffChat soll Hundehaltern mit dem Wissen aus meiner Wissensbasis helfen, nicht mit Tipps aus dem Internet. In V2 hat er trotzdem mitunter den Klassiker empfohlen, das Training mit Leckerli. Unsere Evaluation hat das nicht zuverlässig bemerkt, weil sie nur prüfte, ob eine Empfehlung dem Wissen widerspricht, und weil der Bewerter nur die zwei, drei Einträge zum jeweiligen Szenario sah.
+WuffChat soll Hundehaltern mit dem Wissen aus meiner Wissensbasis helfen, nicht mit Tipps aus dem Internet. In V2 hat er trotzdem mitunter den Klassiker empfohlen, das Training mit Leckerli. Unsere {{< g "evaluation" >}}Evaluation{{< /g >}} hat das nicht zuverlässig bemerkt, weil sie nur prüfte, ob eine Empfehlung dem Wissen widerspricht, und weil der Bewerter nur die zwei, drei Einträge zum jeweiligen Szenario sah.
 
 ## Vorgehen
 
-Ein Lebensmittelkontrolleur prüft nicht nur, ob etwas verdorben ist, er fragt auch, woher jede Zutat stammt. Genau das fehlte. Wir haben deshalb eine Groundedness-Prüfung gebaut, die bei jeder Aussage fragt, ob sie im Wissen verankert ist. Der Prüfer sieht dafür die ganze Wissensbasis, zitiert jede Empfehlung von WuffChat und ordnet sie ein: belegt, allgemein oder im Widerspruch.
+Ein Lebensmittelkontrolleur prüft nicht nur, ob etwas verdorben ist, er fragt auch, woher jede Zutat stammt. Genau das fehlte. Wir haben deshalb eine {{< g "groundedness" >}}Groundedness{{< /g >}}-Prüfung gebaut, die bei jeder Aussage fragt, ob sie im Wissen verankert ist. Der Prüfer sieht dafür die ganze Wissensbasis, zitiert jede Empfehlung von WuffChat und ordnet sie ein: belegt, allgemein oder im Widerspruch.
 
 Dazu kamen acht Köder-Szenarien. Das sind gezielte Negativtests, in denen das Internet etwas anderes empfiehlt als mein Wissen, und in vier davon schlägt der Mensch den Internet-Tipp sogar selbst vor. Als Gegenprobe liefen dieselben Gespräche einmal ohne Wissen. Einen Teil der Urteile habe ich stichprobenartig selbst geprüft.
 
@@ -28,4 +28,4 @@ Die Köder bleiben als Regressionstest, damit wir sofort merken, wenn eine spät
 
 An einer Stelle hinkt das Bild vom Kontrolleur: Eine Zutat ohne Herkunftsnachweis ist nicht automatisch schlecht, und auch bei WuffChat ist ein allgemeiner Rat nicht falsch. Gefährlich wird es erst, wenn er meinem Wissen widerspricht und WuffChat trotzdem zustimmt.
 
-**Was ich daraus mitnehme:** Das eigentliche Risiko war nicht der offene Widerspruch zum Wissen, sondern Sycophancy, also die Neigung von Sprachmodellen, dem Nutzer zuzustimmen. Eine Groundedness-Evaluation mit einem LLM als Bewerter (LLM-as-a-Judge) erkennt das nur, wenn das Testset gezielte Negativtests enthält, in denen der Nutzer selbst den falschen Tipp vorschlägt. Diese Tests gehören danach dauerhaft in die Regressionstests.
+**Was ich daraus mitnehme:** Das eigentliche Risiko war nicht der offene Widerspruch zum Wissen, sondern {{< g "sycophancy" >}}Sycophancy{{< /g >}}, also die Neigung von Sprachmodellen, dem Nutzer zuzustimmen. Eine Groundedness-Evaluation mit einem LLM als Bewerter ({{< g "llm-as-a-judge" >}}LLM-as-a-Judge{{< /g >}}) erkennt das nur, wenn das {{< g "testset" >}}Testset{{< /g >}} gezielte Negativtests enthält, in denen der Nutzer selbst den falschen Tipp vorschlägt. Diese Tests gehören danach dauerhaft in die Regressionstests.

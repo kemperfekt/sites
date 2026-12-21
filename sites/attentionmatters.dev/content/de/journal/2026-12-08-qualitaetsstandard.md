@@ -22,7 +22,7 @@ Die Lieferkette kam sofort als eigene Story in jedes Projekt, weil sie ein Siche
 
 ## Ergebnis
 
-WuffChat hat die Basis am selben Tag übernommen, klarflux am nächsten, und halokline hatte sie von Anfang an. Ich messe Ergebnisse jetzt an aufgeschriebenen Zielen statt an meinem Eindruck, und die Agenten bekommen ihr Feedback von Prüfungen statt von einem Code-Review. Der Preis steht im ADR: mehr Dokumente zu pflegen, schwerer lesbare Pipelines und mehr Update-Pull-Requests, die wir wöchentlich bündeln.
+WuffChat hat die Basis am selben Tag übernommen, klarflux am nächsten, und halokline hatte sie von Anfang an. Ich messe Ergebnisse jetzt an aufgeschriebenen Zielen statt an meinem Eindruck, und die Agenten bekommen ihr Feedback von Prüfungen statt von einem Code-Review. Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: mehr Dokumente zu pflegen, schwerer lesbare Pipelines und mehr Update-Pull-Requests, die wir wöchentlich bündeln.
 
 An einer Stelle hinkt das Bild von der Bauordnung: Dort prüft ein Amt, und das meist einmal. Bei uns prüft die CI bei jeder Änderung, und ein Ziel ohne automatische Prüfung gilt als Lücke.
 

@@ -12,7 +12,7 @@ Attention matters heißt für mich auch, bewusst zu entscheiden, womit ich meine
 
 ## Kontext
 
-Die Idee war einfach: In den Chats, in denen wir gemeinsam Code entwickeln, in den PRs, den ADRs und im Repository steht alles, was passiert ist. Daraus lassen sich die interessanten Momente zuverlässig herausfinden, und Claude schreibt zu jedem Moment einen Beitrag nach einer festen Struktur. Ich habe ausgewählt und jeden Beitrag einzeln freigegeben.
+Die Idee war einfach: In den Chats, in denen wir gemeinsam Code entwickeln, in den PRs, den {{< g "adr" >}}ADRs{{< /g >}} und im Repository steht alles, was passiert ist. Daraus lassen sich die interessanten Momente zuverlässig herausfinden, und Claude schreibt zu jedem Moment einen Beitrag nach einer festen Struktur. Ich habe ausgewählt und jeden Beitrag einzeln freigegeben.
 
 Das hat funktioniert, aber nur zur Hälfte. Die Beiträge waren inhaltlich korrekt, klangen aber mechanisch und nicht nach mir. Für mich ist der Stil Teil meiner Identität, auch wenn Auffindbarkeit und Relevanz wichtiger bleiben.
 

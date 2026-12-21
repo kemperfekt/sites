@@ -14,7 +14,7 @@ Ein Sicherheitsscanner sieht alles, und genau das macht ihn gefährlich. Story 3
 
 ## Vorgehen
 
-Wir haben vier Prüfungen in die CI gelegt. Terraform prüft Format und Gültigkeit, Checkov prüft den Infrastruktur-Code gegen Sicherheitsregeln, und Trivy durchsucht das Repository nach Geheimnissen und bekannten Lücken. Dazu verhindert ein Lock im Terraform-State, dass zwei Läufe gleichzeitig die Infrastruktur ändern. Lokal und in GitHub läuft dasselbe Skript, und fehlt in der CI ein Werkzeug, bricht sie ab, statt die Prüfung still zu überspringen.
+Wir haben vier Prüfungen in die CI gelegt. {{< g "terraform" >}}Terraform{{< /g >}} prüft Format und Gültigkeit, Checkov prüft den Infrastruktur-Code gegen Sicherheitsregeln, und Trivy durchsucht das Repository nach Geheimnissen und bekannten Lücken. Dazu verhindert ein Lock im Terraform-State, dass zwei Läufe gleichzeitig die Infrastruktur ändern. Lokal und in GitHub läuft dasselbe Skript, und fehlt in der CI ein Werkzeug, bricht sie ab, statt die Prüfung still zu überspringen.
 
 Checkov meldet auch Best Practices, die zu einer kleinen Plattform nicht passen. Sechs von 27 Prüfungen habe ich bewusst akzeptiert, etwa die Replikation des State-Buckets in eine zweite Region, weil die Versionierung schon gegen Verlust schützt und eine zweite Region für eine kleine Plattform mehr Betrieb als Nutzen bringt. Jede Ausnahme steht mit Begründung im Code, und ihre Zahl verfolge ich im Wochenbericht.
 
