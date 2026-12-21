@@ -1,9 +1,20 @@
-{{- /* A project page under its own path (ADR-0024 in kemperfekt/fruehlux): title, profile card, story, posts. */ -}}
+{{- /* A project page under its own path (ADR-0024 in kemperfekt/fruehlux): title, then four tabs on one page
+       (overview, performance, architecture, journal). The tabs are anchors switched by CSS :target; without
+       an anchor the overview shows. */ -}}
+<div class="project" data-mark="{{ .Params.mark }}">
 <div class="page-head">
   <p class="crumb"><a href="{{ (site.GetPage "/projekte").RelPermalink }}">{{ T "projects" }}</a> / {{ .Title }}</p>
   <h1 class="ptitle">{{ .Title }}</h1>
   {{ with .Params.outcome }}<p class="psub">{{ . }}</p>{{ end }}
 </div>
+<nav class="ptabs" aria-label="{{ T "projectTabs" }}">
+  <a href="#overview">{{ T "tabOverview" }}</a>
+  <a href="#performance">{{ T "tabPerformance" }}</a>
+  <a href="#architecture">{{ T "tabArchitecture" }}</a>
+  <a href="#journal">{{ T "journal" }}</a>
+</nav>
+<div class="panes">
+<section class="pane" id="overview">
 <div class="banner" data-mark="{{ .Params.mark }}">
   <span class="bm">{{ partial "mark.html" .Params.mark }}</span>
   <div class="facts">
@@ -16,19 +27,30 @@
   </div>
 </div>
 {{ with .Params.story }}
-<section class="block" data-mark="{{ $.Params.mark }}">
+<div class="block">
   <h2>{{ T "story" }}</h2>
   <ol class="steps">
     {{ range $i, $s := . }}<li><span class="n" aria-hidden="true">{{ printf "%02d" (add $i 1) }}</span><h3>{{ .label }}</h3><p>{{ .text }}</p></li>{{ end }}
   </ol>
-</section>
+</div>
 {{ end }}
+</section>
+<section class="pane" id="performance">
+  <h2 class="vh">{{ T "tabPerformance" }}</h2>
+  {{ partial "performance.html" . }}
+</section>
+<section class="pane" id="architecture">
+  <h2 class="vh">{{ T "tabArchitecture" }}</h2>
+  {{ partial "architecture.html" . }}
+</section>
 {{ $posts := where (where site.RegularPages "Section" "journal") "Params.projects" "intersect" (slice .Params.project) }}
-<section class="block" id="journal">
-  <h2>{{ T "journal" }}</h2>
+<section class="pane" id="journal">
+  <h2 class="vh">{{ T "journal" }}</h2>
   {{ with $posts }}
   <ul class="group">{{ range .ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}</ul>
   {{ else }}
   <p class="muted">{{ T "noPosts" }}</p>
   {{ end }}
 </section>
+</div>
+</div>
