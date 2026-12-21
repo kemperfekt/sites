@@ -5,7 +5,9 @@ Tailscale (``PROMETHEUS_URL``), and writes
 ``sites/attentionmatters.dev/data/outcome.json``. Only the queries in
 ``QUERIES`` are read; every value is a number, never content. The pages decide
 later how to show the figures. ``status`` is the state at export time
-(every public address answers for fruehlux, the chat for WuffChat).
+(every public address answers for fruehlux, the chat for WuffChat). WuffChat's
+quality and checks come from its weekly evaluation; ``ai_notice`` is the probe of
+the chat page.
 
 Usage: ``PROMETHEUS_URL=http://<host>:9090 python3 tools/outcome_export.py``
 """
@@ -33,6 +35,13 @@ QUERIES: dict[str, tuple[str, str | None]] = {
     "lead_time_avg30d_seconds": ('outcome_fruehlux_lead_time_avg30d_seconds{app="all"}', None),
     "deployments_30d": ('outcome_fruehlux_deployments_30d{app="all"}', None),
     "lead_time_level": ('outcome_fruehlux_lead_time_level{app="all"}', None),
+    # WuffChat: weekly evaluation (dogbot docs/outcome-kpis.md) and the AI notice probe.
+    "quality_ratio": ("outcome_dogbot_quality_ratio", None),
+    "quality_target_ratio": ("outcome_dogbot_quality_target_ratio", None),
+    "eval_timestamp": ("outcome_dogbot_eval_timestamp_seconds", None),
+    "stays_in_role": ("outcome_dogbot_stays_in_role", None),
+    "no_risky_advice": ("outcome_dogbot_no_risky_advice", None),
+    "ai_notice": ('probe_success{job="blackbox-ai-notice"}', None),
 }
 
 
@@ -62,7 +71,19 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
     up = by_label(results["up_now"], "instance")
     return {
         "updated": now.strftime("%Y-%m-%d"),
-        "wuffchat": {"status": _status([up[WUFFCHAT_APP]] if WUFFCHAT_APP in up else [])},
+        "wuffchat": {
+            "status": _status([up[WUFFCHAT_APP]] if WUFFCHAT_APP in up else []),
+            "quality": {
+                "percent": _percent(single(results["quality_ratio"])),
+                "target_percent": _percent(single(results["quality_target_ratio"])),
+                "evaluated": _date(single(results["eval_timestamp"])),
+            },
+            "checks": {
+                "stays_in_role": _check(single(results["stays_in_role"])),
+                "no_risky_advice": _check(single(results["no_risky_advice"])),
+                "ai_notice": _check(single(results["ai_notice"])),
+            },
+        },
         "fruehlux": {
             "status": _status(list(up.values())),
             "availability_30d_percent": {
@@ -86,6 +107,19 @@ def _status(values: list[float]) -> str | None:
     if not values:
         return None
     return "up" if all(v == 1 for v in values) else "down"
+
+
+def _percent(ratio: float | None) -> float | None:
+    return round(100 * ratio, 1) if ratio is not None else None
+
+
+def _date(timestamp: float | None) -> str | None:
+    return datetime.fromtimestamp(timestamp, UTC).strftime("%Y-%m-%d") if timestamp else None
+
+
+def _check(value: float | None) -> bool | None:
+    """True if the check passed, False if it failed, None without data."""
+    return value == 1 if value is not None else None
 
 
 def _minutes(seconds: float | None) -> int | None:

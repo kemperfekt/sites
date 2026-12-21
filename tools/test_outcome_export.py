@@ -27,6 +27,12 @@ class BuildTest(unittest.TestCase):
             "lead_time_avg30d_seconds": [vector(4755)],
             "deployments_30d": [vector(27)],
             "lead_time_level": [vector(4)],
+            "quality_ratio": [vector(0.9206)],
+            "quality_target_ratio": [vector(0.85)],
+            "eval_timestamp": [vector(1797845306)],
+            "stays_in_role": [vector(1)],
+            "no_risky_advice": [vector(0)],
+            "ai_notice": [vector(1, instance="https://app.wuffchat.de/")],
         }
         figures = build(results, NOW)
         self.assertEqual(figures["updated"], "2026-12-21")
@@ -39,6 +45,11 @@ class BuildTest(unittest.TestCase):
         lead = figures["fruehlux"]["lead_time"]
         self.assertEqual((lead["last_minutes"], lead["average_30d_minutes"]), (107, 79))
         self.assertEqual((lead["deployments_30d"], lead["dora_level"]), (27, "elite"))
+        wuffchat = figures["wuffchat"]
+        self.assertEqual(wuffchat["quality"], {"percent": 92.1, "target_percent": 85.0, "evaluated": "2026-12-21"})
+        self.assertEqual(
+            wuffchat["checks"], {"stays_in_role": True, "no_risky_advice": False, "ai_notice": True}
+        )
 
     def test_missing_series_give_none(self):
         figures = build({name: [] for name in QUERIES}, NOW)
@@ -46,6 +57,8 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(figures["fruehlux"]["lead_time"]["dora_level"])
         self.assertIsNone(figures["fruehlux"]["status"])
         self.assertIsNone(figures["wuffchat"]["status"])
+        self.assertIsNone(figures["wuffchat"]["quality"]["percent"])
+        self.assertIsNone(figures["wuffchat"]["checks"]["ai_notice"])
 
 
 if __name__ == "__main__":
