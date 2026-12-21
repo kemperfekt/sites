@@ -1,1 +1,5 @@
+{{- with site.Params.photo -}}
+<span class="avatar photo"><img src="{{ site.Params.photoSmall | default . | relURL }}" srcset="{{ site.Params.photoSmall | relURL }} 192w, {{ . | relURL }} 480w" sizes="(min-width: 40rem) 96px, 72px" width="96" height="96" alt="{{ site.Params.author }}"></span>
+{{- else -}}
 <span class="avatar" aria-hidden="true"><span>{{ partial "mark.html" site.Params.mark }}</span></span>
+{{- end -}}

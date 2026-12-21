@@ -9,7 +9,7 @@ story:
   - label: "Lösungsansatz"
     text: "Alles unveränderlich aus Code: Terraform baut den Cluster, CI prüft jede Änderung, Flux liefert aus Git aus. Von Hand wird nichts geändert."
   - label: "Outcome"
-    text: "Die Plattform, auf der die Anwendungen meiner Software Factory laufen. Sie lässt mich unter die Haube schauen und echte Forschung und Entwicklung machen, keine Folien."
+    text: "Die Infrastruktur meines Labors. Sie lässt mich unter die Haube schauen und echte Forschung und Entwicklung machen, keine Folien."
 layout: "project-page"
 mark: "fruehlux"
 project: "fruehlux"

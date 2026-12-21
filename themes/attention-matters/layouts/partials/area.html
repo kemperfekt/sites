@@ -1,10 +1,10 @@
-{{- /* The main area a page belongs to, by menu icon: home, projects, factory, about or "" (legal pages, journal lists). A journal post belongs to the area of its project; posts of the category Attention Matters belong to the Software Factory. */ -}}
+{{- /* The main area a page belongs to, by menu icon: home, projects, factory, about or "" (legal pages, journal lists). A journal post belongs to the area Projects. */ -}}
 {{- $a := "" -}}
 {{- if .IsHome }}{{ $a = "home" }}
 {{- else if .Params.area }}{{ $a = .Params.area }}
 {{- else if eq .Layout "project-page" }}{{ $a = "projects" }}
 {{- else if and (eq .Section "journal") .IsPage }}
-  {{- $a = "projects" }}{{ if in .Params.projects "Attention Matters" }}{{ $a = "factory" }}{{ end }}
+  {{- $a = "projects" }}
 {{- else if or (eq .Section "journal") (eq .Kind "term") }}{{ $a = "journal" }}
 {{- end -}}
 {{- return $a -}}

@@ -1,29 +1,30 @@
 ---
-description: "A software factory with AI agents: LLM engineering and evaluation, platform engineering and local language models."
+description: "A laboratory for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 title: "Attention shapes growth."
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"
-lead: "What we focus our attention on grows. With AI, that is no longer a metaphor: it grows wherever we direct it, and faster than most of us can keep up. The question is therefore no longer whether we should use it, but how we can use it effectively and take responsibility for what it does."
-lab: "Attention Matters is my software factory for this. Here I build software with AI agents to enterprise standards, so I can keep pace with the development of AI, and explore ways to learn what I need without falling behind."
-storyLabel: "What is a software factory?"
+lead: "What we focus our attention on grows. With AI, that is no longer just a metaphor: it grows where we direct it, and faster than most of us can keep up with. The question is therefore no longer whether we use it, but how we use it effectively and take responsibility for what it does."
+lab: "Attention Matters is my laboratory for this. Here I build software to enterprise standards to keep pace with AI’s development, and try out ways of learning what I need without losing touch."
+storyLabel: "Why a laboratory?"
 story:
-  - "A software factory is a workshop with fixed processes: AI agents plan, build, test, check and run software, and every change goes through the same steps. I set the framework, drawing on my experience in enterprise software development, quality standards and regulation. That turns what I have learned over the years, and what AI can do today, into a new capability. I measure that, like any development team, with the DORA metrics."
+  - "With AI, the resources available are, in theory, limitless: as many hands and as much knowledge as we can afford. The bottleneck has shifted: it is no longer about who works for us, but about what we understand well enough to delegate. With the right knowledge, we can choose our role freely, from writing code to leading an entire company. And knowledge grows where we direct our attention."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "I am Philipp. I am fascinated by what becomes possible when people and technology work well together. I have built software companies, brought technologies to international markets and helped shape complex IT landscapes."
-  - "Artificial intelligence now opens up a new space for me to shape things. I develop AI applications, build my own cloud platform and think about how people and AI agents can develop and run software together."
-  - "What drives me is understanding connections, discovering possibilities and turning ideas into something effective."
-sourceHash: "0b9f97be15929f9f"
+  - "With Attention Matters, I am exploring what possibilities artificial intelligence offers us and where we must deliberately set boundaries."
+  - "The ability to turn ideas directly into software, to access an almost inexhaustible reservoir of knowledge, and to expand our own abilities through AI opens up a new scope for shaping things."
+  - "But what role do we as humans play in this? Which tasks do we want to continue taking on ourselves, which abilities do we want to develop, and what responsibility can and do we not want to give up?"
+  - "Attention Matters is my space for exploring these questions, learning new things, and experiencing change first-hand. I am interested in how we can use AI to expand our possibilities without losing our self-determination."
+sourceHash: "3c1f30747d12b5d8"
 machineTranslated: true
 ---
 
 {{< section id="projects" title="Projects" projects="true" />}}
 
 {{< section id="journal" title="Journal" posts="3" >}}
-Special moments from my projects: what was difficult, what worked, and what I take away from it. “I” is me, “we” are Claude and I.
+Special moments from my projects: what was difficult, what worked, and what I take away from it. “I” is me, “we” is Claude and I.
 {{< /section >}}
