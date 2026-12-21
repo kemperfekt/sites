@@ -83,6 +83,7 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .profile-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
 .profile-head h2 { margin: 0; font: 800 1.35rem var(--font-wordmark); }
 .profile-text p { margin: 0 0 var(--space-3); font-size: 0.98rem; line-height: 1.55; color: var(--tx2); }
+.profile-text a.more-link { font-weight: 600; color: var(--tx); text-decoration: none; display: inline-block; padding: var(--space-2) 0; }
 .avatar { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--am-bridge); display: grid; place-items: center; }
 .avatar > span { width: 54px; height: 54px; border-radius: 15px; background: var(--card); display: grid; place-items: center; --mark-cutout: var(--card); }
 .avatar svg { width: 34px; color: var(--tx); }

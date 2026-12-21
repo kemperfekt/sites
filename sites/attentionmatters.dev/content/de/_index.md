@@ -15,7 +15,7 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Mit Attention Matters gehe ich der Frage nach, welche Möglichkeiten uns künstliche Intelligenz eröffnet und wo wir bewusst Grenzen setzen müssen."
+  - "Mit Attention Matters gehe ich der Frage nach, welche Möglichkeiten uns künstliche Intelligenz bietet und wo wir bewusst Grenzen setzen müssen."
   - "Die Fähigkeit, Ideen unmittelbar in Software umzusetzen, auf einen nahezu unerschöpflichen Wissensfundus zuzugreifen und die eigenen Fähigkeiten durch KI zu erweitern, eröffnet uns einen neuen Gestaltungsspielraum."
   - "Doch welche Rolle nehmen wir als Menschen darin ein? Welche Aufgaben wollen wir weiterhin selbst übernehmen, welche Fähigkeiten entwickeln und welche Verantwortung können und wollen wir nicht abgeben?"
   - "Attention Matters ist mein Raum, um diese Fragen zu erforschen, Neues zu erlernen und den Wandel selbst zu erleben. Mich interessiert, wie wir KI nutzen können, um unsere Möglichkeiten zu erweitern, ohne unsere Selbstbestimmung zu verlieren."
