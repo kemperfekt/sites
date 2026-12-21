@@ -1,0 +1,28 @@
+{{- /* fruehlux: CI/CD from GitHub, state in AWS, k3s on Hetzner, observability outside the cluster. */ -}}
+<svg viewBox="0 0 374 300" role="img" aria-label="{{ T "tabArchitecture" }}: fruehlux">
+  {{ partial "arrow.html" . }}
+  <rect class="dg-box" x="8" y="8" width="160" height="78" rx="10"/>
+  <text class="dg-t" x="20" y="30">GitHub</text>
+  <text class="dg-x" x="20" y="50">CI/CD-Pipeline</text>
+  <text class="dg-m" x="20" y="68">Checkov · Trivy · Plan</text>
+  <rect class="dg-box" x="206" y="8" width="160" height="78" rx="10"/>
+  <text class="dg-t" x="218" y="30">AWS</text>
+  <text class="dg-x" x="218" y="50">Terraform State</text>
+  <text class="dg-m" x="218" y="68">{{ T "d_oidc" }}</text>
+  <line class="dg-a" x1="168" y1="47" x2="204" y2="47" marker-end="url(#dg-ar)"/>
+  <line class="dg-a" x1="88" y1="86" x2="88" y2="120" marker-end="url(#dg-ar)"/>
+  <text class="dg-m" x="96" y="108">{{ T "d_deployAfterMerge" }}</text>
+  <rect class="dg-hl" x="8" y="122" width="250" height="110" rx="12"/>
+  <text class="dg-t" x="20" y="144">Hetzner · k3s</text>
+  <rect class="dg-sub" x="20" y="156" width="64" height="30" rx="6"/><text class="dg-c" x="52" y="175">Ingress</text>
+  <rect class="dg-sub" x="90" y="156" width="52" height="30" rx="6"/><text class="dg-c" x="116" y="175">Flux</text>
+  <rect class="dg-sub" x="148" y="156" width="98" height="30" rx="6"/><text class="dg-c" x="197" y="175">cert-manager</text>
+  <rect class="dg-box" x="20" y="194" width="226" height="28" rx="6"/><text class="dg-c dg-x" x="133" y="212">WuffChat · Websites</text>
+  <circle class="dg-person" cx="300" cy="140" r="7"/><path class="dg-person" d="M287 162a13 11 0 0 1 26 0z"/>
+  <text class="dg-c dg-x" x="300" y="180">{{ T "d_visitors" }}</text>
+  <line class="dg-a" x1="282" y1="186" x2="262" y2="194" marker-end="url(#dg-ar)"/>
+  <line class="dg-a" x1="133" y1="232" x2="133" y2="250" marker-end="url(#dg-ar)"/>
+  <rect class="dg-dark" x="8" y="252" width="358" height="40" rx="10"/>
+  <text class="dg-inv dg-b" x="20" y="276">{{ T "d_observability" }}</text>
+  <text class="dg-inv2" x="354" y="276" text-anchor="end">Metrics · Logs · Alerting</text>
+</svg>

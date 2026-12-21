@@ -1,14 +1,28 @@
-{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags. */ -}}
+{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags, and a status line that links
+       to the tab "Leistung" (status from data/outcome.json; preparing = true in params.projects). */ -}}
+{{- $out := site.Data.outcome | default dict -}}
 <div class="tiles">
   {{- range site.Params.projects }}
+  {{- $proj := . }}
   {{- $page := site.GetPage .page }}
-  <a class="tile" data-mark="{{ .mark }}"{{ with $page }} href="{{ .RelPermalink }}"{{ end }}>
-    <span class="art">{{ partial "mark.html" .mark }}</span>
-    <span class="bd">
-      <span class="tile-name">{{ with $page }}{{ .Title }}{{ else }}{{ .name }}{{ end }}<span class="chev" aria-hidden="true">›</span></span>
-      {{ with $page }}<span class="tile-text">{{ .Params.outcome }}</span>{{ end }}
-      {{ with .tags }}<span class="tags">{{ delimit . " · " }}</span>{{ end }}
-    </span>
-  </a>
+  {{- $status := (index $out .mark | default dict).status }}
+  <div class="tile" data-mark="{{ .mark }}">
+    <a class="tile-link"{{ with $page }} href="{{ .RelPermalink }}"{{ end }}>
+      <span class="art">{{ partial "mark.html" .mark }}</span>
+      <span class="bd">
+        <span class="tile-name">{{ with $page }}{{ .Title }}{{ else }}{{ .name }}{{ end }}<span class="chev" aria-hidden="true">›</span></span>
+        {{ with $page }}<span class="tile-text">{{ .Params.outcome }}</span>{{ end }}
+        {{ with .tags }}<span class="tags">{{ delimit . " · " }}</span>{{ end }}
+      </span>
+    </a>
+    {{- with $page }}
+    <a class="tile-state" href="{{ .RelPermalink }}#performance">
+      {{- if $status }}<span><i class="dot {{ $status }}" aria-hidden="true"></i>{{ T (printf "status_%s" $status) }}</span>
+      {{- else if $proj.preparing }}<span><i class="dot prep" aria-hidden="true"></i>{{ T "status_preparing" }}</span>
+      {{- else }}<span></span>{{ end }}
+      <span class="more">{{ T "tabPerformance" }} ›</span>
+    </a>
+    {{- end }}
+  </div>
   {{- end }}
 </div>

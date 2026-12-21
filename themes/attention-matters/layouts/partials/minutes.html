@@ -1,0 +1,2 @@
+{{- /* Minutes as "95 min", from two hours on as hours ("3,5 h"). */ -}}
+{{- if lt . 120 }}{{ . }} min{{ else }}{{ lang.FormatNumber 1 (div (float .) 60) }} h{{ end -}}

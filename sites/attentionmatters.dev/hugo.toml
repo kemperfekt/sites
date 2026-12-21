@@ -129,6 +129,8 @@ name = "halokline"
 tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
 page = "/halokline"
+# No running experiment yet: the tile shows "In Vorbereitung".
+preparing = true
 
 [[params.projects]]
 name = "WuffChat"

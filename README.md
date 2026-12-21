@@ -20,7 +20,12 @@ nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `
 
 The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents and pull requests: write on this repository only).
 
-A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`. It lists all journal posts of its project.
+A project page is a content file with `layout: "project-page"` and the front matter `mark`, `project`, `outcome`, `repo`, `story` and, optionally, `cta`, `architecture` and `performance`. It has four tabs on one page, switched by CSS `:target` without a script: *Überblick* (repository, stack, story), *Leistung* (`#performance`), *Architektur* (`#architecture`) and *Journal* (all posts of the project). Without an anchor the overview shows.
+
+- **Leistung** shows the project's status and figures from `data/outcome.json` (see *Outcome figures*; the figures of a project are laid out in `partials/figures/<mark>.html`), its hypotheses (`performance.hypotheses`, until then a placeholder) and its quality goals with their standard (`performance.quality`: `label`, `norm`, `text`), plus an optional `performance.source` line and `performance.note` for a project without figures.
+- **Architektur** shows six fixed facts (`architecture.facts`: `type`, `runtime`, `tech`, `model`, `gdpr`, `cost`), a diagram (`partials/diagrams/<mark>.html`, labels in `i18n/`) and at most three decisions and three security points (`architecture.decisions`, `architecture.security`: `label`, optional `adr` and `url`). Only what the project's public repository already states goes here; no hosts, ports or configuration. A project without them shows `architecture.note`.
+
+The project tiles on the home page and on the projects page show the status from `data/outcome.json` (`preparing = true` in `params.projects` shows "In Vorbereitung") and link to the tab *Leistung*.
 
 ## Writing
 
@@ -57,7 +62,7 @@ A site on its own domain (a folder under `sites/`, a line in the map in `deploy/
 
 ## Outcome figures
 
-The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days, fruehlux's time from change to live with its DORA level, WuffChat's answer quality from its weekly evaluation with three checks (stays in role, no risky advice, AI notice on the chat page), plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The pages do not show the figures yet.
+The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days, fruehlux's time from change to live with its DORA level, WuffChat's answer quality from its weekly evaluation with three checks (stays in role, no risky advice, AI notice on the chat page), plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The project pages show the figures in the tab *Leistung*, the tiles show the status.
 
 ## Checks
 

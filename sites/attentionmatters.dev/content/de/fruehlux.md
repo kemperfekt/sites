@@ -19,4 +19,26 @@ repo:
   url: "https://github.com/kemperfekt/fruehlux"
   name: "kemperfekt/fruehlux"
   stack: ["Kubernetes (k3s)", "Terraform", "Flux", "Hetzner Cloud"]
+architecture:
+  facts:
+    type: "Cloud-Plattform"
+    runtime: "1 VM, Hetzner Cloud (EU)"
+    tech: "Kubernetes (k3s) · IaC · GitOps"
+    model: "–"
+    gdpr: "Log-Retention 14 Tage"
+    cost: "≈ 17 € / Monat"
+  decisions:
+    - { label: "Single-Node-Kubernetes statt Managed Service", adr: "ADR-0009", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0009-k3s-on-hetzner-cloud.md" }
+    - { label: "GitOps, Secrets mit SOPS", adr: "ADR-0017", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0017-gitops-with-flux-and-sops.md" }
+    - { label: "Observability out-of-cluster", adr: "ADR-0034", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0034-metrics-stack-on-synology.md" }
+  security:
+    - { label: "Threat Model öffentlich", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Security Scans in der CI", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/quality.md" }
+    - { label: "Kurzlebige Credentials (OIDC)", adr: "ADR-0014", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md" }
+performance:
+  quality:
+    - { label: "Zuverlässigkeit", norm: "ISO/IEC 25010", text: "Ziel: Ausfall in ≤ 15 min gemeldet" }
+    - { label: "Sicherheit", norm: "ISO/IEC 25010", text: "Ziel: 0 kritische Scan-Findings je Änderung" }
+    - { label: "Flexibilität", norm: "ISO/IEC 25010", text: "Ziel: Neuaufbau aus Code, ohne Handarbeit" }
+  source: "Benchmark: DORA State of DevOps Report 2024. Messung: Blackbox-Probes von außen, täglicher Export."
 ---
