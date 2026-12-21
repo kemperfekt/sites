@@ -1,0 +1,25 @@
+{
+  "fruehlux": {
+    "availability_30d_percent": {
+      "measured_since": "2026-12-20",
+      "overall": 100.0,
+      "sites": {
+        "https://app.wuffchat.de/healthz": 100.0,
+        "https://attentionmatters.dev/": 100.0,
+        "https://wuffchat.de/": 100.0
+      }
+    },
+    "lead_time": {
+      "average_30d_minutes": 81,
+      "deployments_30d": 29,
+      "dora_level": "elite",
+      "dora_source": "DORA State of DevOps report 2024",
+      "last_minutes": 95
+    },
+    "status": "up"
+  },
+  "updated": "2026-12-21",
+  "wuffchat": {
+    "status": "up"
+  }
+}
