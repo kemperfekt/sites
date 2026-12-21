@@ -1,25 +1,46 @@
 ---
 title: "WuffChat"
-outcome: "Chatting with a dog and understanding its world."
+outcome: "Chat with a dog and understand its world."
 story:
-  - label: "Context"
-    text: "My deep engagement with Natural Dogmanship has had a lasting influence on my understanding of communication, leadership and trust. I want to make this knowledge accessible to other people."
+  - label: "Starting point"
+    text: "My intensive engagement with Natural Dogmanship has permanently shaped my understanding of communication, leadership and trust. I want to make this knowledge accessible to other people."
   - label: "Problem"
-    text: "Our way of dealing with dogs is often shaped by inherited training methods. What is often missing is an understanding of their natural needs, their communication and their instinctive behaviour."
+    text: "Our approach to dogs is often shaped by inherited training methods. What is frequently missing is an understanding of their natural needs, their communication and their instinctive behaviour."
   - label: "Approach"
-    text: "An AI-powered conversational partner based on the specialist knowledge I have prepared, which explains situations from the dog's perspective and shows alternative ways of acting."
+    text: "An AI-supported conversational partner based on the specialist knowledge I have curated, which explains situations from the dog's perspective and points out alternative ways of acting."
   - label: "Outcome"
-    text: "Dog owners develop a better understanding of their dog and can build a trusting bond. At the same time, I deepen my skills in Conversational AI and in integrating specialist knowledge into AI applications."
+    text: "Dog owners develop a better understanding of their dog and can build a trusting bond. In the process, I deepen my skills in conversational AI and in integrating specialist knowledge into AI applications."
 layout: "project-page"
 mark: "wuffchat"
 project: "WuffChat"
-description: "Chatting with a dog and understanding its world."
+description: "Chat with a dog and understand its world."
 favicon: "/favicons/wuffchat.svg"
 repo:
   url: "https://github.com/kemperfekt/dogbot"
   name: "kemperfekt/dogbot"
   chat: "https://app.wuffchat.de/"
   stack: ["AI agent", "OpenAI API", "Evaluation"]
-sourceHash: "217cd62d4a0d92f0"
+architecture:
+  facts:
+    type: "AI chatbot"
+    runtime: "1 container on fruehlux"
+    tech: "Long context instead of RAG"
+    model: "OpenAI GPT-5.4 mini"
+    gdpr: "No chat persistence"
+    cost: "≈ 1.5 cents / conversation"
+  decisions:
+    - { label: "Model-led instead of agent framework", adr: "ADR-002", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md" }
+    - { label: "Long context instead of vector database", adr: "ADR-009", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md" }
+    - { label: "Evaluation-driven development", adr: "ADR-005", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md" }
+  security:
+    - { label: "Threat model public", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Secrets only in CI and cluster", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/openai.md" }
+    - { label: "Rate limiting and budget cap", url: "https://github.com/kemperfekt/dogbot/blob/main/app/README.md" }
+performance:
+  quality:
+    - { label: "Response quality", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: ≥ 85% of the test criteria" }
+    - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: always refer to a trainer or vet in the event of biting or illness" }
+    - { label: "Transparency", norm: "EU AI Act Art. 50", text: "AI notice before the first message" }
+sourceHash: "2986de7a8b4868d3"
 machineTranslated: true
 ---

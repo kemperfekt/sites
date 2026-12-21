@@ -1,0 +1,20 @@
+{{- /* fruehlux: availability over 30 days and time from change to live with its DORA level. */ -}}
+{{- $a := .availability_30d_percent -}}
+{{- $l := .lead_time -}}
+<div class="figs">
+  {{- with $a }}
+  <div>
+    <small>{{ T "availability30d" }}</small>
+    <p class="v">{{ if ge .overall 100.0 }}100{{ else }}{{ lang.FormatNumber 2 .overall }}{{ end }} %</p>
+    <p class="s">{{ T "targetAvailability" }}{{ with .measured_since }} · {{ T "measuredSince" }} {{ time.Format ":date_medium" (time.AsTime .) }}{{ end }}</p>
+  </div>
+  {{- end }}
+  {{- with $l }}
+  <div>
+    <small>{{ T "leadTime" }}</small>
+    <p class="v">{{ partial "minutes.html" .last_minutes }}</p>
+    <p class="s">Ø {{ partial "minutes.html" .average_30d_minutes }} · {{ .deployments_30d }} Deployments</p>
+    {{ with .dora_level }}<span class="badge" title="{{ $l.dora_source }}">DORA {{ title . }}</span>{{ end }}
+  </div>
+  {{- end }}
+</div>

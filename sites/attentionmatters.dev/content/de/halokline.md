@@ -19,4 +19,8 @@ repo:
   url: "https://github.com/kemperfekt/halokline"
   name: "kemperfekt/halokline"
   stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
+architecture:
+  note: "Erstes Experiment in Vorbereitung."
+performance:
+  note: "Die Kennzahlen folgen mit dem ersten Experiment."
 ---

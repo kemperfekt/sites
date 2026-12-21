@@ -1,0 +1,71 @@
+name: Outcome figures
+
+# Daily export of the public outcome figures (ADR-0034 in kemperfekt/fruehlux).
+# The job joins the tailnet as an ephemeral node under tag:metrics, which
+# reaches only Prometheus and the Pushgateway on the owner's NAS, reads an
+# allowlist of series (tools/outcome_export.py) and opens a pull request with
+# sites/attentionmatters.dev/data/outcome.json that merges automatically once
+# the checks are green. The trust credential accepts only the main branch, so
+# no Tailscale secret is stored. Branch, pull request and auto-merge use
+# SITES_PUSH_TOKEN (fine-grained, contents and pull requests: write on this
+# repository only), because the workflow's own token would not start the
+# checks. Deviation from the baseline "checkouts do not persist credentials"
+# (factory.md in fruehlux): this checkout keeps the token, because the job pushes.
+
+on:
+  schedule:
+    - cron: "47 5 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  id-token: write
+
+concurrency:
+  group: outcome
+
+jobs:
+  export:
+    name: Export outcome figures
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          token: ${{ secrets.SITES_PUSH_TOKEN }}
+
+      - name: Join the tailnet
+        uses: tailscale/github-action@064b10558093f38325e838ddea35486bdc6b1d5c # v4.4.0
+        with:
+          oauth-client-id: ${{ vars.TAILSCALE_METRICS_CLIENT_ID }}
+          audience: api.tailscale.com/${{ vars.TAILSCALE_METRICS_CLIENT_ID }}
+          tags: tag:metrics
+
+      - name: Read the figures
+        env:
+          PROMETHEUS_URL: http://${{ vars.NAS_TAILNET_ADDRESS }}:9090
+        run: python3 tools/outcome_export.py
+
+      - name: Open the pull request
+        env:
+          GH_TOKEN: ${{ secrets.SITES_PUSH_TOKEN }}
+        run: |
+          if [ -z "$(git status --porcelain)" ]; then
+            echo "Figures unchanged."
+            exit 0
+          fi
+          branch="bot/outcome-$(date -u +%Y%m%d)"
+          git config user.name kemperfekt
+          git config user.email 206081446+kemperfekt@users.noreply.github.com
+          git switch -c "$branch"
+          git add sites/attentionmatters.dev/data/outcome.json
+          git commit -m "chore: update outcome figures"
+          git push --force origin "$branch"
+          # Only an open pull request counts; a merged one of an earlier run that day
+          # keeps its branch name, and the new figures need a new pull request.
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
+            gh pr create --base main --head "$branch" --title "chore: update outcome figures" \
+              --body "Daily outcome figures from Prometheus on the NAS (workflow *Outcome figures*, ADR-0034 in kemperfekt/fruehlux). Numbers only. Merges automatically once the checks are green."
+          fi
+          gh pr merge "$branch" --auto --squash

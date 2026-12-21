@@ -1,0 +1,30 @@
+{{- /* Tab "Leistung": status and figures from data/outcome.json (daily export, see README), hypotheses,
+       quality goals with their standard. Figures of a project come from partials/figures/<mark>.html. */ -}}
+{{- $out := site.Data.outcome -}}
+{{- $d := index ($out | default dict) .Params.mark -}}
+{{- $p := .Params.performance | default dict -}}
+<div class="sheet">
+  {{- with $d }}{{ with .status }}
+  <p class="state-row">
+    <span><i class="dot {{ . }}" aria-hidden="true"></i><b>{{ T (printf "status_%s" .) }}</b></span>
+    {{ with $out.updated }}<span class="muted">{{ T "asOf" }} {{ time.Format ":date_medium" (time.AsTime .) }}</span>{{ end }}
+  </p>
+  {{- end }}{{ end }}
+  {{- $fig := printf "figures/%s.html" .Params.mark -}}
+  {{- if and $d (templates.Exists (printf "partials/%s" $fig)) }}
+  {{ partial $fig $d }}
+  {{- else }}
+  <p class="soon">{{ $p.note | default (T "figuresSoon") }}</p>
+  {{- end }}
+  <h3>{{ T "hypotheses" }}</h3>
+  {{- with $p.hypotheses }}
+  <ul class="rows">{{ range . }}<li><b>{{ .label }}</b><span>{{ .text }}</span></li>{{ end }}</ul>
+  {{- else }}
+  <p class="soon">{{ T "hypothesesSoon" }}</p>
+  {{- end }}
+  {{- with $p.quality }}
+  <h3>{{ T "qualityGoals" }}</h3>
+  <ul class="rows">{{ range . }}<li><b>{{ .label }}{{ with .norm }}<small>{{ . }}</small>{{ end }}</b><span>{{ .text }}</span></li>{{ end }}</ul>
+  {{- end }}
+</div>
+{{- with $p.source }}<p class="source">{{ . }}</p>{{ end }}

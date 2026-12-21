@@ -1,0 +1,1 @@
+{{- if .url }}<a class="chip" href="{{ .url }}">{{ .label }}{{ with .adr }}<i>{{ . }}</i>{{ end }}</a>{{ else }}<span class="chip">{{ .label }}{{ with .adr }}<i>{{ . }}</i>{{ end }}</span>{{ end -}}

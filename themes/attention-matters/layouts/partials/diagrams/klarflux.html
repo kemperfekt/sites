@@ -1,0 +1,28 @@
+{{- /* klarflux: alerts exported inside Google Workspace, daily run on GitHub Actions, sheet, human in the loop. */ -}}
+<svg viewBox="0 0 374 360" role="img" aria-label="{{ T "tabArchitecture" }}: klarflux">
+  {{ partial "arrow.html" . }}
+  <rect class="dg-box" x="8" y="8" width="358" height="66" rx="10"/>
+  <text class="dg-t" x="20" y="28">Google Workspace</text>
+  <text class="dg-x" x="20" y="48">{{ T "d_alerts" }}</text>
+  <text class="dg-m" x="20" y="64">{{ T "d_buffer" }}</text>
+  <line class="dg-a" x1="120" y1="74" x2="120" y2="98" marker-end="url(#dg-ar)"/>
+  <text class="dg-m" x="128" y="91">Workload Identity Federation</text>
+  <rect class="dg-hl" x="8" y="102" width="358" height="104" rx="12"/>
+  <text class="dg-t" x="20" y="124">GitHub Actions</text>
+  <rect class="dg-sub" x="20" y="134" width="106" height="28" rx="6"/><text class="dg-c" x="73" y="152">Ingestion</text>
+  <rect class="dg-sub" x="134" y="134" width="106" height="28" rx="6"/><text class="dg-c" x="187" y="152">{{ T "d_dedup" }}</text>
+  <rect class="dg-sub" x="248" y="134" width="106" height="28" rx="6"/><text class="dg-c" x="301" y="152">Rules Engine</text>
+  <rect class="dg-dark" x="20" y="170" width="334" height="28" rx="6"/><text class="dg-inv dg-c" x="187" y="188">{{ T "d_roleFit" }}</text>
+  <line class="dg-a" x1="120" y1="206" x2="120" y2="230" marker-end="url(#dg-ar)"/>
+  <rect class="dg-box" x="8" y="234" width="170" height="50" rx="10"/>
+  <text class="dg-b" x="20" y="254">Google Sheet</text>
+  <text class="dg-x dg-s" x="20" y="272">Ranking, Shortlist</text>
+  <rect class="dg-box" x="210" y="234" width="156" height="50" rx="10"/>
+  <text class="dg-b" x="222" y="254">Human-in-the-Loop</text>
+  <text class="dg-x dg-s" x="222" y="272">{{ T "d_decide" }}</text>
+  <line class="dg-a" x1="180" y1="252" x2="208" y2="252" marker-end="url(#dg-ar)"/>
+  <line class="dg-a" x1="208" y1="268" x2="180" y2="268" marker-end="url(#dg-ar)"/>
+  <rect class="dg-box" x="8" y="300" width="358" height="54" rx="10"/>
+  <text class="dg-t" x="20" y="320">Eval-Gate</text>
+  <text class="dg-x dg-s" x="20" y="340">{{ T "d_baseline" }}</text>
+</svg>

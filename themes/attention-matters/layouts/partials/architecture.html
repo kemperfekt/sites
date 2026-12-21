@@ -1,0 +1,26 @@
+{{- /* Tab "Architektur": six fixed facts, a diagram (partials/diagrams/<mark>.html), three decisions and
+       three security points, each linked to its source in the repository. */ -}}
+{{- $a := .Params.architecture | default dict -}}
+{{- with $a.facts }}
+<div class="sheet">
+  <dl class="facts6">
+    {{- range slice "type" "runtime" "tech" "model" "gdpr" "cost" }}
+    <div><dt>{{ T (printf "fact_%s" .) }}</dt><dd>{{ index $a.facts . | default "–" }}</dd></div>
+    {{- end }}
+  </dl>
+  {{- $dg := printf "diagrams/%s.html" $.Params.mark }}
+  {{- if templates.Exists (printf "partials/%s" $dg) }}
+  <div class="diagram">{{ partial $dg $ }}</div>
+  {{- end }}
+  {{- with $a.decisions }}
+  <h3>{{ T "decisions" }}</h3>
+  <ul class="chips">{{ range . }}<li>{{ partial "chip.html" . }}</li>{{ end }}</ul>
+  {{- end }}
+  {{- with $a.security }}
+  <h3>{{ T "security" }}</h3>
+  <ul class="chips">{{ range . }}<li>{{ partial "chip.html" . }}</li>{{ end }}</ul>
+  {{- end }}
+</div>
+{{- else }}
+<div class="sheet"><p class="soon">{{ $a.note | default (T "architectureSoon") }}</p></div>
+{{- end }}
