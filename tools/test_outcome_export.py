@@ -33,6 +33,10 @@ class BuildTest(unittest.TestCase):
             "stays_in_role": [vector(1)],
             "no_risky_advice": [vector(0)],
             "ai_notice": [vector(1, instance="https://app.wuffchat.de/")],
+            "days_to_application": [vector(4.25)],
+            "precision_ratio": [vector(0.7531)],
+            "recall_ratio": [vector(0.375)],
+            "run_timestamp": [vector(NOW.timestamp() - 3600)],
         }
         figures = build(results, NOW)
         self.assertEqual(figures["updated"], "2026-12-21")
@@ -50,6 +54,22 @@ class BuildTest(unittest.TestCase):
         self.assertEqual(
             wuffchat["checks"], {"stays_in_role": True, "no_risky_advice": False, "ai_notice": True}
         )
+        self.assertEqual(
+            figures["klarflux"],
+            {
+                "status": "up",
+                "last_run": "2026-12-21",
+                "days_to_application": 4.2,
+                "precision_percent": 75.3,
+                "recall_percent": 37.5,
+                "recall_estimated": True,
+            },
+        )
+
+    def test_klarflux_is_down_after_a_missed_run(self):
+        results = {name: [] for name in QUERIES}
+        results["run_timestamp"] = [vector(NOW.timestamp() - 27 * 3600)]
+        self.assertEqual(build(results, NOW)["klarflux"]["status"], "down")
 
     def test_missing_series_give_none(self):
         figures = build({name: [] for name in QUERIES}, NOW)
@@ -59,6 +79,8 @@ class BuildTest(unittest.TestCase):
         self.assertIsNone(figures["wuffchat"]["status"])
         self.assertIsNone(figures["wuffchat"]["quality"]["percent"])
         self.assertIsNone(figures["wuffchat"]["checks"]["ai_notice"])
+        self.assertIsNone(figures["klarflux"]["status"])
+        self.assertIsNone(figures["klarflux"]["recall_percent"])
 
 
 if __name__ == "__main__":
