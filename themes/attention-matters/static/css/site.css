@@ -86,6 +86,9 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .profile-text a.more-link { font-weight: 600; color: var(--tx); text-decoration: none; display: inline-block; padding: var(--space-2) 0; }
 .avatar { flex: none; width: 60px; height: 60px; border-radius: 18px; background: var(--am-bridge); display: grid; place-items: center; }
 .avatar > span { width: 54px; height: 54px; border-radius: 15px; background: var(--card); display: grid; place-items: center; --mark-cutout: var(--card); }
+.avatar.photo { padding: 3px; }
+.avatar.photo img { width: 100%; height: 100%; object-fit: cover; border-radius: 15px; display: block; }
+.me-head .avatar.photo img { border-radius: 25px; }
 .avatar svg { width: 34px; color: var(--tx); }
 
 /* Contact actions */
@@ -332,6 +335,7 @@ footer a { color: var(--tx2); }
   .me-head .avatar { width: 72px; height: 72px; border-radius: 21px; }
   .me-head .avatar > span { width: 64px; height: 64px; border-radius: 18px; }
   .me-head .avatar svg { width: 42px; }
+  .me-head .avatar.photo img { border-radius: 18px; }
   .side { order: -1; }
   .card { padding: var(--space-4); }
   footer { flex-direction: column; gap: var(--space-2); margin-top: var(--space-12); }
