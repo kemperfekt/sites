@@ -62,7 +62,9 @@ jobs:
           git add sites/attentionmatters.dev/data/outcome.json
           git commit -m "chore: update outcome figures"
           git push --force origin "$branch"
-          if ! gh pr view "$branch" --json number >/dev/null 2>&1; then
+          # Only an open pull request counts; a merged one of an earlier run that day
+          # keeps its branch name, and the new figures need a new pull request.
+          if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$branch" --title "chore: update outcome figures" \
               --body "Daily outcome figures from Prometheus on the NAS (workflow *Outcome figures*, ADR-0034 in kemperfekt/fruehlux). Numbers only. Merges automatically once the checks are green."
           fi
