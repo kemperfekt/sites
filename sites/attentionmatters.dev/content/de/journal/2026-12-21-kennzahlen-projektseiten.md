@@ -27,6 +27,6 @@ Wichtig war uns auch, wie die Zahlen auf die Website kommen. Ein Workflow liest 
 
 Jede Projektseite hat jetzt die Tabs *Leistung* und *Architektur*. Unter *Leistung* stehen Status, Kennzahlen und Qualitätsziele, unter *Architektur* die Bausteine, die wichtigsten Entscheidungen und Sicherheitsmaßnahmen, jeweils verlinkt auf ihre {{< g "adr" >}}ADRs{{< /g >}}. Für fruehlux ergab der erste Lauf gegen die echte Historie 27 Deployments in 30 Tagen, im Schnitt rund 79 Minuten von der Änderung bis live: nach DORA die Stufe Elite.
 
-An einer Stelle hinkt das Bild vom Armaturenbrett: Der Tacho zeigt den Moment, unsere Zahlen kommen einmal am Tag. Für eine Projektseite reicht das, denn wer sie liest, will den Trend sehen und nicht die letzte Sekunde.
+Unsere Zahlen kommen einmal am Tag. Für eine Projektseite reicht das, denn wer sie liest, will den Trend sehen und nicht die letzte Sekunde.
 
 Was ich daraus mitnehme: Öffentliche Kennzahlen sind Outcome-KPIs mit Ziel und Benchmark, etwa DORA-Stufen, und nicht alles, was das Monitoring hergibt. Ein täglicher statischer Export mit einer Allowlist von Werten zeigt sie, ohne das Monitoring von außen erreichbar zu machen.

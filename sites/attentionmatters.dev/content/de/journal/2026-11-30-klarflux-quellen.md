@@ -22,6 +22,4 @@ Daraus folgte eine Regel ([ADR-0019](https://github.com/kemperfekt/klarflux/blob
 
 Ein neuer Arbeitgeber ist seitdem nur eine Zeile im Sheet, weil es den Code einmal pro Quellentyp gibt und nicht pro Quelle. Offen ist dagegen recht hartnäckig der Ort: Mal steht dort „Remote“, mal „Berlin (Vor Ort)“, mal nur ein Land oder gleich fünf Städte, und was davon Präsenz im Büro bedeutet, beschäftigt uns bis heute.
 
-An einer Stelle hinkt das Bild von den Zeugen: Sie widersprechen sich oft, die Quellen einer Stelle ergänzen sich dagegen meistens. Deshalb führt klarflux sie zusammen, statt sich für eine zu entscheiden.
-
 **Was ich daraus mitnehme:** Die Qualität einer KI-Bewertung hängt an der schwächsten Datenquelle, nicht am Modell. Offizielle ATS-APIs und strukturierte Daten nach schema.org (JobPosting) sind verlässlicher als Scraping, und ein Adapter pro Quellentyp hält die Datenintegration klein.

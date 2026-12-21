@@ -24,6 +24,4 @@ Als Eingang nutzen wir Traefik, das bei k3s ohnehin mitläuft, weil ingress-ngin
 
 Am selben Abend lief attentionmatters.dev mit gültigem Zertifikat, und wuffchat.de stand hinter dem Login. Eine neue Website ist seitdem ein Ordner im Repository und ein DNS-Eintrag, und ein Plattformvertrag beschreibt, was die Plattform liefert und was jede Anwendung mitbringen muss. Die Verwaltung des Clusters bleibt geschlossen.
 
-An einer Stelle hinkt das Bild von der Haustür: Eine Tür ist offen oder zu. Hier entscheidet der Eingang für jede Domain einzeln, wer hineindarf, und die Verwaltung des Clusters hat gar keine Tür nach außen.
-
 **Was ich daraus mitnehme:** Ein Terraform-Plan zeigt, was sich ändert, aber nicht immer, was der Provider dafür tut. Bei zustandsbehafteten Ressourcen gehört ein Blick in den Provider-Code und eine harte Merge-Regel dazu. Für Ingress auf einem kleinen Cluster reichen Traefik, cert-manager mit Staging-Zertifikaten und oauth2-proxy als Zugangsschutz.

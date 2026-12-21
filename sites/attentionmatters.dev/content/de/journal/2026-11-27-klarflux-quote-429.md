@@ -24,6 +24,4 @@ Am selben Tag haben wir deshalb auf die Anthropic-API umgestellt, mit Prepaid-Gu
 
 Seit dem 27. November bewertet ein Sprachmodell jede neue Stelle und schätzt ein, ob die Rolle grob zu mir passt. Welcher Anbieter das übernimmt, ist eine Einstellung und kein Code mehr, und der Adapter für Vertex AI bleibt im Repository, falls die Quote irgendwann doch kommt.
 
-An einer Stelle hinkt das Bild: Beim Hausbau wechselt man den Netzbetreiber nicht an einem Nachmittag. Bei einem Sprachmodell ging das, weil der Zugang zum Anbieter hinter einer Schnittstelle im Code lag.
-
 **Was ich daraus mitnehme:** Quoten und Freischaltungen bei Cloud-Anbietern gehören in die Architekturentscheidung, nicht erst in den ersten Test. Ein Provider-Adapter hinter einer Konfiguration macht den Wechsel des LLM-Anbieters billig. Und ein {{< g "adr" >}}ADR{{< /g >}} darf schon nach einem Tag durch einen neuen abgelöst werden, solange beide mit Begründung stehen bleiben.

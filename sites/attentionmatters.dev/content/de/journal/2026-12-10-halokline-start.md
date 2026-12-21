@@ -24,6 +24,4 @@ Anders als in den anderen Projekten wird hier nichts automatisch gemergt. Gearbe
 
 Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, die übernommene Qualitätsbasis mit ihren Abweichungen und eine Forschungsagenda. Die eigentliche Forschungsfrage ist noch offen, und das ist Absicht: Sie soll gewählt werden, statt sich aus dem ersten verfügbaren Modell zu ergeben. Der erste Sprint legt die Frage fest, misst eine lokale Baseline mit einer per {{< g "adr" >}}ADR{{< /g >}} gewählten Laufzeitumgebung und richtet erste Prüfungen in der CI ein.
 
-An einer Stelle hinkt das Bild: Im Sport gelten die Regeln für Jahre. Bei halokline dürfen sie sich per ADR ändern, nur nicht während eines laufenden Experiments.
-
 **Was ich daraus mitnehme:** Experimente mit Sprachmodellen brauchen vor dem ersten Lauf eine Definition of Ready mit Forschungsfrage und Evaluationsmethode, sonst bestimmt das Modell die Frage. Reproduzierbarkeit (Modellversion, Konfiguration, Datenherkunft) und dokumentierte Fehlschläge sind die Basis jeder belastbaren Aussage, und Teach-back trennt Fertigstellen von Verstehen.

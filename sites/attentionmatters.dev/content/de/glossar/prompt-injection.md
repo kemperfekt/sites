@@ -10,4 +10,4 @@ Das ähnelt einem gefälschten Hausmitteilungszettel im Treppenhaus. Wer nicht p
 
 Eine einzelne Maßnahme reicht nicht. Bewährt haben sich klare Begrenzer zwischen Anweisung und fremdem Text, eine zentrale Regel, fremden Text nur als Daten zu behandeln, die Prüfung der Ausgabe im Code und möglichst wenige Rechte für das Modell.
 
-An einer Stelle hinkt das Bild: Einen gefälschten Zettel erkennt man oft an der Handschrift. Einem Sprachmodell sieht man nicht an, ob es einer eingeschleusten Anweisung gefolgt ist, deshalb prüft der Code das Ergebnis.
+Ob ein Sprachmodell einer eingeschleusten Anweisung gefolgt ist, sieht man ihm nicht an, deshalb prüft der Code das Ergebnis.

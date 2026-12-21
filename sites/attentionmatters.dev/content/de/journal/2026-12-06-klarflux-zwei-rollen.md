@@ -22,6 +22,6 @@ Die erste Rolle erstellt die Unterlagen nur aus diesem Briefing. Die zweite prü
 
 Ich bekomme die Entwürfe erst zu sehen, wenn beide Rollen fertig sind, und lese sie dann selbst noch einmal genau, bevor irgendetwas rausgeht. Streng genommen sind es mit meinen also drei Paar Augen. Ob die Nacharbeit dadurch wirklich sinkt, ist noch eine Hypothese, deshalb messe ich sie nach jeder Bewerbung.
 
-An einer Stelle hinkt das Bild: Zwei Paar Augen gehören meist zwei Menschen. Hier ist es dasselbe Modell in zwei Rollen, unabhängig ist die Prüfung also nur so weit, wie der Kontext getrennt ist.
+Beide Rollen übernimmt dasselbe Modell, unabhängig ist die Prüfung also nur so weit, wie der Kontext getrennt ist.
 
 **Was ich daraus mitnehme:** Ein Generator-Critic-Muster mit getrenntem Kontext für Erstellung und Review findet mehr als ein einzelner Prompt mit immer mehr Regeln. Ein kurzes Briefing mit wenigen Kernanforderungen ist dabei der eigentliche Hebel, weil beide Rollen am selben Maßstab arbeiten. Der Mensch bleibt die letzte Prüfung (Human in the Loop).

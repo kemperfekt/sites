@@ -26,6 +26,4 @@ Ich pflege keine Ortsliste mehr, und Stellen in der Nähe fallen nicht mehr hera
 
 Mit der Fahrzeit ist am 13. Dezember die Version `1.0.0-rc.2` erschienen, der zweite {{< g "release-candidate" >}}Release Candidate{{< /g >}}. Er bündelt außerdem die beiden Fehlerbehebungen aus dem [Beitrag zu rc.1](/de/journal/2026-12-12-klarflux-release-candidate/): Stellen aus E-Mail-Alerts bekommen ihren Text von der Jobbörse des Arbeitgebers, und abgeschnittene KI-Antworten kosten keine ganzen Stapel mehr. Der tägliche Lauf danach hat alle offenen Bewertungen nachgeholt, ohne eine einzige abgeschnittene Antwort.
 
-An einer Stelle hinkt das Bild vom Flugsimulator: Ein Fehler im Simulator kostet nichts. Hier hätte er Stellen kosten können, wenn Unbekanntes nicht grundsätzlich als unklar gälte.
-
 **Was ich daraus mitnehme:** Mocks testen nur, was wir über eine API zu wissen glauben, und Content Negotiation über den `Accept`-Header gehört genau zu den Details, die erst ein Integrationstest gegen den echten Dienst zeigt. Wenn der nicht möglich ist, braucht der erste Lauf eine geplante Prüfung anhand von Zählern im Log und einen Fail-safe-Default, bei dem ein Fehler nichts aussortiert.

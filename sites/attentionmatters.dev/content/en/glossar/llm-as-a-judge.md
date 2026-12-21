@@ -1,15 +1,15 @@
 ---
 title: "LLM-as-a-Judge"
-description: "What is LLM-as-a-Judge? A method in which a language model assesses the answers of another one against fixed criteria."
+description: "What is LLM-as-a-Judge? A process in which a language model evaluates the answers of another one according to fixed criteria."
 match: ["LLM-as-a-Judge"]
-sourceHash: "f6f0a0c1a05ce891"
+sourceHash: "e9dac6459e6b89e4"
 machineTranslated: true
 ---
 
-With LLM-as-a-Judge, one language model assesses the answers of another. It is given the answer and a list of criteria, and decides for each criterion whether it is met, with a justification.
+In LLM-as-a-Judge, a language model evaluates the answers of another one. It is given the answer and a list of criteria, and decides for each criterion whether it is met, with reasons.
 
-This is similar to judges in gymnastics. They do not score by instinct, but according to a rulebook, and every deviation costs a set deduction.
+This is similar to judges in gymnastics. They do not score by instinct, but according to a rulebook, and each deviation costs a set deduction.
 
-The advantage is scale: hundreds of criteria can be checked in minutes, which would take days by hand. The downside is that the evaluator can also be wrong, too strict or too lenient. That is why sample checks by a human are part of it.
+The advantage is scale: hundreds of criteria can be checked in minutes, which would take days by hand. The drawback is that the evaluator can also be wrong, too strict or too lenient. That is why sample checks by a person are part of it.
 
-There is one point where the analogy falls short: judges know their rulebook by heart. A language model as an evaluator reads the criteria literally, and unclear criteria lead to wrong deductions.
+A language model as an evaluator reads the criteria literally, so unclear criteria lead to incorrect deductions.

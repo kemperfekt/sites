@@ -24,6 +24,4 @@ ADR-0008 schneidet ein kleines, öffentliches MVP zu: CI mit Sicherheitsprüfung
 
 Aus einer Vision ohne Ende wurde eine Hütte in Reichweite: ein MVP mit sechs prüfbaren Punkten und einem Termin, dem Jahreswechsel. Der Rest ist nicht gestrichen, er steht auf der Roadmap unter „später“. Im Nachhinein war die Korrektur in ADR-0011 fast der wichtigste Fund: Dokumentation und Wirklichkeit waren still auseinandergelaufen.
 
-An einer Stelle hinkt das Bild: Am Berg bleibt der Gipfel derselbe. Bei fruehlux darf sich das Ziel unterwegs ändern, und deshalb steht der Rest bewusst offen unter „später“.
-
 **Was ich daraus mitnehme:** Ein MVP mit wenigen prüfbaren Kriterien schlägt eine Roadmap über viele Epics, weil es sich abschließen lässt. Bei der Wahl der Plattform entscheidet Einfachheit (k3s auf einem Server statt Managed Kubernetes) mehr als Größe, und ADRs müssen gegen den gebauten Zustand geprüft werden, nicht nur geschrieben.

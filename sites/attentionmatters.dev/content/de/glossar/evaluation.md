@@ -10,4 +10,4 @@ Das ist wie eine Weinprobe mit Bewertungsbogen. Wer nur einmal nippt, hat einen 
 
 Man unterscheidet die Offline-Evaluation auf einem {{< g "testset" >}}Testset{{< /g >}}, die vor jeder Änderung als {{< g "quality-gate" >}}Quality Gate{{< /g >}} läuft, und die Feld-Evaluation auf echten Daten, die zeigt, ob das System im Betrieb hält, was der Test verspricht.
 
-An einer Stelle hinkt das Bild: Ein Weinkenner bewertet selbst. Bei uns bewertet oft ein zweites Sprachmodell, und ich prüfe seine Urteile in Stichproben.
+Bewertet wird oft von einem zweiten Sprachmodell, dessen Urteile ich in Stichproben prüfe.

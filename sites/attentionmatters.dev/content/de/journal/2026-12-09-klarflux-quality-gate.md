@@ -28,6 +28,4 @@ Einige Fehler fallen dagegen sofort durch, egal wie die Quote aussieht: wenn ein
 
 Auf dem unveränderten Stand ist das Gate jetzt in jedem Lauf grün, und die Zusammenfassung zeigt pro Schritt, welche Fälle schwanken. Direkt danach konnten wir damit die zurückgestellte Änderung prüfen, den Schutz vor manipulierten Anzeigen.
 
-An einer Stelle hinkt das Bild von der Waage: Eine Waage schwankt zufällig in beide Richtungen. Ein Sprachmodell schwankt vor allem bei bestimmten Grenzfällen, und deshalb bekommt jeder Schritt seine eigene Baseline.
-
 **Was ich daraus mitnehme:** LLM-Ausgaben sind nicht deterministisch, deshalb ist ein einzelner Lauf gegen eine feste Schwelle kein verlässlicher Test. Ein belastbares {{< g "quality-gate" >}}Quality Gate{{< /g >}} braucht eine gemessene Baseline der normalen Streuung, den Median über mehrere Läufe und harte Fehlerklassen, die unabhängig von jeder Quote durchfallen. So wird aus einem Flaky Test wieder ein Signal, auf das man Merge-Entscheidungen stützen kann.

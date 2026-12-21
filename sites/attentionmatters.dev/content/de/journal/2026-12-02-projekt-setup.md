@@ -22,6 +22,4 @@ ADR-0012 führt eine Liste der Bausteine, die fruehlux mit anderen Projekten tei
 
 Eine neue Session startet jetzt mit denselben Regeln wie die letzte, und die CI prüft, was sich prüfen lässt. Eine Lücke zeigte sich allerdings sofort: In meinen Cloud-Sessions vom Smartphone laufen die Pre-commit-Hooks gar nicht. Verbindlich ist deshalb die CI, und wie Prüfungen auch dort zuverlässig früh greifen, schaue ich mir nach dem MVP an.
 
-An einer Stelle hinkt das Bild: Eine Hausordnung liest kaum ein Mieter. Claude liest die `CLAUDE.md` dagegen zu Beginn jeder Session, und was sich prüfen lässt, prüft zusätzlich die CI.
-
 **Was ich daraus mitnehme:** Bei der Arbeit mit KI-Agenten gehören Regeln als Docs-as-Code ins Repository, und eine Kontrolle wirkt erst, wenn sie automatisiert ist. Ein einziges Check-Skript für lokal und CI verhindert, dass beide auseinanderlaufen, und eine Liste gemeinsamer Bausteine hält mehrere Projekte auf derselben Linie.

@@ -24,6 +24,6 @@ Der erste Versuch, „keinen Gedanken wiederholen“, ging nach hinten los und m
 
 Dabei zeigte sich außerdem, dass ein einzelner Lauf um mehrere Prozentpunkte schwankt. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}}, also die Schwelle von 85 Prozent, an der die CI rot wird, fasst deshalb jetzt zwei Läufe zusammen, und die Grenzfälle wie der Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am {{< g "testset" >}}Testset{{< /g >}} bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.
 
-An einer Stelle hinkt das Bild: Beim Turnen sitzen mehrere Kampfrichter, und Ausreißer gleichen sich aus. Unser Bewerter ist ein einzelnes Modell, und deshalb bleiben meine Stichproben auch nach der Kalibrierung nötig.
+Unser Bewerter ist ein einzelnes Modell, deshalb bleiben meine Stichproben auch nach der Kalibrierung nötig.
 
 **Was ich daraus mitnehme:** Ein LLM-as-a-Judge muss gegen menschliche Stichproben kalibriert werden, bevor seine Zahlen etwas bedeuten. Bewertungskriterien sollten ausdrücklich nennen, was erlaubt ist, nicht nur was verboten ist. Und weil Sprachmodelle nicht deterministisch antworten, braucht ein Quality Gate mehrere Läufe statt eines einzelnen.

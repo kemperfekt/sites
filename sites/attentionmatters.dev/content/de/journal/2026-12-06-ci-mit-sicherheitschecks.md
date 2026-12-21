@@ -24,6 +24,4 @@ Die wichtigste Entscheidung betraf die Werkzeuge selbst. Im März 2026 wurde die
 
 Den Schutz haben wir getestet: Ein absichtlich eingebauter AWS-Schlüssel wurde blockiert, bevor er `main` erreichen konnte. Zwei Situationen habe ich mir eingeprägt. Ist die CI morgens rot, obwohl niemand etwas geändert hat, wurde über Nacht eine Lücke in einer Abhängigkeit bekannt, und das ist gewollt. Meldet Terraform „state locked“, prüfe ich zuerst, ob wirklich kein anderer Lauf aktiv ist, und entsperre erst dann.
 
-An einer Stelle hinkt das Bild vom Wachhund: Einen echten Hund prüft man, indem man ihm zusieht. Ein Prüfwerkzeug prüft man, bevor es überhaupt anfängt, über seine Version und seine Prüfsumme.
-
 **Was ich daraus mitnehme:** Supply Chain Security gilt auch für die Sicherheitswerkzeuge in der CI: feste Versionen, Prüfsummen und Abbruch statt stillem Überspringen. Ausnahmen von Policy-as-Code-Regeln (Checkov) gehören mit Begründung neben die Ressource und in eine Kennzahl, damit aus einer Ausnahme keine Gewohnheit wird.

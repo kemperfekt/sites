@@ -27,6 +27,6 @@ Einmalig haben wir außerdem alle Stellen der letzten 14 Tage, die nur nach Tite
 
 Eine neue Kennzahl im Laufprotokoll zählt Stellen, die ohne Text bewertet wurden. Ihr Ziel ist null, und jeder andere Wert gilt als Fehler im Lauf. Die KI sortiert damit keine Stelle mehr allein nach ihrem Titel aus, und über die Grenzfälle entscheide ich.
 
-An einer Stelle hinkt das Bild vom Buch: Wer in der Bibliothek steht, kann das Buch aufschlagen. klarflux hat oft keinen Text, den es aufschlagen könnte. Deshalb versucht es weiter, den Text zu finden, und erst wenn das gelingt, darf die KI urteilen.
+Oft fehlt klarflux der Text der Anzeige. Deshalb versucht es weiter, ihn zu finden, und erst wenn das gelingt, darf die KI urteilen.
 
 Was ich daraus mitnehme: Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist Human in the Loop mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.
