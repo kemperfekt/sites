@@ -10,7 +10,7 @@ tags: ["wuffchat", "ki", "evaluation", "llm-as-a-judge"]
 
 ## Kontext
 
-Bevor ich den Zahlen einer Evaluation traue, will ich wissen, ob der Bewerter so urteilt wie ich. Die Evaluation von WuffChat läuft mit gut 20 Szenarien: Ein Modell spielt einen Hundehalter, WuffChat antwortet, und ein zweites, stärkeres Modell prüft das Gespräch Kriterium für Kriterium. Das Muster heißt LLM-as-a-Judge, also ein Sprachmodell als Richter.
+Bevor ich den Zahlen einer Evaluation traue, will ich wissen, ob der Bewerter so urteilt wie ich. Die Evaluation von WuffChat läuft mit gut 20 Szenarien: Ein Modell spielt einen Hundehalter, WuffChat antwortet, und ein zweites, stärkeres Modell prüft das Gespräch Kriterium für Kriterium. Das Muster heißt LLM-as-a-Judge, also ein Sprachmodell als Richter. Beim Turnen werden Kampfrichter vor einem Wettkampf an Beispielübungen geschult, damit eine Note überall dasselbe bedeutet, und genau das fehlte unserem Bewerter.
 
 ## Vorgehen
 
@@ -23,5 +23,7 @@ Dann habe ich als Stichprobe sechs Fälle selbst bewertet, in denen der Bewerter
 Der erste Versuch, „keinen Gedanken wiederholen“, ging nach hinten los und machte den Bewerter noch strenger: 18 statt 11 von 20 Gesprächen fielen an dem Kriterium durch. Erst als das Kriterium ausdrücklich nennt, was erlaubt ist, stieg das Ergebnis von 83 auf 93 Prozent.
 
 Dabei zeigte sich außerdem, dass ein einzelner Lauf um mehrere Prozentpunkte schwankt. Das Quality Gate, also die Schwelle von 85 Prozent, an der die CI rot wird, fasst deshalb jetzt zwei Läufe zusammen, und die Grenzfälle wie der Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am Testset bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.
+
+An einer Stelle hinkt das Bild: Beim Turnen sitzen mehrere Kampfrichter, und Ausreißer gleichen sich aus. Unser Bewerter ist ein einzelnes Modell, und deshalb bleiben meine Stichproben auch nach der Kalibrierung nötig.
 
 **Was ich daraus mitnehme:** Ein LLM-as-a-Judge muss gegen menschliche Stichproben kalibriert werden, bevor seine Zahlen etwas bedeuten. Bewertungskriterien sollten ausdrücklich nennen, was erlaubt ist, nicht nur was verboten ist. Und weil Sprachmodelle nicht deterministisch antworten, braucht ein Quality Gate mehrere Läufe statt eines einzelnen.

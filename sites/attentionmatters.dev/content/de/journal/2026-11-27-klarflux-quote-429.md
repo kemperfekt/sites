@@ -12,6 +12,8 @@ tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
 
 Eine Architekturentscheidung ist erst entschieden, wenn der erste echte Aufruf funktioniert. Für die Bewertung neuer Stellen in klarflux wollte ich Claude Haiku über Vertex AI nutzen, also über Googles KI-Plattform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0021-ai-model-access.md)). Das wirkte elegant, weil die schlüssellose Anmeldung bei Google schon stand, die Verarbeitung in der EU geblieben wäre und kein weiterer Anbieter nötig gewesen wäre.
 
+Es war wie bei einem Neubau, dessen Plan genehmigt ist und dessen Leitungen schon liegen. Ob der Netzbetreiber den Strom tatsächlich freischaltet, zeigt sich aber erst beim ersten Einschalten.
+
 ## Vorgehen
 
 Jeder Aufruf kam mit `429 RESOURCE_EXHAUSTED` zurück, und das lag nicht an zu vielen Anfragen. Ein neues Google-Cloud-Projekt hat für Modelle von Partnern wie Anthropic schlicht keine Quote. Ich habe eine beantragt, und Google hat abgelehnt, weil Projekt und Abrechnungskonto noch zu neu waren.
@@ -21,5 +23,7 @@ Am selben Tag haben wir deshalb auf die Anthropic-API umgestellt, mit Prepaid-Gu
 ## Ergebnis
 
 Seit dem 27. November bewertet ein Sprachmodell jede neue Stelle und schätzt ein, ob die Rolle grob zu mir passt. Welcher Anbieter das übernimmt, ist eine Einstellung und kein Code mehr, und der Adapter für Vertex AI bleibt im Repository, falls die Quote irgendwann doch kommt.
+
+An einer Stelle hinkt das Bild: Beim Hausbau wechselt man den Netzbetreiber nicht an einem Nachmittag. Bei einem Sprachmodell ging das, weil der Zugang zum Anbieter hinter einer Schnittstelle im Code lag.
 
 **Was ich daraus mitnehme:** Quoten und Freischaltungen bei Cloud-Anbietern gehören in die Architekturentscheidung, nicht erst in den ersten Test. Ein Provider-Adapter hinter einer Konfiguration macht den Wechsel des LLM-Anbieters billig. Und ein ADR darf schon nach einem Tag durch einen neuen abgelöst werden, solange beide mit Begründung stehen bleiben.

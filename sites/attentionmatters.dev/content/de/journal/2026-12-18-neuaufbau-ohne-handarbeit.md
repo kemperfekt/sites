@@ -16,7 +16,7 @@ Die Secrets der Anwendungen liegen bei fruehlux verschlüsselt im Repository, un
 
 ## Vorgehen
 
-Zuerst haben wir ein Postmortem geschrieben, und zwar ohne Schuldfrage. Die direkte Ursache war der alte Wert. Die eigentliche Ursache war, dass ein Mensch einen Wert kopieren musste und niemand prüfte, ob er zum Cluster passt.
+Das war, als müsste ein Hotel nach jeder Renovierung alle Zimmerschlüssel neu prägen und an der Rezeption von Hand verteilen. Zuerst haben wir ein Postmortem geschrieben, und zwar ohne Schuldfrage. Die direkte Ursache war der alte Wert. Die eigentliche Ursache war, dass ein Mensch einen Wert kopieren musste und niemand prüfte, ob er zum Cluster passt.
 
 Danach haben wir die Optionen abgewogen. Bleibt der Schlüssel pro Server, muss nach jedem Neuaufbau neu verschlüsselt werden. Gibt es dagegen einen festen Schlüssel für die Plattform, stellt sich die Frage, wo er sicher liegt. Ein GitHub-Secret ist bei kleinen Plattformen üblich. Ich hätte ihn aber einmal von Hand einfügen müssen, und Zugriffe darauf werden nicht protokolliert. Deshalb habe ich mich für AWS KMS entschieden: Der Schlüssel liegt versiegelt im Repository, nur die Apply-Rolle der Pipeline darf ihn entsiegeln, und jeder Zugriff steht in CloudTrail. Der Vertrauensanker ist die OIDC-Verbindung zwischen GitHub und AWS, die es ohnehin schon gab.
 
@@ -24,6 +24,8 @@ Unterwegs fiel uns die nächste Handarbeit auf. Der AWS-Bootstrap brauchte für 
 
 ## Ergebnis
 
-Ein Neuaufbau ist jetzt ein Klick auf *Destroy* und einer auf *Terraform*. Die Pipeline spielt den Schlüssel über Tailscale in den Cluster ein und ist erst grün, wenn Flux alle Bausteine als bereit meldet. Beim ersten Test war sie rot, und zwar wegen eines Login-Bausteins, den keine App mehr nutzte. Die neue Prüfung hat ihn sichtbar gemacht, also haben wir ihn entfernt. Wie ein Wegweiser am Hang zeigt sie jetzt an, wo es nicht weitergeht, statt dass ich es erst an der Absturzkante merke.
+Ein Neuaufbau ist jetzt ein Klick auf *Destroy* und einer auf *Terraform*. Die Pipeline spielt den Schlüssel über Tailscale in den Cluster ein und ist erst grün, wenn Flux alle Bausteine als bereit meldet. Beim ersten Test war sie rot, und zwar wegen eines Login-Bausteins, den keine App mehr nutzte. Die neue Prüfung hat ihn sichtbar gemacht, also haben wir ihn entfernt.
 
-Was ich daraus mitnehme: Jeder Wert, den ein Mensch bei einem Deployment kopiert, ist ein Fehler mit Ansage. Secrets Management mit einem festen, per KMS versiegelten Schlüssel und eine Readiness-Prüfung im Deployment ersetzen diese Handarbeit, und ein Secret Zero bleibt nur dort, wo ohnehin schon Vertrauen besteht, etwa bei OIDC.
+An einer Stelle hinkt das Bild vom Hotel: Dort reicht ein Generalschlüssel im Safe. Bei fruehlux liegt der feste Schlüssel versiegelt im Repository, und nur die Pipeline darf das Siegel öffnen.
+
+**Was ich daraus mitnehme:** Jeder Wert, den ein Mensch bei einem Deployment kopiert, ist ein Fehler mit Ansage. Secrets Management mit einem festen, per KMS versiegelten Schlüssel und eine Readiness-Prüfung im Deployment ersetzen diese Handarbeit, und ein Secret Zero bleibt nur dort, wo ohnehin schon Vertrauen besteht, etwa bei OIDC.

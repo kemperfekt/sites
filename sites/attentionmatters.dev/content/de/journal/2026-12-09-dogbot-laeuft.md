@@ -16,7 +16,7 @@ Am 9. Dezember sollte WuffChat zum ersten Mal auf fruehlux laufen, meiner eigene
 
 Auf der dogbot-Seite haben wir an diesem Tag den Agent-Kern gebaut, dazu die Chat-Schnittstelle mit Grenzen für Länge und Anzahl der Anfragen und ein Container-Image. Das Image wird bei jedem Pull Request gebaut und mit einem kurzen Smoke-Test geprüft, so wie fruehlux es später startet, und jeder Merge auf `main` veröffentlicht ein neues.
 
-Auf der fruehlux-Seite läuft Flux, ein GitOps-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt SOPS, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
+Auf der fruehlux-Seite läuft Flux, ein GitOps-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt SOPS, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
 
 ## Ergebnis
 
@@ -25,5 +25,7 @@ Um 23:35 Uhr habe ich den Pull Request gemergt, der in einer Datei die Zahl der 
 Ganz rund lief die Kette zugegebenermaßen nicht: Der geplante Job für neue Images ist in den Tagen danach nicht zuverlässig von selbst gelaufen und musste von Hand angestoßen werden.
 
 ![kubectl zeigt den DogBot-Pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
+
+An einer Stelle hinkt das Bild vom Hausmeister: Ein Mensch würde nachfragen, wenn der Plan seltsam aussieht. Flux setzt um, was auf `main` steht, und deshalb schützt die CI genau diesen Zweig.
 
 **Was ich daraus mitnehme:** Mit GitOps (Flux) wird jedes Deployment zu einem Commit, und ein Rollback ist ein Revert. Die Trennung von Build (Anwendungs-Repository) und Auslieferung (Plattform-Repository) per Pull Request hält die Schreibrechte klein. Secrets lassen sich mit SOPS verschlüsselt im Repository ablegen, solange nur der Cluster den Schlüssel besitzt.

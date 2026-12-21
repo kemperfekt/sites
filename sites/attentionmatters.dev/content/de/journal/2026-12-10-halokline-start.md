@@ -10,7 +10,7 @@ tags: ["halokline", "forschung", "llm", "governance", "lernen"]
 
 ## Kontext
 
-Ein schneller Benchmark verführt zu Aussagen, die der Versuch nicht hergibt. halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal betreibt, anpasst, bewertet und in Anwendungen einbindet. Aus meinen anderen Projekten wusste ich, dass Regeln, die nicht von Anfang an im Repository stehen, später mühsam nachgezogen werden. Bei Forschung kommt hinzu, dass Ergebnisse nur etwas wert sind, wenn man sie wiederholen kann. Gearbeitet wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher.
+Ein schneller Benchmark verführt zu Aussagen, die der Versuch nicht hergibt. Im Sport stehen die Regeln deshalb vor dem Anpfiff fest, sonst gewinnt, wer sie während des Spiels ändert. halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal betreibt, anpasst, bewertet und in Anwendungen einbindet. Aus meinen anderen Projekten wusste ich, dass Regeln, die nicht von Anfang an im Repository stehen, später mühsam nachgezogen werden. Bei Forschung kommt hinzu, dass Ergebnisse nur etwas wert sind, wenn man sie wiederholen kann. Gearbeitet wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher.
 
 ## Vorgehen
 
@@ -23,5 +23,7 @@ Anders als in den anderen Projekten wird hier nichts automatisch gemergt. Gearbe
 ## Ergebnis
 
 Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, die übernommene Qualitätsbasis mit ihren Abweichungen und eine Forschungsagenda. Die eigentliche Forschungsfrage ist noch offen, und das ist Absicht: Sie soll gewählt werden, statt sich aus dem ersten verfügbaren Modell zu ergeben. Der erste Sprint legt die Frage fest, misst eine lokale Baseline mit einer per ADR gewählten Laufzeitumgebung und richtet erste Prüfungen in der CI ein.
+
+An einer Stelle hinkt das Bild: Im Sport gelten die Regeln für Jahre. Bei halokline dürfen sie sich per ADR ändern, nur nicht während eines laufenden Experiments.
 
 **Was ich daraus mitnehme:** Experimente mit Sprachmodellen brauchen vor dem ersten Lauf eine Definition of Ready mit Forschungsfrage und Evaluationsmethode, sonst bestimmt das Modell die Frage. Reproduzierbarkeit (Modellversion, Konfiguration, Datenherkunft) und dokumentierte Fehlschläge sind die Basis jeder belastbaren Aussage, und Teach-back trennt Fertigstellen von Verstehen.

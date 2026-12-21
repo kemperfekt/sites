@@ -10,7 +10,7 @@ tags: ["qualität", "lieferkette", "ci", "adr", "agentic-engineering"]
 
 ## Kontext
 
-Ein Agent kann kein Ziel treffen, das nirgends steht. Bei fruehlux, WuffChat und klarflux setze ich Ziel und Rahmen, Claude schreibt den Code, und die CI ist die verbindliche Kontrolle. Das trägt aber nur so weit wie der Rahmen. Ein Review der drei Repositories Anfang Dezember zeigte einen recht ausgereiften Prozess mit vier Lücken: Qualitätsziele wie Performance standen nirgends, Abhängigkeiten wurden nicht überall auf Schwachstellen geprüft und fremde GitHub Actions hingen an umbiegbaren Versionsbezeichnungen, Warnsignale für wuchernden Code waren nur Anweisung statt Prüfung, und Regeln für kleine, günstige Agenten-Sessions galten nur in klarflux.
+Ein Agent kann kein Ziel treffen, das nirgends steht. Bei fruehlux, WuffChat und klarflux setze ich Ziel und Rahmen, Claude schreibt den Code, und die CI ist die verbindliche Kontrolle. Das trägt aber nur so weit wie der Rahmen. Beim Bauen gibt es dafür die Bauordnung: Sie schreibt nicht vor, wie ein Haus aussieht, aber was es tragen muss und wie das geprüft wird. Ein Review der drei Repositories Anfang Dezember zeigte einen recht ausgereiften Prozess mit vier Lücken: Qualitätsziele wie Performance standen nirgends, Abhängigkeiten wurden nicht überall auf Schwachstellen geprüft und fremde GitHub Actions hingen an umbiegbaren Versionsbezeichnungen, Warnsignale für wuchernden Code waren nur Anweisung statt Prüfung, und Regeln für kleine, günstige Agenten-Sessions galten nur in klarflux.
 
 ## Vorgehen
 
@@ -23,5 +23,7 @@ Die Lieferkette kam sofort als eigene Story in jedes Projekt, weil sie ein Siche
 ## Ergebnis
 
 WuffChat hat die Basis am selben Tag übernommen, klarflux am nächsten, und halokline hatte sie von Anfang an. Ich messe Ergebnisse jetzt an aufgeschriebenen Zielen statt an meinem Eindruck, und die Agenten bekommen ihr Feedback von Prüfungen statt von einem Code-Review. Der Preis steht im ADR: mehr Dokumente zu pflegen, schwerer lesbare Pipelines und mehr Update-Pull-Requests, die wir wöchentlich bündeln.
+
+An einer Stelle hinkt das Bild von der Bauordnung: Dort prüft ein Amt, und das meist einmal. Bei uns prüft die CI bei jeder Änderung, und ein Ziel ohne automatische Prüfung gilt als Lücke.
 
 **Was ich daraus mitnehme:** Qualitätsziele als Quality Attribute Scenarios mit Messgröße und Schwellenwert machen Qualität für KI-Agenten überprüfbar. Pinning auf Commit-Hashes und Dependency Scanning sind Pflicht, sobald Agenten bei grüner CI selbst mergen.
