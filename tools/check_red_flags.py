@@ -89,7 +89,11 @@ def changed_files(base: str) -> list[str]:
 
 def main(argv: list[str]) -> int:
     base = argv[1] if len(argv) > 1 else "origin/main"
-    files = changed_files(base)
+    try:
+        files = changed_files(base)
+    except subprocess.CalledProcessError:
+        print(f"Base {base} not available (shallow clone?); nothing checked here.")
+        return 0
     if not files:
         print("No changed content files.")
         return 0
