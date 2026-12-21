@@ -22,6 +22,6 @@ Eingerichtet habe ich das vom Smartphone aus, und ein paar Dinge haben dabei geh
 
 Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und damit auch keinen, den ich schützen oder erneuern muss. Die Stolpersteine stehen jetzt in der [Anleitung](https://github.com/kemperfekt/klarflux/blob/main/docs/setup-google.md), und die Zugriffsprüfung scheitert inzwischen, wenn sie scheitern soll.
 
-Ein echter Ausweis gilt jahrelang, dieser nur für einen einzigen Lauf. Genau darin liegt seine Stärke, denn wer ihn abfängt, kann wenig damit anfangen.
+Der Ausweis gilt nur für einen einzigen Lauf, und wer ihn abfängt, kann deshalb wenig damit anfangen.
 
 **Was ich daraus mitnehme:** Workload Identity Federation mit {{< g "oidc" >}}OIDC{{< /g >}}-Tokens aus GitHub Actions ersetzt langlebige Service-Account-Keys und schränkt den Zugriff per Bedingung auf ein einzelnes Repository ein. Ein Test, der nicht scheitern kann, ist kein Test: Auch Prüfskripte brauchen einen Negativfall.

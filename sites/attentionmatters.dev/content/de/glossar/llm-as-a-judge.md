@@ -10,4 +10,4 @@ Das ähnelt Kampfrichtern beim Turnen. Sie bewerten nicht nach Gefühl, sondern 
 
 Der Vorteil ist die Menge: Hunderte Kriterien lassen sich in Minuten prüfen, was von Hand Tage dauern würde. Der Nachteil ist, dass auch der Bewerter irren kann, zu streng oder zu nachsichtig. Deshalb gehören Stichproben durch einen Menschen dazu.
 
-Kampfrichter kennen ihr Regelwerk auswendig. Ein Sprachmodell als Bewerter liest die Kriterien wörtlich, und unklar formulierte Kriterien führen zu falschen Abzügen.
+Ein Sprachmodell als Bewerter liest die Kriterien wörtlich, deshalb führen unklar formulierte Kriterien zu falschen Abzügen.

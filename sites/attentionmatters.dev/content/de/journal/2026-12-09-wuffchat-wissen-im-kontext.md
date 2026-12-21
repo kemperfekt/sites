@@ -22,6 +22,6 @@ Die Qualität war im Rahmen der Schwankung gleich, 57 und 56 Prozent gegenüber 
 
 Entschieden haben wir uns für Variante A ([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)), weil sie schneller ist und ohne Code zum Nachschlagen auskommt, den jemand pflegen müsste. Im {{< g "adr" >}}ADR{{< /g >}} steht auch, wann wir die Frage neu stellen: wenn die Wissensbasis über etwa 100.000 Tokens wächst.
 
-Ein Koch liest nicht das ganze Buch, bevor er ein Gericht kocht. Das Modell liest bei jeder Antwort alles mit, und das geht nur gut, weil der Prompt-Cache den immer gleichen Anfang wiederverwendet.
+Das Modell liest bei jeder Antwort das ganze Wissen mit. Das geht nur gut, weil der Prompt-Cache den immer gleichen Anfang wiederverwendet.
 
 **Was ich daraus mitnehme:** Für eine kleine, stabile Wissensbasis ist Context Stuffing mit Prompt Caching einfacher und schneller als RAG oder Tool Calling. Ein Spike mit festem Zeitrahmen und eine Schwelle für die Neubewertung im ADR machen aus einer Bauchentscheidung eine messbare.

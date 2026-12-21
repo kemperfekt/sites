@@ -27,6 +27,6 @@ Bei der Arbeit ist uns ein Fehler passiert: In einem öffentlichen Issue standen
 
 Alle drei Projekte haben jetzt ein Bedrohungsmodell im selben Format, und die offenen Punkte stehen in einer privaten Liste, ein Issue pro Risiko. Einige davon haben wir inzwischen geschlossen.
 
-Ein Haus baut man nicht jede Woche um. Ein Softwaresystem schon, deshalb gehört die Prüfung des Modells zu jedem Pull Request, der eine Vertrauensgrenze, einen neuen Dienst oder einen neuen Zugriffsweg bringt. Der Hook ist außerdem eine einfache Stichwortsuche. Er übersieht Schwachstellen, die mit anderen Worten beschrieben sind, und hält mitunter auch harmlose Texte an.
+Weil sich ein Softwaresystem laufend ändert, gehört die Prüfung des Modells zu jedem Pull Request, der eine Vertrauensgrenze, einen neuen Dienst oder einen neuen Zugriffsweg bringt. Der Hook ist dabei eine einfache Stichwortsuche: Er übersieht Schwachstellen, die mit anderen Worten beschrieben sind, und hält mitunter auch harmlose Texte an.
 
 Was ich daraus mitnehme: Threat Modeling nach STRIDE wird handhabbar, wenn man an den Vertrauensgrenzen eines Datenflussdiagramms entlanggeht und jede Maßnahme mit einem Nachweis belegt. Wer öffentlich entwickelt, braucht zusätzlich einen festen Weg für offene Schwachstellen: privat verfolgen, erst beheben, dann darüber schreiben, und eine SECURITY.md, die anderen den Meldeweg zeigt.

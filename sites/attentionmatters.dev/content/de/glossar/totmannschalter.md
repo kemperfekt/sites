@@ -10,4 +10,4 @@ Der Begriff stammt von der Lokomotive. Der Lokführer muss in kurzen Abständen 
 
 Das löst ein Grundproblem jeder Überwachung: Fällt sie selbst aus, schweigt sie, und Schweigen sieht aus wie ein gesundes System. Der Totmannschalter dreht die Logik um und wertet das Schweigen als Alarm.
 
-Der Lokführer bestätigt selbst. Im Monitoring muss das Signal aus der Überwachung kommen, sonst meldet sich nur der Server, und die Überwachung darauf kann trotzdem stehen.
+Wichtig ist, dass das Signal aus der Überwachung selbst kommt. Meldet sich nur der Server, kann die Überwachung darauf trotzdem stehen.

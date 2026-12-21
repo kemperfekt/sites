@@ -10,4 +10,4 @@ Am Flughafen ist das die Sicherheitskontrolle. Niemand verhandelt dort, ob die F
 
 Der Wert eines Quality Gates liegt darin, dass es nicht müde wird und keine Ausnahmen aus Zeitdruck macht. Wenn Agenten Code schreiben, wird es zur wichtigsten Kontrolle, weil niemand jede Zeile liest.
 
-Eine Sicherheitskontrolle findet nur, wonach sie sucht, und genauso ist es beim Quality Gate. Ein Ziel, das keine Prüfung hat, gilt bei mir deshalb ausdrücklich als offen.
+Ein Quality Gate findet nur, wonach es sucht. Ein Ziel ohne Prüfung gilt bei mir deshalb ausdrücklich als offen.

@@ -10,4 +10,4 @@ Man kann sich Flux wie einen Hausmeister mit Bauplan vorstellen. Er geht regelm�
 
 Flux entschl체sselt auf Wunsch auch Secrets, die mit {{< g "sops" >}}SOPS{{< /g >}} verschl체sselt im Repository liegen, und meldet f체r jeden Baustein, ob er bereit ist. Genau diese Meldung nutzt eine Pipeline, um einen Neuaufbau erst als erfolgreich zu werten, wenn alle Anwendungen wieder laufen.
 
-Ein Hausmeister merkt einen Fehler sofort. Flux bricht bei einem unlesbaren Secret die Auslieferung ab, und ohne Alarm f채llt das erst sp채ter auf.
+Bricht Flux bei einem unlesbaren Secret die Auslieferung ab, f채llt das ohne Alarm erst sp채ter auf.

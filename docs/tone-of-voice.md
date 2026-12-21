@@ -22,7 +22,7 @@ The rules are in English; the examples are German, because the German pages are 
 The owner's core skill is translating: explaining technically complex matters in simple words, so that people with and without a technical background can talk to each other and decide. Texts show this in how they explain, not by claiming it. Readers are interested in technology but not necessarily trained in it; a CTO must find every statement correct.
 
 1. **Context first:** which problem exists and why it matters. The technology comes after that.
-2. **One carrying image** from a mechanism people know, kept through the whole text. It must be logical and technically correct, so that a CTO recognises it as right. Only where the image could mislead a reader about the technology, one sentence says where it limps; otherwise leave it out.
+2. **One carrying image** from a mechanism people know, kept through the whole text. It must be logical and technically correct, so that a CTO recognises it as right.
    *Beispiel:* „Das ist wie eine Alarmanlage am selben Stromkreis wie das Haus: Fällt der Strom aus, bleibt auch die Sirene stumm.“
 3. **Technical terms stay in** and are placed by the explanation, not avoided.
 4. **Simple, but not trivial.**
@@ -112,7 +112,7 @@ Writing and checking are two separate steps. After a text is written, a separate
 7. Does it read with flow, without staccato? Could the owner read every sentence aloud without stumbling?
 8. Are "ich" and "wir" used as defined?
 9. Are search terms and headings still easy to find?
-10. Does the post open with the context, carry one image that is logical and technically correct, and, only where the image could mislead, say where it limps?
+10. Does the post open with the context, carry one image that is logical and technically correct?
 11. Does it name private infrastructure or justify a choice by saving money?
 12. Does any red flag apply? Then the pull request waits for the owner.
 
@@ -133,4 +133,4 @@ The owner marks passages that do not sound like him. Each mark becomes a rule or
 | 2026-12-21 | Choice justified by a small monthly saving sounded stingy | No cost reasons that sound like saving money |
 | 2026-12-21 | Private home device named with operating details | Name only "separate infrastructure" |
 | 2026-12-21 | Title halfway between technique and image felt clumsy | Title either names the image or stays close to the technique, not in between |
-| 2026-12-21 | A sentence on where the image limps in every post read like a formula | Only where the image could mislead; never announce the image or its limits in intros |
+| 2026-12-21 | A sentence on where the image limps read like a formula | No sentence on the image's limits; state technical limits plainly where they matter, and never announce the image |
