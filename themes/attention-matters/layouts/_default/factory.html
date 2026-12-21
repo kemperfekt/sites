@@ -1,0 +1,21 @@
+{{ define "main" }}
+{{- /* Software Factory: how the projects are built, its figures and the journal posts of the category Attention Matters. */ -}}
+<div class="page-head">
+  <h1 class="ptitle">{{ .Title }}</h1>
+  {{ with .Description }}<p class="psub">{{ . }}</p>{{ end }}
+</div>
+<div class="prose card factory-text">{{ range .Params.text }}<p>{{ . }}</p>{{ end }}</div>
+{{ with .Params.figures }}
+<div class="sheet factory-figs" data-mark="attention-matters">
+  {{ with $.Params.summary }}<h3>{{ . }}</h3>{{ end }}
+  {{ partial "factory-figures.html" $ }}
+</div>
+{{ end }}
+{{ with .Params.source }}<p class="source">{{ . | markdownify }}</p>{{ end }}
+{{ with site.GetPage "/projects/attention-matters" }}
+<section class="block" id="journal">
+  <div class="sec-h"><h2>{{ T "factoryJournal" }}</h2><a href="{{ (site.GetPage "/journal").RelPermalink }}">{{ T "allPosts" }} <span aria-hidden="true">›</span></a></div>
+  <ul class="group">{{ range .Pages.ByDate.Reverse }}{{ partial "post-row.html" . }}{{ end }}</ul>
+</section>
+{{ end }}
+{{ end }}

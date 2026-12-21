@@ -343,3 +343,15 @@ footer a { color: var(--tx2); }
 }
 
 @media (prefers-reduced-motion: reduce) { .tile, details.more summary::after { transition: none; } }
+
+/* Software Factory: four figures in a 2 x 2 grid, on its page and in the home page's story */
+.figs.f4 > div:nth-child(odd) { border-left: 0; }
+.figs.f4 > div:nth-child(n+3) { border-top: 1px solid var(--line); }
+.figs.f4 { border-bottom: 0; }
+.factory-text { margin-bottom: var(--space-6); }
+.sheet.factory-figs { max-width: none; }
+.factory-figs h3 { font-family: var(--font-body); text-transform: none; letter-spacing: 0; font-size: 0.95rem; color: var(--tx2); font-weight: 500; }
+.hero details.more .figs { margin: var(--space-4) 0; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; }
+.hero details.more .figs .s { display: none; }
+.hero details.more .figs .v { font-size: 1.5rem; }
+.hero details.more .figs > div { padding: var(--space-3) var(--space-4); }

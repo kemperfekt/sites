@@ -33,9 +33,11 @@ Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice
 
 ## Navigation and look
 
-The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
+The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Factory and About (`/de/`, `/de/projekte/`, `/de/software-factory/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/software-factory/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
 
-The texts of the About page live in the home page's front matter (`about`); "Why a lab?" (`storyLabel`, `story`) opens under the lab sentence on the home page. The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
+The texts of the About page live in the home page's front matter (`about`); "What is a software factory?" (`storyLabel`, `story`) opens under the lab sentence on the home page and ends with the figures of the page *Software Factory* and a link to it.
+
+The page *Software Factory* (`content/<lang>/software-factory.md`, `layout: "factory"`) explains how the projects are built: `text`, then `figures` (`label`, `value`, `note`; a figure without `value` shows "folgt"), `summary` above them and `source` below, then the journal posts of the category Attention Matters. Its figures are a dated one-off evaluation, written by hand; update them together with `summary`. The journal has no menu entry: its posts are reached from the project pages (tab *Journal*), the Software Factory page and "All posts" on the home page. A post marks the tab of its project, a post of the category Attention Matters the tab Factory. The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
 
 ## Search engines and AI assistants
 

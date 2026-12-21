@@ -10,6 +10,10 @@
     <details class="more">
       <summary>{{ $.Params.storyLabel | default (T "readStory") }}</summary>
       {{ range . }}<p>{{ . }}</p>{{ end }}
+      {{- with site.GetPage "/software-factory" }}
+      {{ partial "factory-figures.html" . }}
+      <p><a href="{{ .RelPermalink }}">{{ T "factoryMore" }} <span aria-hidden="true">›</span></a></p>
+      {{- end }}
     </details>
     {{ end }}
   </div>

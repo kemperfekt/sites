@@ -55,11 +55,11 @@ weight = 2
 [languages.de.menus.main.params]
 icon = "projects"
 [[languages.de.menus.main]]
-name = "Journal"
-url = "/de/journal/"
+name = "Factory"
+url = "/de/software-factory/"
 weight = 3
 [languages.de.menus.main.params]
-icon = "journal"
+icon = "factory"
 [[languages.de.menus.main]]
 name = "Über mich"
 url = "/de/ueber-mich/"
@@ -92,11 +92,11 @@ weight = 2
 [languages.en.menus.main.params]
 icon = "projects"
 [[languages.en.menus.main]]
-name = "Journal"
-url = "/en/journal/"
+name = "Factory"
+url = "/en/software-factory/"
 weight = 3
 [languages.en.menus.main.params]
-icon = "journal"
+icon = "factory"
 [[languages.en.menus.main]]
 name = "About"
 url = "/en/about/"
