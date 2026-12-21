@@ -20,7 +20,7 @@ Das Sprachmodell darf dabei nichts verändern. Es schreibt seinen Bericht in ein
 
 ## Ergebnis
 
-Der erste Lauf dauerte gut zwei Minuten und brachte fünf Funde, darunter Reste eines abgeschlossenen Experiments und Entscheidungen, deren Status nicht nachgezogen war. Ich habe alle fünf durchgesehen, und alle fünf waren berechtigt. Bei einem hatte der Agent allerdings das falsche Repository genannt, deshalb haben wir seinen Auftrag an dieser Stelle geschärft. Weil die Funde so eindeutig waren, soll er solche Korrekturen künftig selbst als Pull Request vorschlagen dürfen, mergen werde weiterhin ich. Ob die Trefferquote hält, zeigt der Pilot über drei Berichte.
+Der erste Lauf dauerte gut zwei Minuten und brachte fünf Funde, darunter Reste eines abgeschlossenen Experiments und Entscheidungen, deren Status nicht nachgezogen war. Ich habe alle fünf durchgesehen, und alle fünf waren berechtigt. Bei einem dachten wir zuerst, er habe das falsche Repository genannt. Beim zweiten Hinsehen stimmte der Fund, und er galt sogar für ein zweites Repository. Geirrt hatte die Nachprüfung, nicht der Agent. Weil die Funde so eindeutig waren, soll er solche Korrekturen künftig selbst als Pull Request vorschlagen dürfen, mergen werde weiterhin ich. Ob die Trefferquote hält, zeigt der Pilot über drei Berichte.
 
 An einer Stelle hinkt das Bild von der Revision: Sie ist unabhängig von denen, die sie prüft. Hier prüft ein Sprachmodell die Arbeit eines anderen Laufs desselben Modells, und genau deshalb bleibt die Entscheidung bei mir.
 
