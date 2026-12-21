@@ -20,8 +20,8 @@ Das Sprachmodell darf dabei nichts verändern. Es schreibt seinen Bericht in ein
 
 ## Ergebnis
 
-Der erste Lauf dauerte gut zwei Minuten und brachte fünf Funde, darunter Reste eines abgeschlossenen Experiments und Entscheidungen, deren Status nicht nachgezogen war. Drei davon habe ich stichprobenartig geprüft, alle drei stimmten. Ob die Trefferquote hält, zeigt der Pilot über drei Berichte, danach schärfen wir den Auftrag nach.
+Der erste Lauf dauerte gut zwei Minuten und brachte fünf Funde, darunter Reste eines abgeschlossenen Experiments und Entscheidungen, deren Status nicht nachgezogen war. Ich habe alle fünf durchgesehen, und alle fünf waren berechtigt. Bei einem hatte der Agent allerdings das falsche Repository genannt, deshalb haben wir seinen Auftrag an dieser Stelle geschärft. Weil die Funde so eindeutig waren, soll er solche Korrekturen künftig selbst als Pull Request vorschlagen dürfen, mergen werde weiterhin ich. Ob die Trefferquote hält, zeigt der Pilot über drei Berichte.
 
 An einer Stelle hinkt das Bild von der Revision: Sie ist unabhängig von denen, die sie prüft. Hier prüft ein Sprachmodell die Arbeit eines anderen Laufs desselben Modells, und genau deshalb bleibt die Entscheidung bei mir.
 
-**Was ich daraus mitnehme:** Ein Qualitäts-Agent ist eine automatisierte Kontrolle und gehört ans Ende einer Kette: erst eine Regel, dann ein deterministischer Check, und nur für das, was ein Urteil braucht, ein Agent. Mit reinem Leserecht, einem Bericht statt eigener Änderungen und messbaren Zielen bleibt er ein Human-in-the-Loop-System, das Arbeit abnimmt, ohne Entscheidungen zu übernehmen.
+**Was ich daraus mitnehme:** Ein Qualitäts-Agent ist eine automatisierte Kontrolle und gehört ans Ende einer Kette: erst eine Regel, dann ein deterministischer Check, und nur für das, was ein Urteil braucht, ein Agent. Mit reinem Leserecht, Vorschlägen statt eigener Änderungen und messbaren Zielen bleibt er ein Human-in-the-Loop-System, das Arbeit abnimmt, ohne Entscheidungen zu übernehmen.
