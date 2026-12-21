@@ -21,7 +21,7 @@ Eine Leitstelle außerhalb muss trotzdem erfahren, was im Haus passiert. Fährt 
 
 Damit war die Ausgangsfrage allerdings nur verschoben: Wer merkt es, wenn die Leitstelle selbst ausfällt? Ein Alarm, der nie gesendet wird, fällt niemandem auf. Die Antwort kommt aus der Bahn, vom {{< g "totmannschalter" >}}Totmannschalter{{< /g >}} des Lokführers, und heißt im Monitoring Dead Man's Switch. Nicht ein Alarm löst die Meldung aus, sondern ein fehlendes Lebenszeichen. Grafana schickt alle fünf Minuten einen Heartbeat an healthchecks.io, einen Dienst außerhalb meiner Infrastruktur. Bleibt er zehn Minuten aus, weil der Monitoring-Server, seine Internetverbindung, Prometheus oder Grafana ausfallen, schlägt healthchecks.io selbst Alarm.
 
-An einer Stelle hinkt das Bild von der Leitstelle: Dort prüfen Menschen, ob ein Alarm echt ist. Bei uns ist das vorher festgelegt: Jede Alarmregel steht als Code im Repository.
+Dort prüfen Menschen, ob ein Alarm echt ist. Bei uns ist das vorher festgelegt: Jede Alarmregel steht als Code im Repository.
 
 ## Ergebnis
 

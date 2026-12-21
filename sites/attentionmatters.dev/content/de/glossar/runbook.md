@@ -9,5 +9,3 @@ Ein Runbook beschreibt für einen bestimmten Alarm, was zu tun ist: wie man die 
 Im Flugzeug liegt dafür die Notfall-Checkliste bereit. Bei einem Triebwerksausfall improvisiert niemand, sondern arbeitet die Liste ab, die in Ruhe geschrieben und im Simulator geübt wurde.
 
 Ein Runbook ist nur so gut wie seine letzte Übung. Deshalb gehört zu einem stabilen Betrieb eine Notfallübung, in der jemand einen Fehler absichtlich auslöst und nach dem Runbook behebt.
-
-An einer Stelle hinkt das Bild: Eine Checkliste im Cockpit ändert sich selten. Ein Runbook muss mit jeder Änderung an der Plattform mitwachsen.

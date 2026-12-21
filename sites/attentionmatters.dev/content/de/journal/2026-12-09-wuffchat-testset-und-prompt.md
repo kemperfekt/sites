@@ -22,6 +22,4 @@ Erst dann haben wir den Systemprompt geschrieben, gezielt gegen die Fehler, die 
 
 Mit dem Prompt aus dem Spike lag der kleine Testlauf bei 64 Prozent. Mit der Übersetzungsliste hat WuffChat das {{< g "quality-gate" >}}Quality Gate{{< /g >}} am Abend des 9. Dezember zum ersten Mal bestanden, mit 87,7 Prozent über zwei vollständige Läufe und allen Grenzfällen in beiden Läufen. Seitdem startet jede Änderung an Prompt oder Wissen automatisch eine Messung, bevor sie gemergt wird.
 
-An einer Stelle hinkt das Bild vom Schneider: Die Maße eines Menschen ändern sich kaum. Ein Testset wächst dagegen mit jedem neuen Fehler, und deshalb trägt jede Fassung eine Versionsnummer.
-
 **Was ich daraus mitnehme:** Ein Testset mit klaren Bewertungskriterien gehört vor die Prompt-Entwicklung, sonst misst die {{< g "evaluation" >}}Evaluation{{< /g >}} nur das eigene Bauchgefühl. Positive Anweisungen, hier eine Übersetzungsliste, wirken im Prompt Engineering oft besser als Verbote.

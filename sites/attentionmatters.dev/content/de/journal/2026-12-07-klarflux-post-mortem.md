@@ -22,6 +22,4 @@ Ich war davon ausgegangen, dass regelmäßiges Aufräumen vereinbart ist, und da
 
 Jede Story bekommt jetzt vorab eine Größe von S bis XL, gemessen am Code, den sie berührt. Eine Abweichung vom Akzeptanzkriterium ist eine Frage an mich, bevor der Pull Request entsteht. Es arbeitet immer nur eine Session gleichzeitig, und sie startet mit nichts als einer Issue-Nummer, sodass ich keine Prompts mehr zwischen Chats kopiere. Zusätzlich meldet die CI Module mit mehr als 300 Zeilen, damit ich es merke, wenn eine Regel untergeht.
 
-An einer Stelle hinkt das Bild von der WG: Dort sieht jeder den Abwasch. Im Code fallen die Schulden erst auf, wenn eine Änderung überall etwas anfassen muss, und deshalb misst die CI sie jetzt.
-
 **Was ich daraus mitnehme:** Beim Agentic Engineering bauen KI-Agenten technische Schulden nur ab, wenn Refactoring ausdrücklich in ihren Regeln steht. Was ein erfahrenes Team nebenbei tut, muss hier Regel und Messung sein: Story-Größen nach berührtem Code, Grenzen für Modulgrößen in der CI und eine klare Eskalation bei Abweichungen vom Akzeptanzkriterium.

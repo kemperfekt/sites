@@ -26,6 +26,4 @@ Der letzte volle Lauf liegt bei 86,8 Prozent über zwei Läufe, das Ziel sind 85
 
 Auch die Auslieferung hatte einen Aussetzer. Nach einem geplanten Neuaufbau des Clusters war der Schlüssel der Anwendung noch für den alten Cluster verschlüsselt, und für etwa eine halbe Stunde waren WuffChat und alle Seiten nicht erreichbar. Bemerkt habe ich es im Browser, nicht durch einen Alarm. Als Nächstes stehen deshalb ein stabiles fruehlux mit Alarmierung, die wiederkehrenden Schwächen im Testset und ein Vergleich von zwei bis drei OpenAI-Modellen an.
 
-An einer Stelle hinkt das Bild von der Generalprobe: Nach ihr kommt die Premiere, und das Stück bleibt gleich. WuffChat ändert sich dagegen weiter, und jede Änderung muss wieder durch das Testset.
-
 **Was ich daraus mitnehme:** Der Schritt zum öffentlichen Release Candidate war klein, weil {{< g "evaluation" >}}Evaluation{{< /g >}}, {{< g "rate-limiting" >}}Rate Limiting{{< /g >}} und {{< g "gitops" >}}GitOps{{< /g >}}-Auslieferung schon standen. Die Entscheidung gegen den Login war die eigentliche Arbeit, denn sie verlangt eine Anwendung, die ihre Kosten selbst begrenzt. Was jetzt fehlt, lässt sich ohne echte Nutzer nicht messen: wie Menschen, die nicht ich sind, mit WuffChat reden.

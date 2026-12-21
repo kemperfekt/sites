@@ -24,6 +24,4 @@ Die zweite Lücke war älter. Anzeigen aus E-Mail-Alerts kommen ohne Text und be
 
 klarflux hat einen Release Candidate mit klarem Kostendeckel, und ein verlorener Stapel wird nicht mehr stillschweigend als Ergebnis des Tages verbucht. Findet klarflux eine Alert-Anzeige beim Arbeitgeber, bekommt sie eine echte Bewertung mit Text, mit einer eigenen Kostengrenze.
 
-An einer Stelle hinkt das Bild vom Haushaltsbuch: Ist dort das Geld alle, steht der Einkauf still. klarflux sammelt weiter und holt die Bewertung nach, sobald der neue Monat beginnt.
-
 **Was ich daraus mitnehme:** Ein monatliches Budget über alle LLM-Aufrufe mit sanfter Degradation (Graceful Degradation) ist verlässlicher als Limits pro Schritt. Ausgaben mit festem Token-Limit brauchen ein Parsing, das abgeschnittene Antworten teilweise verwerten kann, und genau solche Fehler zeigt erst der Betrieb eines Release Candidate.

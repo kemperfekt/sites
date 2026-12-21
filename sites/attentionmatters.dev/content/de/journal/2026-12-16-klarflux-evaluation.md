@@ -26,6 +26,4 @@ Der erste echte Lauf scheiterte zugegebenermaßen am Lese-Kontingent der Google 
 
 Statt einer Analyse pro Sorge hat klarflux jetzt einen Takt, feste Messgrößen und eine Ursache für jede verpasste Stelle. Ob eine Änderung an den Alerts geschadet hat, soll künftig die letzte Evaluation beantworten. Die Messgrößen der übrigen Touchpoints und Challenger, etwa ein zweites Modell im Schattenbetrieb, folgen als eigene Stories.
 
-An einer Stelle hinkt das Bild vom Netz: Ein Fischer kann nicht nachzählen, was durch die Maschen geht. Die Recall-Probe tut genau das, wenn auch nur als Stichprobe an festen Orten.
-
 **Was ich daraus mitnehme:** Precision lässt sich an den eigenen Entscheidungen messen, Recall nur mit einer Stichprobe von außen. Eine belastbare Evaluation von LLM-Systemen braucht deshalb beides: eine Offline-Evaluation als Quality Gate gegen Regressionen und eine Feld-Evaluation mit Ground Truth aus echten Entscheidungen, festen Metriken, einer Mindest-Stichprobe und einer Taxonomie der Fehlerursachen für jeden Miss.

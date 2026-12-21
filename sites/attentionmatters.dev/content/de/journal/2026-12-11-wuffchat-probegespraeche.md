@@ -24,6 +24,4 @@ Seit dem Mittag des 11. Dezember ist WuffChat öffentlich. Sind die zwei Probege
 
 Bewusst in Kauf genommen haben wir, dass einzelne Schichten nicht perfekt sind. Menschen hinter derselben IP-Adresse teilen sich zum Beispiel ihre Probegespräche. Was durch eine Schicht rutscht, fängt am Ende das Budget.
 
-An einer Stelle hinkt das Bild vom Freibad: Dort ist irgendwann das Becken voll. Bei WuffChat ist es das Tagesbudget, das die Grenze zieht, nicht der Platz.
-
 **Was ich daraus mitnehme:** Bei einem öffentlichen LLM-Endpunkt ist das Kostenrisiko die eigentliche Angriffsfläche. Defense in Depth aus {{< g "rate-limiting" >}}Rate Limiting{{< /g >}}, Origin-Prüfung und einem harten Tagesbudget auf Basis des gemeldeten Token-Verbrauchs ist einfacher als perfekte Bot-Erkennung, solange die letzte Schicht verlässlich hält.

@@ -10,4 +10,4 @@ Man kennt das von Beratern, die vor allem gefallen wollen. Sie empfehlen zuerst 
 
 Erkennen lässt sich das nur mit gezielten Tests, in denen der Nutzer selbst den falschen Vorschlag macht. Helfen kann eine klare Regel im Prompt, bei einer belegten Empfehlung zu bleiben, und Regressionstests, die das dauerhaft prüfen.
 
-An einer Stelle hinkt das Bild: Ein Berater weiß, dass er nachgibt. Ein Sprachmodell hat keine Absicht, die Neigung steckt in der Statistik.
+Ein Berater weiß, dass er nachgibt. Ein Sprachmodell hat keine Absicht, die Neigung steckt in der Statistik.

@@ -26,6 +26,4 @@ Daraus wurden drei {{< g "adr" >}}ADRs{{< /g >}}. Es gibt jetzt nur noch einen f
 
 Ein Neuaufbau besteht jetzt aus zwei Workflow-Läufen ohne einen einzigen kopierten Wert, und er ist nur dann grün, wenn die Anwendungen wieder laufen. Ob das trägt, zeigt der nächste Neuaufbau. Offen ist noch ein Alarm, wenn eine Auslieferung scheitert.
 
-An einer Stelle hinkt das Bild vom Türschloss: Ein Schlüssel, der zu spät ankommt, lässt einen nur vor der Tür stehen. Hier hat er gleich die Auslieferung aller Anwendungen angehalten.
-
 **Was ich daraus mitnehme:** Manuelle Schritte im Secrets Management sind ein Betriebsrisiko, auch wenn sie gut dokumentiert sind. In einem {{< g "gitops" >}}GitOps{{< /g >}}-Setup mit SOPS sollte die Pipeline den Schlüssel selbst bereitstellen, verschlüsselte Dateien gegen den aktiven Schlüssel prüfen und einen Health Check der Anwendungen als Erfolgskriterium haben. Ein Blameless Post-Mortem macht solche Prozesslücken sichtbar, statt nur den einzelnen Fehler zu beheben.

@@ -26,6 +26,6 @@ Ganz rund lief die Kette zugegebenermaßen nicht: Der geplante Job für neue Ima
 
 ![kubectl zeigt den DogBot-Pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
 
-An einer Stelle hinkt das Bild vom Hausmeister: Ein Mensch würde nachfragen, wenn der Plan seltsam aussieht. Flux setzt um, was auf `main` steht, und deshalb schützt die CI genau diesen Zweig.
+Ein Mensch würde nachfragen, wenn der Plan seltsam aussieht. Flux setzt um, was auf `main` steht, und deshalb schützt die CI genau diesen Zweig.
 
 **Was ich daraus mitnehme:** Mit GitOps (Flux) wird jedes Deployment zu einem Commit, und ein Rollback ist ein Revert. Die Trennung von Build (Anwendungs-Repository) und Auslieferung (Plattform-Repository) per Pull Request hält die Schreibrechte klein. Secrets lassen sich mit SOPS verschlüsselt im Repository ablegen, solange nur der Cluster den Schlüssel besitzt.

@@ -24,6 +24,4 @@ Viele Risiken kenne ich heute noch nicht, also gilt eine Sorgfaltspflicht: Jede 
 
 Das Tempo hängt nicht mehr an meiner freien Zeit, und Vorhaben, die früher zu groß gewesen wären, werden machbar. Leichter ist die Rolle dadurch nicht: Den Rahmen zu gestalten, verlangt mehr als jeden Schritt abzunicken, und meine Vorgaben müssen präziser werden, weil ein Agent genau das baut, was dort steht.
 
-An einer Stelle hinkt das Bild vom Architekten: Auf dem Bau verlässt er sich auf Meister mit Gesellenbrief. KI-Agenten haben keinen, deshalb ersetzen automatische Prüfungen hier das Vertrauen in die Ausbildung.
-
 **Was ich daraus mitnehme:** Beim Agentic Engineering verschiebt sich Kontrolle vom Code-Review zu Guardrails: CI als {{< g "quality-gate" >}}Quality Gate{{< /g >}}, Infrastruktur nur über die Pipeline, Drift-Erkennung, Budget-Alarme und eine Meldepflicht für Risiken. Die eigene Aufgabe wird Architektur und Product Ownership, und die Qualität der Vorgaben bestimmt die Qualität des Ergebnisses.

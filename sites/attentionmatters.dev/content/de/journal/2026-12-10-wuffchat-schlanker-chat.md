@@ -24,6 +24,4 @@ Am Morgen des 11. Dezember war die Seite fertig, mit hellem und dunklem Modus un
 
 Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: Mit einfachem JavaScript bleibt die Oberfläche bei Nachrichtenliste, Eingabe und Hinweisen. Alles Aufwendigere bräuchte eine neue Entscheidung.
 
-An einer Stelle hinkt das Bild: Ein Briefkasten bleibt ein Briefkasten. Eine Oberfläche wächst mit ihren Wünschen, und ab einer gewissen Größe lohnt sich ein Framework doch. Darüber entscheidet dann ein neuer ADR.
-
 **Was ich daraus mitnehme:** Vanilla JavaScript ohne Build-Schritt senkt Angriffsfläche und Wartungsaufwand, solange die Oberfläche klein bleibt. Wenn API und Frontend aus demselben Origin kommen, entfallen CORS-Freigaben, und eine strenge Content Security Policy wird einfach.

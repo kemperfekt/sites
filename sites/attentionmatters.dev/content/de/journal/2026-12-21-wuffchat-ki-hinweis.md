@@ -27,6 +27,6 @@ Beim ersten Entwurf kam der Rundgang alle 15 Minuten. Prometheus, das die Ergebn
 
 Der Hinweis steht im Chat, und zwei Prüfungen halten ihn dort: der Test vor dem Release und die Probe im Betrieb. Ob der Hinweis da ist, gehört außerdem zu den öffentlichen Kennzahlen von WuffChat. Die Probe lädt nur die statische Seite und startet kein Gespräch, sie zählt also auch nicht gegen die Probegespräche der Besucher.
 
-An einer Stelle hinkt das Bild vom Notausgang: Ein Schild prüft man, weil es herunterfallen kann. Hier verschwindet ein Hinweis nur durch eine Änderung im Code, und genau die fängt meist schon der Test ab. Die Probe ist das zweite Netz für alles, was zwischen Repository und Betrieb passiert.
+Ein Schild prüft man, weil es herunterfallen kann. Hier verschwindet ein Hinweis nur durch eine Änderung im Code, und genau die fängt meist schon der Test ab. Die Probe ist das zweite Netz für alles, was zwischen Repository und Betrieb passiert.
 
 Was ich daraus mitnehme: Eine Pflicht aus der Regulierung wird erst dann verlässlich, wenn sie als Test und als Synthetic Monitoring geprüft wird. Und wenn eine Alarmregel fehlende Daten als Fehler wertet, muss die Probe öfter laufen, als Prometheus einen Messwert als aktuell betrachtet.

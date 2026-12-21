@@ -24,6 +24,4 @@ Beim Hausbau ist das die Bauabnahme: Eine Liste von Punkten wird abgehakt, und d
 
 Sind alle Kriterien erfüllt, hakt ein Pull Request sie mit Nachweisen ab, und mein Merge ist die Abnahme. Der Stand bekommt dann die Version `v1.0.0-rc.1`, und bleibt die Plattform 14 Tage ohne blockierenden Vorfall, wird genau dieser Stand zu `v1.0.0`. Die Roadmap von fruehlux hat damit ein klares Ende, und als Nächstes stehen Überwachung und Notfallübung an.
 
-An einer Stelle hinkt das Bild von der Bauabnahme: Ein Haus verändert sich nach dem Einzug kaum. Eine Plattform bekommt jede Woche neue Versionen, deshalb gelten die Kriterien auch nach dem Release weiter.
-
 **Was ich daraus mitnehme:** Release-Kriterien nach dem Muster eines Production Readiness Review machen aus „stabil“ eine prüfbare Aussage. Ein SLO muss zur Architektur passen, und eine Bewährungszeit für den Release Candidate zeigt, ob die Kriterien im Betrieb halten.

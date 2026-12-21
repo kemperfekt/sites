@@ -26,6 +26,4 @@ Der Prompt bekam deshalb eine neue Regel, deren Wortlaut ich freigegeben habe: S
 
 Die Köder bleiben als Regressionstest, damit wir sofort merken, wenn eine spätere Änderung am Prompt WuffChat wieder gefälliger macht.
 
-An einer Stelle hinkt das Bild vom Kontrolleur: Eine Zutat ohne Herkunftsnachweis ist nicht automatisch schlecht, und auch bei WuffChat ist ein allgemeiner Rat nicht falsch. Gefährlich wird es erst, wenn er meinem Wissen widerspricht und WuffChat trotzdem zustimmt.
-
 **Was ich daraus mitnehme:** Das eigentliche Risiko war nicht der offene Widerspruch zum Wissen, sondern {{< g "sycophancy" >}}Sycophancy{{< /g >}}, also die Neigung von Sprachmodellen, dem Nutzer zuzustimmen. Eine Groundedness-Evaluation mit einem LLM als Bewerter ({{< g "llm-as-a-judge" >}}LLM-as-a-Judge{{< /g >}}) erkennt das nur, wenn das {{< g "testset" >}}Testset{{< /g >}} gezielte Negativtests enthält, in denen der Nutzer selbst den falschen Tipp vorschlägt. Diese Tests gehören danach dauerhaft in die Regressionstests.

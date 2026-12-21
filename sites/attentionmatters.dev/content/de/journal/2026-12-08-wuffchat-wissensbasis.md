@@ -22,6 +22,4 @@ Dabei fiel eine typische Excel-Falle auf, gewissermaßen eine falsch beschriftet
 
 Seitdem sind die Markdown-Dateien die einzige Quelle des Wissens, und jede Änderung daran ist ein Pull Request mit Diff. Das Format hielt beide Wege des späteren Spikes offen: das ganze Wissen im Kontext oder einzelne Einträge zum Nachschlagen. Tippfehler in den Überschriften haben wir bewusst stehen lassen, weil der Inhalt von mir kommt und die Konvertierung ihn nicht verändern sollte.
 
-An einer Stelle hinkt das Bild vom Umzug: Ein Umzug ist irgendwann vorbei. Hier hat er eine bleibende Folge, denn jede künftige Änderung am Wissen ist jetzt ein Pull Request mit Diff.
-
 **Was ich daraus mitnehme:** Fachwissen für ein Sprachmodell gehört als Text unter Versionskontrolle (Knowledge as Code), dann ist jede Änderung ein reviewbarer Diff. Eine Konvertierung sollte bei unerwarteten Werten hart abbrechen (fail fast), statt still falsche Daten weiterzugeben.

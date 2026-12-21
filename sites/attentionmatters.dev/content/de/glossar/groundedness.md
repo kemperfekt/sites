@@ -10,4 +10,4 @@ Ein Lebensmittelkontrolleur fragt nicht nur, ob etwas verdorben ist, sondern woh
 
 Groundedness ist wichtig, wenn ein System bewusst nicht das allgemeine Internetwissen wiedergeben soll, sondern eine bestimmte Lehrmeinung. Gemessen wird sie am besten mit einem Bewerter, der die ganze Quelle kennt, und mit Fallen, in denen das Internet etwas anderes empfiehlt.
 
-An einer Stelle hinkt das Bild: Eine Zutat ohne Nachweis ist nicht automatisch schlecht. Auch ein allgemeiner Rat ist nicht falsch, er gehört nur nicht zu dem, wofür das System steht.
+Eine Zutat ohne Nachweis ist nicht automatisch schlecht. Auch ein allgemeiner Rat ist nicht falsch, er gehört nur nicht zu dem, wofür das System steht.

@@ -22,6 +22,4 @@ Fordert eine Anzeige etwas zwingend und zentral, das mir fehlt, passt die Stelle
 
 Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst ab jetzt gegen diese neue Baseline. Offene Stellen wurden danach einmal neu bewertet. Die Shortlist liegt damit näher an dem, was ich realistisch bekommen kann.
 
-An einer Stelle hinkt das Bild vom Bergführer: Er sieht seine Gruppe vor sich. Das Modell kennt mich nur aus dem kurzen Steckbrief, den ich selbst geprüft und freigegeben habe.
-
 **Was ich daraus mitnehme:** Ein kurzes, kuratiertes Kompetenzprofil im Prompt wirkt besser als das ganze Erfahrungsinventar, weil Context Engineering die Frage schärft statt sie zu verwässern. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt, und jede Prompt-Änderung braucht erweiterte Testfälle und eine neue Baseline.

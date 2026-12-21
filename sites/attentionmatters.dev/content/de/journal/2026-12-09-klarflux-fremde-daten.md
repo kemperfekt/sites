@@ -24,6 +24,6 @@ Genau das passierte im ersten Anlauf. Die Begrenzer im fremden Text waren nur ma
 
 In 14 Läufen nach der Korrektur hat das Modell kein einziges Mal die eingeschleuste Antwort gegeben. Einmal ist es bei der Nachbaranzeige auf „unsicher“ ausgewichen, dann bleibt die Stelle auf meiner Shortlist sichtbar. Das Risiko ist kleiner, aber nicht weg, und so steht es auch in der Sicherheitsdokumentation. Am selben Tag kam eine zweite Härtung dazu: Abrufe folgen Weiterleitungen nur zum selben Host und nur über HTTPS, jeder Lauf hat ein Zeitlimit, und Fehlermeldungen landen ohne Inhalte im Log.
 
-An einer Stelle hinkt das Bild von der Poststelle: Ein Mensch erkennt die Absicht hinter so einem Satz. Ein Sprachmodell trennt Daten und Anweisungen nicht zuverlässig, und deshalb braucht es mehrere Schichten statt einer.
+Ein Mensch erkennt die Absicht hinter so einem Satz. Ein Sprachmodell trennt Daten und Anweisungen nicht zuverlässig, und deshalb braucht es mehrere Schichten statt einer.
 
 **Was ich daraus mitnehme:** Gegen Prompt Injection hilft keine einzelne Maßnahme, sondern {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}}: klare Begrenzer, eine zentrale Systemregel, Validierung der Ausgabe im Code und das Entfernen von Steuerzeichen aus fremden Daten. Ob das trägt, zeigen erst adversariale Testfälle im Quality Gate, nicht ein Review.

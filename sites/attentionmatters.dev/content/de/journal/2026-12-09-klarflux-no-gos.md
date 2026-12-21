@@ -24,6 +24,6 @@ Eine zweite Lücke betraf Anzeigen aus E-Mail-Alerts, etwa von LinkedIn, die nur
 
 Stellen mit Konflikt verschwinden jetzt von der Shortlist, aber nicht spurlos: Sie stehen in einer eigenen Liste mit dem Grund. Einer Shortlist kann ich nur vertrauen, wenn ich sehe, was sie weglässt. Die Durchsicht wird kürzer, und meine Aufmerksamkeit geht auf die Stellen, bei denen sich Nachdenken lohnt.
 
-An einer Stelle hinkt das Bild von der Fahrschule: Ein Fahrschüler lernt mit jeder Stunde dazu. Das Modell lernt nicht, gemessen wird nur, ob ich seinem Urteil trauen kann.
+Ein Fahrschüler lernt mit jeder Stunde dazu. Das Modell lernt nicht, gemessen wird nur, ob ich seinem Urteil trauen kann.
 
 **Was ich daraus mitnehme:** Ein Shadow Mode, in dem eine KI-Entscheidung erst protokolliert und gegen echte menschliche Entscheidungen gemessen wird, ist ein sicherer Weg zum Einschalten. Die Trennung von LLM-Extraktion und deterministischer Regel im Code macht die Entscheidung testbar, und die Falsch-Positiv-Rate ist dabei die Kennzahl, die zählt.

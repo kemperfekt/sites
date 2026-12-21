@@ -10,4 +10,4 @@ Das ist wie ein Besucherausweis an der Pforte. Statt einen Generalschlüssel zu 
 
 Weil nichts Dauerhaftes existiert, kann auch nichts dauerhaft gestohlen werden. Die Rechte hängen an einer Rolle mit engen Bedingungen.
 
-An einer Stelle hinkt das Bild: Die Pforte muss dem Gastgeber vertrauen. Bei OIDC ist dieser Vertrauensanker die einmal eingerichtete Verbindung zwischen GitHub und dem Anbieter.
+Die Pforte muss dem Gastgeber vertrauen. Bei OIDC ist dieser Vertrauensanker die einmal eingerichtete Verbindung zwischen GitHub und dem Anbieter.

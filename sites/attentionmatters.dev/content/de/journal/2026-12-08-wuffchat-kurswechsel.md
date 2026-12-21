@@ -24,6 +24,4 @@ Wir haben die alten Entscheidungen nicht geändert, sondern durch neue abgelöst
 
 Beide Wechsel kosteten keine Nacharbeit, weil sie vor der ersten Zeile Anwendungscode kamen. Der Preis steht in den ADRs: Der MVP von WuffChat hängt seitdem an den Stories von fruehlux, und Entwicklung und Betrieb laufen über zwei Anbieter mit getrennten Rechnungen. Dafür wurde WuffChat zum ersten echten Testfall für fruehlux, und seit dem 9. Dezember läuft es dort.
 
-An einer Stelle hinkt das Bild vom Schiff: Wer den Kurs ändert, lässt den alten hinter sich. Ein abgelöster ADR bleibt dagegen mit seiner Begründung im Repository stehen.
-
 **Was ich daraus mitnehme:** Eine geänderte Architekturentscheidung bekommt einen neuen ADR, der den alten ablöst (superseded), statt ihn zu überschreiben. So bleibt die Historie lesbar, und die Konsequenzen der neuen Entscheidung stehen offen da, auch die unbequemen.

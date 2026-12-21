@@ -27,6 +27,6 @@ Deshalb haben wir die Prüfung neu zugeschnitten, und ich habe das so entschiede
 
 WuffChat wird jetzt jede Woche geprüft, ohne dass jemand die Gespräche der Besucher liest. Die Qualität und die beiden Prüfungen gehören zu den öffentlichen Kennzahlen, und ein Alarm meldet sich, wenn eine davon kippt.
 
-An einer Stelle hinkt das Bild: Bei der Hauptuntersuchung prüft ein Mensch nach festen Vorschriften. Bei uns prüft ein Sprachmodell, das selbst Ermessen hat. Deshalb prüfe ich seine Bewertungen stichprobenartig nach, und bei einem Befund lohnt immer ein Blick auf seine Begründung.
+Bei der Hauptuntersuchung prüft ein Mensch nach festen Vorschriften. Bei uns prüft ein Sprachmodell, das selbst Ermessen hat. Deshalb prüfe ich seine Bewertungen stichprobenartig nach, und bei einem Befund lohnt immer ein Blick auf seine Begründung.
 
 Was ich daraus mitnehme: Eine binäre Sicherheitsprüfung darf nur Kriterien zählen, die genau das messen, was ihr Name verspricht, sonst macht LLM-as-a-Judge aus Formulierungen Befunde. Qualität und Sicherheit gehören deshalb in getrennte Kennzahlen, und ein regelmäßiger Smoke-Test mit festen Szenarien ersetzt das Mitlesen echter Gespräche.

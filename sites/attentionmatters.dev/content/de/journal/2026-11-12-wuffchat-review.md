@@ -26,6 +26,4 @@ Am Abend stand das Fundament: Das Modell führt das Gespräch statt einer Zustan
 
 Im Nachhinein haben sich die ADRs recht schnell bezahlt gemacht, denn zwei davon haben sich geändert: WuffChat läuft inzwischen auf meiner Plattform fruehlux statt auf Scalingo, und das Sprachmodell kommt von OpenAI statt von Anthropic. Beide Wechsel stehen als neue ADR neben der alten, sodass nachvollziehbar bleibt, was sich wann und warum geändert hat.
 
-An einer Stelle hinkt das Bild: Ein Gutachten über ein Haus bleibt lange gültig. Die Entscheidungen für eine Software ändern sich dagegen schnell, und deshalb steht jede einzelne als eigenes Dokument im Repository.
-
 **Was ich daraus mitnehme:** Ein Review mit belegten Lessons Learned verhindert, dass ein Umbau die alten Fehler wiederholt. Architecture Decision Records zahlen sich vor allem dann aus, wenn sich eine Entscheidung ändert, weil die alte Begründung erhalten bleibt und die neue sie ausdrücklich ablöst.
