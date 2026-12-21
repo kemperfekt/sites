@@ -2,14 +2,14 @@
 title: "fruehlux"
 outcome: "Immutable cloud platform on which my AI applications run."
 story:
-  - label: "Initial situation"
-    text: "Started in February 2026 as a learning project: I wanted to understand a cloud platform from the ground up."
+  - label: "Starting point"
+    text: "Started as a learning project in February 2026: I wanted to understand a cloud platform from the ground up."
   - label: "Problem"
-    text: "My AI projects need a place where they can run safely, cheaply and reproducibly, without me clicking through consoles."
-  - label: "Approach"
+    text: "My AI projects need a place where they can run safely, cheaply and reproducibly, without my having to click through consoles."
+  - label: "Solution approach"
     text: "Everything immutable from code: Terraform builds the cluster, CI checks every change, Flux delivers from Git. Nothing is changed by hand."
   - label: "Outcome"
-    text: "The infrastructure of my lab. It lets me look under the bonnet and do real research and development, not slides."
+    text: "The platform on which the applications of my software factory run. It lets me look under the bonnet and do real research and development, not slides."
 layout: "project-page"
 mark: "fruehlux"
 project: "fruehlux"
@@ -37,10 +37,10 @@ architecture:
     - { label: "Kurzlebige Credentials (OIDC)", adr: "ADR-0014", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md" }
 performance:
   quality:
-    - { label: "Reliability", norm: "ISO/IEC 25010", text: "Goal: outage reported in ≤ 15 min" }
+    - { label: "Reliability", norm: "ISO/IEC 25010", text: "Goal: outage reported within ≤ 15 min" }
     - { label: "Security", norm: "ISO/IEC 25010", text: "Goal: 0 critical scan findings per change" }
-    - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, without manual work" }
+    - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, with no manual work" }
   source: "Benchmark: DORA State of DevOps Report 2024. Measurement: Blackbox probes from outside, daily export."
-sourceHash: "2e9399ab8df0307a"
+sourceHash: "751ea082c42e55d0"
 machineTranslated: true
 ---
