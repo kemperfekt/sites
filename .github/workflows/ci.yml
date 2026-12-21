@@ -11,7 +11,8 @@ on:
   push:
   pull_request:
     # ready_for_review: the English pages are checked once a draft is ready (ADR-0026).
-    types: [opened, synchronize, reopened, ready_for_review]
+    # labeled, unlabeled: the owner's label red-flag-ok releases red flag findings.
+    types: [opened, synchronize, reopened, ready_for_review, labeled, unlabeled]
 
 permissions:
   contents: read
@@ -74,6 +75,19 @@ jobs:
         run: tools/check.sh
       # Drafts may lag behind; a ready pull request must carry the English
       # pages of its German changes (workflow Translate, ADR-0026 in fruehlux).
+      # Changed German pages and journal posts are matched against the red flag
+      # terms from the secret SITES_RED_FLAGS (never stored here). A finding
+      # fails until the owner sets the label red-flag-ok (docs/tone-of-voice.md).
+      - name: Red flags
+        if: github.event_name == 'pull_request'
+        env:
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          SITES_RED_FLAGS: ${{ secrets.SITES_RED_FLAGS }}
+          RED_FLAG_OK: ${{ contains(github.event.pull_request.labels.*.name, 'red-flag-ok') }}
+          RED_FLAGS_REQUIRED: "true"
+        run: |
+          git fetch --no-tags --quiet origin "$BASE_SHA"
+          python3 tools/check_red_flags.py "$BASE_SHA"
       - name: English pages up to date
         if: github.event_name == 'pull_request' && !github.event.pull_request.draft
         run: python3 tools/translate.py --check

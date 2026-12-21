@@ -25,6 +25,9 @@ python3 tools/translate.py --check || true
 echo "== Tool tests"
 python3 -m unittest discover -s tools -p 'test_*.py'
 
+echo "== Red flags (changed content; terms from SITES_RED_FLAGS or .redflags)"
+python3 tools/check_red_flags.py || true
+
 echo "== Hugo pin (Dockerfile)"
 python3 tools/check_dockerfile_hugo.py
 
