@@ -29,7 +29,7 @@ The project tiles on the home page and on the projects page show the status from
 
 ## Writing
 
-Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice.md): one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing.
+Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice.md): one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in the guide) wait for the owner: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
 
 ## Navigation and look
 

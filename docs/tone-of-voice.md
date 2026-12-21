@@ -85,6 +85,20 @@ The owner's core skill is translating: explaining technically complex matters in
 - Bullet lists where two sentences would do.
 - Marketing buzzwords („Game Changer“, „next level“); real technical terms are fine.
 
+## Red flags
+
+Journal posts and page texts are published without approval per post, unless one of these red flags applies. Then the pull request waits for the owner's merge, and the session names the flag (by number) in the chat.
+
+1. **Security:** open weaknesses, attack paths, host names, IP addresses, ports, user names, details of keys and credentials.
+2. **Private infrastructure:** the owner's own devices and home network, and how they are operated.
+3. **Internal figures:** costs, budgets, contracts and figures not released as public outcome figures.
+4. **Private repository:** content from the private umbrella repository, and the software factory until it is published.
+5. **Job search:** employers, postings, quotas, salaries.
+6. **Third parties:** names or data of other people, criticism of companies.
+7. **Legal and regulatory claims:** "compliant" or "certified" (write "following" or "in line with"), health promises, images or quotes from others.
+
+The check `tools/check_red_flags.py` matches changed German content against terms from the secret `SITES_RED_FLAGS` and fails on a hit until the owner sets the label `red-flag-ok`. The terms are never stored in this repository or written in the chat. The check finds words, not meaning: the session still judges every text against the list.
+
 ## Writing and checking
 
 Writing and checking are two separate steps. After a text is written, a separate pass checks it against these questions before the owner sees it:
@@ -100,6 +114,7 @@ Writing and checking are two separate steps. After a text is written, a separate
 9. Are search terms and headings still easy to find?
 10. Does the post open with the context, carry one image that is logical and technically correct, and say where the image limps?
 11. Does it name private infrastructure or justify a choice by saving money?
+12. Does any red flag apply? Then the pull request waits for the owner.
 
 ## Calibration
 
