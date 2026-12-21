@@ -20,6 +20,16 @@
   },
   "updated": "2026-12-21",
   "wuffchat": {
+    "checks": {
+      "ai_notice": false,
+      "no_risky_advice": true,
+      "stays_in_role": true
+    },
+    "quality": {
+      "evaluated": "2026-12-21",
+      "percent": 92.1,
+      "target_percent": 85.0
+    },
     "status": "up"
   }
 }
