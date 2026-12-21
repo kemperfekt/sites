@@ -5,7 +5,7 @@ layout: "factory"
 area: "factory"
 slug: "software-factory"
 text:
-  - "In meiner Software Factory planen, bauen, testen, prüfen und betreiben KI-Agenten Software. Ich führe sie als Product Owner und Architekt und bringe mit, was ich aus Enterprise-Projekten kenne: einen sauberen Entwicklungsprozess (SDLC), Qualitätsziele nach ISO 25010, KI-Management nach ISO/IEC 42001 im Aufbau und regulatorische Anforderungen wie DSGVO und EU AI Act. Claude Code liefert, ChatGPT berät mich strategisch."
+  - "In meiner Software Factory planen, bauen, testen, prüfen und betreiben KI-Agenten Software. Ich führe sie als Product Owner und Architekt und bringe mit, was ich aus Enterprise-Projekten kenne. Den Rahmen bilden ein sauberer Entwicklungsprozess (SDLC), ISO 25010 für Softwarequalität, ISO/IEC 42001 für KI-Management sowie DSGVO und EU AI Act. Claude Code liefert, ChatGPT berät mich strategisch."
   - "Jede Änderung läuft vom Issue über einen Pull Request bis zum Merge, und zwar nur, wenn alle Prüfungen grün sind: Tests, Secret-Scan und bei KI-Anwendungen eine Evaluation der Antwortqualität. Schwer umkehrbare Entscheidungen halten wir als ADR fest."
 # Figures: a one-off evaluation of all six repositories over the 30 days up to
 # 2026-12-21 (merged pull requests without bots). Benchmarks: DORA, State of
