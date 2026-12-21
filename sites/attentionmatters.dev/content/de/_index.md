@@ -9,7 +9,7 @@ lab: "Attention Matters ist mein Labor dafür. Hier baue ich Software nach Enter
 storyLabel: "Warum ein Labor?"
 story:
   - "Mit KI sind die verfügbaren Ressourcen theoretisch unbegrenzt: so viele Hände und so viel Wissen, wie wir uns leisten können. Der Engpass hat sich verschoben: Es geht nicht mehr darum, wer für uns arbeitet, sondern darum, was wir gut genug verstehen, um es zu delegieren. Mit dem richtigen Wissen können wir unsere Rolle frei wählen, vom Code schreiben bis zur Führung eines ganzen Unternehmens. Und das Wissen wächst dort, wo wir unsere Aufmerksamkeit hinlenken."
-  - "Im Labor entsteht gerade meine Software Factory: ein fester Rahmen, in dem KI-Agenten neue Anwendungen planen, bauen, testen, prüfen und betreiben."
+  - "Im Labor entsteht gerade meine Software Factory: ein fester Rahmen, in dem KI-Agenten neue Anwendungen planen, bauen, testen und prüfen."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
