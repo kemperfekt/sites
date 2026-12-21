@@ -18,6 +18,14 @@
     },
     "status": "up"
   },
+  "klarflux": {
+    "days_to_application": 3.4,
+    "last_run": "2026-12-21",
+    "precision_percent": 11.0,
+    "recall_estimated": true,
+    "recall_percent": null,
+    "status": "up"
+  },
   "updated": "2026-12-21",
   "wuffchat": {
     "checks": {
