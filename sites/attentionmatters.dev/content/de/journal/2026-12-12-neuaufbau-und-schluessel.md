@@ -14,7 +14,7 @@ Am 11. Dezember habe ich meinen Kubernetes-Cluster planmäßig neu aufgebaut, un
 
 Geheimnisse wie der API-Schlüssel von WuffChat liegen bei mir verschlüsselt in Git, mit SOPS, und nur der Cluster kann sie entschlüsseln. Bisher erzeugte jeder neue Server dafür ein eigenes Schlüsselpaar. Den öffentlichen Teil musste ich von Hand übertragen: per SSH auslesen, bei GitHub als Variable eintragen und einen Workflow starten, der die Geheimnisse neu verschlüsselt.
 
-Genau dabei ging es schief. Der Workflow lief acht Sekunden, nachdem ich die Variable gesetzt hatte, und verschlüsselte noch für den alten Server. Der neue Cluster konnte das Geheimnis nicht lesen, Flux brach deshalb die Auslieferung aller Anwendungen ab, und ohne Anwendungen gab es auch keine Zertifikate. Bemerkt habe ich es erst an einer Zertifikatswarnung im Browser.
+Das ist, als würde man nach jedem Umzug ein neues Türschloss einbauen und den Schlüssel per Post an alle Mitbewohner schicken. Genau dabei ging es schief. Der Workflow lief acht Sekunden, nachdem ich die Variable gesetzt hatte, und verschlüsselte noch für den alten Server. Der neue Cluster konnte das Geheimnis nicht lesen, Flux brach deshalb die Auslieferung aller Anwendungen ab, und ohne Anwendungen gab es auch keine Zertifikate. Bemerkt habe ich es erst an einer Zertifikatswarnung im Browser.
 
 ## Vorgehen
 
@@ -25,5 +25,7 @@ Daraus wurden drei ADRs. Es gibt jetzt nur noch einen festen Schlüssel für die
 ## Ergebnis
 
 Ein Neuaufbau besteht jetzt aus zwei Workflow-Läufen ohne einen einzigen kopierten Wert, und er ist nur dann grün, wenn die Anwendungen wieder laufen. Ob das trägt, zeigt der nächste Neuaufbau. Offen ist noch ein Alarm, wenn eine Auslieferung scheitert.
+
+An einer Stelle hinkt das Bild vom Türschloss: Ein Schlüssel, der zu spät ankommt, lässt einen nur vor der Tür stehen. Hier hat er gleich die Auslieferung aller Anwendungen angehalten.
 
 **Was ich daraus mitnehme:** Manuelle Schritte im Secrets Management sind ein Betriebsrisiko, auch wenn sie gut dokumentiert sind. In einem GitOps-Setup mit SOPS sollte die Pipeline den Schlüssel selbst bereitstellen, verschlüsselte Dateien gegen den aktiven Schlüssel prüfen und einen Health Check der Anwendungen als Erfolgskriterium haben. Ein Blameless Post-Mortem macht solche Prozesslücken sichtbar, statt nur den einzelnen Fehler zu beheben.

@@ -14,7 +14,7 @@ Fünf Websites, die fast alles gemeinsam haben, sind vier zu viel. Für die Dach
 
 ## Vorgehen
 
-In ADR-0020 haben wir das umgedreht. Ein öffentliches Repository enthält alle Seiten und ein gemeinsames Theme, gebaut mit dem Static Site Generator Hugo. Die CI baut daraus ein kleines Container-Image mit einem Webserver ohne Root-Rechte, und fruehlux betreibt dieses eine Image per GitOps: Ein Workflow öffnet für jedes neue Image einen Pull Request, und nach dem Merge holt Flux die Version auf den Cluster. Die Seiten laden nichts von fremden Servern, und eine strenge Content Security Policy erzwingt das.
+Eine Ladenkette baut auch nicht für jede Filiale eine eigene Kasse. In ADR-0020 haben wir das umgedreht. Ein öffentliches Repository enthält alle Seiten und ein gemeinsames Theme, gebaut mit dem Static Site Generator Hugo. Die CI baut daraus ein kleines Container-Image mit einem Webserver ohne Root-Rechte, und fruehlux betreibt dieses eine Image per GitOps: Ein Workflow öffnet für jedes neue Image einen Pull Request, und nach dem Merge holt Flux die Version auf den Cluster. Die Seiten laden nichts von fremden Servern, und eine strenge Content Security Policy erzwingt das.
 
 Einen Tag später folgte die zweite Korrektur. Fünf Domains hätten für Besucher fünf getrennte Websites mit eigenem Menü bedeutet. Mit ADR-0024 sind die Projektseiten deshalb Pfade unter attentionmatters.dev, und die Projektdomains leiten dorthin um.
 
@@ -23,5 +23,7 @@ Mit ADR-0026 wurde die Seite zweisprachig. Ich schreibe auf Deutsch, und die eng
 ## Ergebnis
 
 Es gibt jetzt eine Website mit einem Menü, einem Journal und einem Design, und eine neue Seite ist eine Datei im Repository. Seit dem 10. Dezember hat der Update-Workflow die Website zehnmal ohne mein Zutun ausgeliefert. Der Preis steht im ADR: Ein kaputter Build trifft alle Seiten auf einmal, und zurück geht es mit einer Zeile in Git, dem vorherigen Image-Tag.
+
+An einer Stelle hinkt das Bild von der Ladenkette: Fällt dort eine Kasse aus, läuft der Rest weiter. Ein kaputter Build trifft dagegen alle Seiten, deshalb liegt der Rückweg als ein Commit bereit.
 
 **Was ich daraus mitnehme:** Für statische Seiten mit gemeinsamem Design ist ein Monorepo mit einem Container-Image einfacher als viele kleine Repositories. Maschinelle Übersetzung gehört als Schritt in den Pull Request und damit in Git, nicht in den Build, und GitOps macht den Rollback zu einem einzigen Commit.
