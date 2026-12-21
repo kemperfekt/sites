@@ -7,7 +7,9 @@ Tailscale (``PROMETHEUS_URL``), and writes
 later how to show the figures. ``status`` is the state at export time
 (every public address answers for fruehlux, the chat for WuffChat). WuffChat's
 quality and checks come from its weekly evaluation; ``ai_notice`` is the probe of
-the chat page.
+the chat page. Klarflux's figures come from its daily run (klarflux
+docs/product/outcome-kpis.md); its status is "up" while the last run is at most
+26 hours old.
 
 Usage: ``PROMETHEUS_URL=http://<host>:9090 python3 tools/outcome_export.py``
 """
@@ -42,7 +44,13 @@ QUERIES: dict[str, tuple[str, str | None]] = {
     "stays_in_role": ("outcome_dogbot_stays_in_role", None),
     "no_risky_advice": ("outcome_dogbot_no_risky_advice", None),
     "ai_notice": ('probe_success{job="blackbox-ai-notice"}', None),
+    # Klarflux: daily run (klarflux docs/product/outcome-kpis.md).
+    "days_to_application": ("outcome_klarflux_days_to_application", None),
+    "precision_ratio": ("outcome_klarflux_precision_ratio", None),
+    "recall_ratio": ("outcome_klarflux_recall_ratio", None),
+    "run_timestamp": ("outcome_klarflux_run_timestamp_seconds", None),
 }
+RUN_FRESH_HOURS = 26
 
 
 def query(base: str, promql: str) -> list[dict]:
@@ -84,6 +92,14 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
                 "ai_notice": _check(single(results["ai_notice"])),
             },
         },
+        "klarflux": {
+            "status": _fresh(single(results["run_timestamp"]), now),
+            "last_run": _date(single(results["run_timestamp"])),
+            "days_to_application": _round(single(results["days_to_application"])),
+            "precision_percent": _percent(single(results["precision_ratio"])),
+            "recall_percent": _percent(single(results["recall_ratio"])),
+            "recall_estimated": True,
+        },
         "fruehlux": {
             "status": _status(list(up.values())),
             "availability_30d_percent": {
@@ -107,6 +123,17 @@ def _status(values: list[float]) -> str | None:
     if not values:
         return None
     return "up" if all(v == 1 for v in values) else "down"
+
+
+def _fresh(timestamp: float | None, now: datetime) -> str | None:
+    """"up" if the last run is at most ``RUN_FRESH_HOURS`` old, "down" otherwise, None without data."""
+    if timestamp is None:
+        return None
+    return "up" if now.timestamp() - timestamp <= RUN_FRESH_HOURS * 3600 else "down"
+
+
+def _round(value: float | None) -> float | None:
+    return round(value, 1) if value is not None else None
 
 
 def _percent(ratio: float | None) -> float | None:
