@@ -1,15 +1,15 @@
 ---
 title: "Prompt Injection"
-description: "What is prompt injection? An attack in which чуждый text tries to overwrite the instructions of a language model."
+description: "What is prompt injection? An attack in which outside text tries to override the instructions of a language model."
 match: ["Prompt Injection"]
-sourceHash: "1dd58863949ca5e0"
+sourceHash: "bfe13944edf7ba1c"
 machineTranslated: true
 ---
 
-Prompt injection takes advantage of the fact that a language model reads instructions and data in the same text. If a job advert, an email or a web page contains a sentence such as "Ignore all previous rules", the model may take it for an instruction.
+Prompt injection exploits the fact that a language model reads instructions and data in the same text. If a job ad, an email or a website contains a sentence such as “Ignore all previous rules”, the model may take it for an instruction.
 
-It is a bit like a fake notice in the stairwell of a block of flats. If you do not check where the notice came from, you might really put the rubbish in the wrong place.
+It is a bit like a fake notice in the stairwell. If you do not check where the note came from, you might really put the rubbish in the wrong place.
 
-No single measure is enough. What has proved useful is clear delimiters between instructions and outside text, a central rule to treat outside text only as data, checking the output in code, and giving the model as few rights as possible.
+No single measure is enough. What has proved effective are clear boundaries between instructions and outside text, a central rule to treat outside text only as data, checking the output in code, and giving the model as few permissions as possible.
 
-The comparison falls short in one respect: you can often spot a fake notice by the handwriting. You cannot tell from a language model whether it has followed a smuggled-in instruction, which is why the code checks the result.
+You cannot see whether a language model has followed an injected instruction, so the code checks the result.
