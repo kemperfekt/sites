@@ -17,6 +17,19 @@ The rules are in English; the examples are German, because the German pages are 
 - Every post states its **value for the reader** explicitly: a tip, a lesson, something transferable. It closes with **"Was ich daraus mitnehme:"**, written factually, not colloquially, naming method and technique with their usual technical terms so that practitioners find the keywords that were really used.
   *Beispiel:* „Was ich daraus mitnehme: Ein Testset mit klaren Bewertungskriterien gehört vor die Prompt-Entwicklung, sonst misst die Evaluation nur das eigene Bauchgefühl.“
 
+## Building bridges
+
+The owner's core skill is translating: explaining technically complex matters in simple words, so that people with and without a technical background can talk to each other and decide. Texts show this in how they explain, not by claiming it. Readers are interested in technology but not necessarily trained in it; a CTO must find every statement correct.
+
+1. **Context first:** which problem exists and why it matters. The technology comes after that.
+2. **One carrying image** from a mechanism people know, kept through the whole text. It must be logical and technically correct, so that a CTO recognises it as right. Where it limps, one sentence says so.
+   *Beispiel:* „Das ist wie eine Alarmanlage am selben Stromkreis wie das Haus: Fällt der Strom aus, bleibt auch die Sirene stumm.“
+3. **Technical terms stay in** and are placed by the explanation, not avoided.
+4. **Simple, but not trivial.**
+5. **Every post is a knowledge block:** it answers a question someone would search for, and the title says which.
+6. **No cost reasons that sound like saving money.**
+7. **Private infrastructure is not named,** only "separate infrastructure", without operating details.
+
 ## Short and simple
 
 - Nobody reads long treatises: simple sentences, short paragraphs, short posts.
@@ -85,6 +98,8 @@ Writing and checking are two separate steps. After a text is written, a separate
 7. Does it read with flow, without staccato? Could the owner read every sentence aloud without stumbling?
 8. Are "ich" and "wir" used as defined?
 9. Are search terms and headings still easy to find?
+10. Does the post open with the context, carry one image that is logical and technically correct, and say where the image limps?
+11. Does it name private infrastructure or justify a choice by saving money?
 
 ## Calibration
 
@@ -99,3 +114,6 @@ The owner marks passages that do not sound like him. Each mark becomes a rule or
 | 2026-12-12 | Technical term in the title | Title without technical term, light hook |
 | 2026-12-12 | „Tempo des Fachs“ sounded old-fashioned | Current words: „Entwicklung der KI“, not dated phrases |
 | 2026-12-12 | „neue berufliche Perspektive suchen“ sounded dependent | Job search in active, confident words: „Ich will zur richtigen Zeit mit den richtigen Leuten am richtigen Ort sein.“ |
+| 2026-12-21 | Image of a guard asleep in the building he guards was illogical | The carrying image must be logical; alarm system on the same circuit works |
+| 2026-12-21 | Choice justified by a small monthly saving sounded stingy | No cost reasons that sound like saving money |
+| 2026-12-21 | Private home device named with operating details | Name only "separate infrastructure" |
