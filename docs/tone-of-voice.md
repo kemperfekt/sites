@@ -132,3 +132,4 @@ The owner marks passages that do not sound like him. Each mark becomes a rule or
 | 2026-12-21 | Image of a guard asleep in the building he guards was illogical | The carrying image must be logical; alarm system on the same circuit works |
 | 2026-12-21 | Choice justified by a small monthly saving sounded stingy | No cost reasons that sound like saving money |
 | 2026-12-21 | Private home device named with operating details | Name only "separate infrastructure" |
+| 2026-12-21 | Title halfway between technique and image felt clumsy | Title either names the image or stays close to the technique, not in between |
