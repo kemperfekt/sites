@@ -27,4 +27,4 @@ Ein Schritt, der nichts liefert, obwohl er etwas hätte liefern sollen, fällt j
 
 An einer Stelle hinkt das Bild von der Fabrik: Dort sind die Teile gleich, und eine Stichprobe sagt viel über die ganze Kiste. Stellenanzeigen sind sehr verschieden, und 20 pro Woche zeigen eher eine Richtung als einen Beweis. Deshalb zählt der Wert über mehrere Wochen.
 
-Was ich daraus mitnehme: Silent Failures findet man nicht mit Fehlerbehandlung, sondern mit Health Checks, die Ausgaben gegen Erwartungen aus den Eingaben prüfen. Und wer filtert, sollte nicht nur prüfen, was durchkommt, sondern mit einer Stichprobe aus dem Aussortierten auch messen, was verloren geht, im Fachjargon den Recall.
+Was ich daraus mitnehme: Silent Failures findet man nicht mit Fehlerbehandlung, sondern mit Health Checks, die Ausgaben gegen Erwartungen aus den Eingaben prüfen. Und wer filtert, sollte nicht nur prüfen, was durchkommt, sondern mit einer Stichprobe aus dem Aussortierten auch messen, was verloren geht, im Fachjargon den {{< g "precision-und-recall" >}}Recall{{< /g >}}.

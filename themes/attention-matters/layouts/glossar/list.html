@@ -1,0 +1,18 @@
+{{ define "main" }}
+{{- /* Glossary: one entry per term, alphabetical (schema.org DefinedTermSet as microdata, no script). */ -}}
+<div itemscope itemtype="https://schema.org/DefinedTermSet">
+<div class="page-head">
+  <h1 class="ptitle" itemprop="name">{{ .Title }}</h1>
+  {{ with .Description }}<p class="psub" itemprop="description">{{ . }}</p>{{ end }}
+</div>
+<div class="prose">{{ .Content }}</div>
+<ul class="group">
+  {{- range .Pages.ByTitle }}
+  <li itemprop="hasDefinedTerm" itemscope itemtype="https://schema.org/DefinedTerm"><a class="row" href="{{ .RelPermalink }}" itemprop="url">
+    <span class="tx"><span class="tt" itemprop="name">{{ .Title }}</span><span class="mt" itemprop="description">{{ .Description }}</span></span>
+    <span class="chev" aria-hidden="true">›</span>
+  </a></li>
+  {{- end }}
+</ul>
+</div>
+{{ end }}

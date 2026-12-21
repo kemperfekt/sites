@@ -10,11 +10,11 @@ tags: ["fruehlux", "release", "slo", "betrieb", "adr"]
 
 ## Kontext
 
-„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux laufen inzwischen meine Websites und WuffChat, die Anwendungen sind also weiter als der Betrieb darunter. Von neun MVP-Stories waren sechs fertig, offen waren noch Überwachung, Runbook und Notfallübung. Mein Ziel geht aber über das MVP hinaus: Die Plattform soll ohne tägliche Pflege laufen und sich nach Störungen selbst wieder in den gewollten Zustand bringen.
+„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux laufen inzwischen meine Websites und WuffChat, die Anwendungen sind also weiter als der Betrieb darunter. Von neun MVP-Stories waren sechs fertig, offen waren noch Überwachung, {{< g "runbook" >}}Runbook{{< /g >}} und Notfallübung. Mein Ziel geht aber über das MVP hinaus: Die Plattform soll ohne tägliche Pflege laufen und sich nach Störungen selbst wieder in den gewollten Zustand bringen.
 
 ## Vorgehen
 
-Wir haben uns zuerst angesehen, wie die Branche das handhabt. Ein Release Candidate ist eine Version, die man für auslieferbar hält und ab der nur noch Fehlerbehebungen dazukommen. Im Betrieb gibt es dazu den Production Readiness Review, eine Checkliste aus Überwachung, Alarmen, Runbooks, Wiederherstellung und Sicherheit.
+Wir haben uns zuerst angesehen, wie die Branche das handhabt. Ein {{< g "release-candidate" >}}Release Candidate{{< /g >}} ist eine Version, die man für auslieferbar hält und ab der nur noch Fehlerbehebungen dazukommen. Im Betrieb gibt es dazu den Production Readiness Review, eine Checkliste aus Überwachung, Alarmen, Runbooks, Wiederherstellung und Sicherheit.
 
 Drei Wege standen zur Wahl: den heutigen Stand einfach stabil nennen, einen Release Candidate mit Kriterien und Bewährungszeit oder vorher eine komplette Enterprise-Basis mit signierten Images und zweiter Umgebung. Der erste Weg schied aus, weil der Ausfall vom 11. Dezember im Browser aufgefallen war und nicht durch einen Alarm. Der dritte hätte rund vier Tage und mehr Speicher auf einem Server mit 4 GB gekostet. Also wurde es der mittlere Weg.
 

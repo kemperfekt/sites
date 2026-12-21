@@ -10,7 +10,7 @@ tags: ["klarflux", "evaluation", "quality-gate", "llm", "ci"]
 
 ## Kontext
 
-klarflux hatte eine Evaluation, die rot wurde, obwohl sich am Code nichts geändert hatte, und ein Signal, das ohne Grund rot ist, sagt nichts mehr aus. Es war wie eine Personenwaage, die bei jedem Wiegen etwas anderes zeigt: Wer einmal wiegt und gegen eine feste Grenze vergleicht, erschrickt mitunter ohne Grund.
+klarflux hatte eine {{< g "evaluation" >}}Evaluation{{< /g >}}, die rot wurde, obwohl sich am Code nichts geändert hatte, und ein Signal, das ohne Grund rot ist, sagt nichts mehr aus. Es war wie eine Personenwaage, die bei jedem Wiegen etwas anderes zeigt: Wer einmal wiegt und gegen eine feste Grenze vergleicht, erschrickt mitunter ohne Grund.
 
 Die KI-Schritte in klarflux, etwa die Einschätzung, ob eine Stelle zu meinem Profil passt, werden mit einem synthetischen Testsatz geprüft: erfundene Anzeigen, für die das richtige Ergebnis feststeht. Bisher lief diese Prüfung einmal und verglich gegen feste 80 Prozent. Sprachmodelle antworten aber nicht jedes Mal gleich, und so war die Prüfung auf dem unveränderten Hauptstand an zwei Tagen rot, einmal wegen zweier fehlender Antworten und einmal wegen einer abgeschnittenen Antwort.
 
@@ -30,4 +30,4 @@ Auf dem unveränderten Stand ist das Gate jetzt in jedem Lauf grün, und die Zus
 
 An einer Stelle hinkt das Bild von der Waage: Eine Waage schwankt zufällig in beide Richtungen. Ein Sprachmodell schwankt vor allem bei bestimmten Grenzfällen, und deshalb bekommt jeder Schritt seine eigene Baseline.
 
-**Was ich daraus mitnehme:** LLM-Ausgaben sind nicht deterministisch, deshalb ist ein einzelner Lauf gegen eine feste Schwelle kein verlässlicher Test. Ein belastbares Quality Gate braucht eine gemessene Baseline der normalen Streuung, den Median über mehrere Läufe und harte Fehlerklassen, die unabhängig von jeder Quote durchfallen. So wird aus einem Flaky Test wieder ein Signal, auf das man Merge-Entscheidungen stützen kann.
+**Was ich daraus mitnehme:** LLM-Ausgaben sind nicht deterministisch, deshalb ist ein einzelner Lauf gegen eine feste Schwelle kein verlässlicher Test. Ein belastbares {{< g "quality-gate" >}}Quality Gate{{< /g >}} braucht eine gemessene Baseline der normalen Streuung, den Median über mehrere Läufe und harte Fehlerklassen, die unabhängig von jeder Quote durchfallen. So wird aus einem Flaky Test wieder ein Signal, auf das man Merge-Entscheidungen stützen kann.

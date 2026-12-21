@@ -1,0 +1,20 @@
+{{ define "main" }}
+{{- /* One glossary term (schema.org DefinedTerm as microdata) and the posts that link to it. */ -}}
+{{- $glossary := site.GetPage "/glossar" -}}
+{{- $link := printf "{{< g \"%s\" >}}" .File.ContentBaseName -}}
+<article class="post-single" itemscope itemtype="https://schema.org/DefinedTerm">
+  <link itemprop="inDefinedTermSet" href="{{ $glossary.RelPermalink }}">
+  <p class="crumb"><a href="{{ $glossary.RelPermalink }}">{{ $glossary.Title }}</a></p>
+  <h1 class="ptitle" itemprop="name">{{ .Title }}</h1>
+  <meta itemprop="description" content="{{ .Description }}">
+  <div class="prose">{{ .Content }}</div>
+  {{- $posts := slice }}
+  {{- range where site.RegularPages "Section" "in" (slice "journal" "glossar") }}
+    {{- if in .RawContent $link }}{{ $posts = $posts | append . }}{{ end }}
+  {{- end }}
+  {{- with $posts }}
+  <h2 class="month">{{ T "glossaryUsedIn" }}</h2>
+  <ul class="group">{{ range sort . "Date" "desc" }}{{ if eq .Section "journal" }}{{ partial "post-row.html" . }}{{ else }}<li><a class="row" href="{{ .RelPermalink }}"><span class="tx"><span class="tt">{{ .Title }}</span><span class="mt">{{ $glossary.Title }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>{{ end }}{{ end }}</ul>
+  {{- end }}
+</article>
+{{ end }}

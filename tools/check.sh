@@ -19,6 +19,9 @@ done
 echo "== Site rules (links, no external resources, nginx hosts)"
 python3 tools/check_sites.py "$out"
 
+echo "== Glossary links (first use of each term)"
+python3 tools/link_glossary.py --check
+
 echo "== English pages (informational; binding for ready pull requests in CI)"
 python3 tools/translate.py --check || true
 

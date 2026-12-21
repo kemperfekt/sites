@@ -14,7 +14,7 @@ Eine Adresse, die sich bei jedem Neuaufbau ändert, taugt nicht als Eingang, so 
 
 ## Vorgehen
 
-Die Adressen sind jetzt eigene Ressourcen in Terraform, sogenannte Primary IPs, die einen Neuaufbau überleben und gegen Löschen geschützt sind. Ein Load Balancer hätte das auch gelöst, aber mit einem zusätzlichen Baustein und verdeckter Besucheradresse.
+Die Adressen sind jetzt eigene Ressourcen in {{< g "terraform" >}}Terraform{{< /g >}}, sogenannte Primary IPs, die einen Neuaufbau überleben und gegen Löschen geschützt sind. Ein Load Balancer hätte das auch gelöst, aber mit einem zusätzlichen Baustein und verdeckter Besucheradresse.
 
 Heikel war die Übernahme der laufenden Adressen. Der Terraform-Plan im Pull Request zeigte eine harmlos aussehende Änderung am Server, doch im Code des Hetzner-Providers stand, dass er dafür den Server ausschalten und die Adresse abziehen würde. Wir haben das Feld deshalb bewusst ignorieren lassen, und die Merge-Regel lautete: Zeigt der Plan irgendeine Änderung am Server, wird nicht gemergt.
 

@@ -14,7 +14,7 @@ Eigentlich sollte klarflux nur eine kleine Prüfung dazulernen: die Muss-Kriteri
 
 ## Vorgehen
 
-Im Post-Mortem haben wir die Ursache gesucht und nicht einen Schuldigen. Jeder KI-Schritt in klarflux war in einer eigenen Agenten-Session entstanden, jeweils als Kopie des vorherigen. Das Lesen der Texte, das Bilden der Stapel und das Auswerten der Antworten gab es dadurch bis zu viermal, und zwei Module hatten über 600 Zeilen. Ein fünfter Schritt musste also überall etwas anfassen. Ein Code-Review vier Tage vorher hatte genau das gefunden, aber bei der Planung hat es niemand berücksichtigt.
+Im {{< g "post-mortem" >}}Post-Mortem{{< /g >}} haben wir die Ursache gesucht und nicht einen Schuldigen. Jeder KI-Schritt in klarflux war in einer eigenen Agenten-Session entstanden, jeweils als Kopie des vorherigen. Das Lesen der Texte, das Bilden der Stapel und das Auswerten der Antworten gab es dadurch bis zu viermal, und zwei Module hatten über 600 Zeilen. Ein fünfter Schritt musste also überall etwas anfassen. Ein Code-Review vier Tage vorher hatte genau das gefunden, aber bei der Planung hat es niemand berücksichtigt.
 
 Ich war davon ausgegangen, dass regelmäßiges Aufräumen vereinbart ist, und das war es nicht. Es war wie in einer WG ohne Putzplan: Niemand ist schuld, jeder stellt sein Geschirr nur kurz ab, und irgendwann ist kein Teller mehr sauber. Agenten haben kein Gefühl für Zeit, aber sie können messen, wie viel Code eine Änderung berührt. Wir hatten sie nur nie darum gebeten.
 

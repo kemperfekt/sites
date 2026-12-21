@@ -1,0 +1,7 @@
+{{- /* Glossary link: {{< g "key" >}}visible text{{< /g >}}, key = file name in content/<lang>/glossar/. */ -}}
+{{- $key := .Get 0 -}}
+{{- with site.GetPage (printf "/glossar/%s" $key) -}}
+<a class="term" href="{{ .RelPermalink }}" title="{{ .Description }}">{{ $.Inner }}</a>
+{{- else -}}
+{{- errorf "glossary entry %q missing (%s)" $key $.Position -}}
+{{- end -}}
