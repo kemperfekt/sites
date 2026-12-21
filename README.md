@@ -25,7 +25,7 @@ A project page is a content file with `layout: "project-page"` and the front mat
 - **Leistung** shows the project's status and figures from `data/outcome.json` (see *Outcome figures*; the figures of a project are laid out in `partials/figures/<mark>.html`), its hypotheses (`performance.hypotheses`, until then a placeholder) and its quality goals with their standard (`performance.quality`: `label`, `norm`, `text`), plus an optional `performance.source` line and `performance.note` for a project without figures.
 - **Architektur** shows six fixed facts (`architecture.facts`: `type`, `runtime`, `tech`, `model`, `gdpr`, `cost`), a diagram (`partials/diagrams/<mark>.html`, labels in `i18n/`) and at most three decisions and three security points (`architecture.decisions`, `architecture.security`: `label`, optional `adr` and `url`). Only what the project's public repository already states goes here; no hosts, ports or configuration. A project without them shows `architecture.note`.
 
-The project tiles on the home page and on the projects page show the status from `data/outcome.json` (`preparing = true` in `params.projects` shows "In Vorbereitung") and link to the tab *Leistung*.
+The project tiles on the home page and on the projects page show the status from `data/outcome.json` (`preparing = true` in `params.projects` shows "In Vorbereitung"); the whole tile links to the project page.
 
 ## Writing
 

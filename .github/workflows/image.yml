@@ -52,6 +52,11 @@ jobs:
             host=$(basename "$dir")
             curl -fsSL -o /dev/null -H "Host: $host" http://localhost:8080/
             curl -fsS -o /dev/null -H "Host: $host" http://localhost:8080/css/tokens.css
+            # Every static file is served as is; a folder missing in the nginx map gets a language redirect.
+            (cd "$dir/static" && find . -type f -printf '%P\n') | while read -r file; do
+              status=$(curl -s -o /dev/null -w '%{http_code}' -H "Host: $host" "http://localhost:8080/$file")
+              test "$status" = 200 || { echo "$host/$file: $status"; exit 1; }
+            done
             echo "$host ok"
           done
           # Language redirect (ADR-0026 in fruehlux): German browsers to /de/, others to /en/.

@@ -115,8 +115,8 @@ mark = "attention-matters"
 # Full name and portrait photo, approved by the owner for the pages
 # (photo approved 2026-12-21; metadata stripped).
 author = "Philipp Kemper"
-photo = "/img/philipp-kemper-480.jpg"
-photoSmall = "/img/philipp-kemper-192.jpg"
+photo = "/images/philipp-kemper-480.jpg"
+photoSmall = "/images/philipp-kemper-192.jpg"
 description = "Attention shapes growth. A lab for AI agents, LLM engineering and evaluation, platform engineering and local language models."
 # Wording of the stance line is still open (separate session).
 stance = ""
