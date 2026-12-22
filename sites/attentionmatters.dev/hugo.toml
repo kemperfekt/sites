@@ -78,6 +78,9 @@ weight = 2
 glossar = "/glossary/:contentbasename/"
 [languages.en.permalinks.section]
 glossar = "/glossary/"
+# A language with its own permalinks does not inherit the global ones.
+[languages.en.permalinks.term]
+projects = "/journal/:slug/"
 [languages.en.outputs]
 home = ["html", "llms"]
 [languages.en.params]

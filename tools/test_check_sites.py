@@ -36,6 +36,11 @@ class CheckSiteTests(unittest.TestCase):
         }
         self.assertEqual(site_with(files), [])
 
+    def test_page_hidden_by_redirect_fails(self):
+        self.assertEqual(site_with({"en/projects/index.html": page()}), [])
+        problems = site_with({"en/projects/klarflux/index.html": page()})
+        self.assertTrue(any("hidden by the redirect" in p for p in problems))
+
     def test_external_script_fails(self):
         problems = site_with({"index.html": page('<script src="https://cdn.example.com/a.js"></script>')})
         self.assertTrue(any("script tag" in p for p in problems))
