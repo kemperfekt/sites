@@ -10,7 +10,7 @@ tags: ["klarflux", "ki", "skills", "claude", "bewerbung", "review"]
 
 ## Kontext
 
-Mehr Regeln machen einen Text nicht besser, wenn derselbe Blick schreibt und prüft. klarflux hilft mir beim Schreiben von Anschreiben und Lebenslauf, mit einem Skill, den ich in einer Claude-Session aufrufe, und jede Aussage muss sich auf einen Eintrag in meinem Erfahrungsinventar stützen. Trotzdem habe ich an jedem Entwurf noch ein bis zwei Stunden nachgearbeitet. Zwei Ursachen zeigten sich: Das Anschreiben begann oft mit einer über zehn Jahre alten Geschichte, und die Passung zur Stelle wurde erst ganz am Ende geprüft, als die Entwürfe schon fertig vor mir lagen.
+Mehr Regeln machen einen Text nicht besser, wenn derselbe Blick schreibt und prüft. klarflux hilft mir beim Schreiben von Anschreiben und Lebenslauf, mit einem Skill, den ich in einer Claude-Session aufrufe, und jede Aussage muss sich auf einen Eintrag in meinem Erfahrungsinventar stützen. Trotzdem habe ich an jedem Entwurf noch ein bis zwei Stunden nachgearbeitet. Zwei Ursachen zeigten sich: Das Anschreiben begann oft mit einer Anekdote statt mit der Aufgabe, um die es in der Rolle geht, und die Passung zur Stelle wurde erst ganz am Ende geprüft, als die Entwürfe schon fertig vor mir lagen.
 
 ## Vorgehen
 
@@ -24,4 +24,4 @@ Ich bekomme die Entwürfe erst zu sehen, wenn beide Rollen fertig sind, und lese
 
 Beide Rollen übernimmt dasselbe Modell, unabhängig ist die Prüfung also nur so weit, wie der Kontext getrennt ist.
 
-**Was ich daraus mitnehme:** Ein Generator-Critic-Muster mit getrenntem Kontext für Erstellung und Review findet mehr als ein einzelner Prompt mit immer mehr Regeln. Ein kurzes Briefing mit wenigen Kernanforderungen ist dabei der eigentliche Hebel, weil beide Rollen am selben Maßstab arbeiten. Der Mensch bleibt die letzte Prüfung (Human in the Loop).
+**Was ich daraus mitnehme:** Ein Generator-Critic-Muster trennt den Kontext von Erstellung und Review, damit die Prüfung unvoreingenommen liest. Ein kurzes Briefing mit wenigen Kernanforderungen gibt beiden Rollen denselben Maßstab. Der Mensch bleibt die letzte Prüfung (Human in the Loop).

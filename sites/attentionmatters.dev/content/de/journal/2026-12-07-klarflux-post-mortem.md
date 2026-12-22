@@ -10,7 +10,7 @@ tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring", "technis
 
 ## Kontext
 
-Eigentlich sollte klarflux nur eine kleine Prüfung dazulernen: die Muss-Kriterien einer Anzeige mit meinen No-Gos abgleichen, etwa viel Reisen. Am Ende des Tages waren es 13 Pull Requests in etwa vier Stunden, ich hatte den Überblick verloren, und eine Abweichung vom Akzeptanzkriterium war gemergt, ohne dass ich darüber entschieden hatte. Kaputt war nichts, aber der Tag war mir ein [Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md) wert.
+Eigentlich sollte klarflux nur eine kleine Prüfung dazulernen: die Muss-Kriterien einer Anzeige mit meinen Ausschlusskriterien abgleichen. Am Ende des Tages waren es 13 Pull Requests in etwa vier Stunden, bei mehreren Sessions nebeneinander war der Überblick weg, und eine Abweichung vom Akzeptanzkriterium war gemergt, ohne dass ich darüber entschieden hatte. Kaputt war nichts, aber der Tag war mir ein [Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md) wert.
 
 ## Vorgehen
 
@@ -20,6 +20,8 @@ Ich war davon ausgegangen, dass regelmäßiges Aufräumen vereinbart ist, und da
 
 ## Ergebnis
 
-Jede Story bekommt jetzt vorab eine Größe von S bis XL, gemessen am Code, den sie berührt. Eine Abweichung vom Akzeptanzkriterium ist eine Frage an mich, bevor der Pull Request entsteht. Es arbeitet immer nur eine Session gleichzeitig, und sie startet mit nichts als einer Issue-Nummer, sodass ich keine Prompts mehr zwischen Chats kopiere. Zusätzlich meldet die CI Module mit mehr als 300 Zeilen, damit ich es merke, wenn eine Regel untergeht.
+Ab sofort ist eine Abweichung vom Akzeptanzkriterium eine Frage an mich, bevor der Pull Request entsteht, und es arbeitet immer nur eine Session gleichzeitig.
+
+Weitere Maßnahmen sind geplant: Jede Story soll vorab eine Größe von S bis XL bekommen, gemessen am Code, den sie berührt. Die CI soll Module mit mehr als 300 Zeilen melden, damit ich es merke, wenn eine Regel untergeht. Und eine Session soll mit nichts als einer Issue-Nummer starten, sodass ich keine Prompts mehr zwischen Chats kopiere.
 
 **Was ich daraus mitnehme:** Beim Agentic Engineering bauen KI-Agenten technische Schulden nur ab, wenn Refactoring ausdrücklich in ihren Regeln steht. Was ein erfahrenes Team nebenbei tut, muss hier Regel und Messung sein: Story-Größen nach berührtem Code, Grenzen für Modulgrößen in der CI und eine klare Eskalation bei Abweichungen vom Akzeptanzkriterium.
