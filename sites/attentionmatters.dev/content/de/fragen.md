@@ -12,9 +12,9 @@ Am Anfang steht ein Engpass und keine Technologie. Ich kläre zuerst, wo Zeit od
 
 **Ein Beispiel:** Bei klarflux war der Engpass der Aufwand, aus sehr vielen Anzeigen die wenigen passenden herauszulesen. Deshalb erledigt Code alles, was festen Regeln folgt, die KI beurteilt nur den Inhalt, und die Entscheidung bleibt beim Menschen.
 
-klarflux hat bisher einen einzigen Nutzer, nämlich mich. In einem Unternehmen entscheiden mehr Menschen mit, und diese Seite kenne ich aus [meiner Berufserfahrung](/de/ueber-mich/#erfahrung).
+klarflux hat bisher einen einzigen Nutzer, nämlich mich. In einem Unternehmen entscheiden mehr Menschen mit, und diese Seite kenne ich aus [meiner Berufserfahrung]({{< relref "/ueber-mich#erfahrung" >}}).
 
-- [klarflux: Problem, Lösungsansatz, Outcome](/de/klarflux/)
+- [klarflux: Problem, Lösungsansatz, Outcome]({{< relref "/klarflux" >}})
 - [Warum die KI nur urteilt (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
 ## Hilft KI hier wirklich, und welche Lösung passt? {#machbarkeit}
@@ -25,8 +25,8 @@ Das klärt ein kurzer Versuch besser als eine lange Diskussion. Dafür braucht e
 
 Das Ergebnis gilt für eine kleine Wissensbasis und 15 Testszenarien. Wächst das Wissen deutlich, stellen wir die Frage neu, und die Schwelle dafür steht schon fest.
 
-- [Das ganze Wissen auf einmal](/de/journal/2026-12-09-wuffchat-wissen-im-kontext/)
-- [Die Architektur stand, nur die Quote fehlte](/de/journal/2026-11-27-klarflux-quote-429/)
+- [Das ganze Wissen auf einmal]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
+- [Die Architektur stand, nur die Quote fehlte]({{< relref "/journal/2026-11-27-klarflux-quote-429" >}})
 
 ## Wann kann man sich auf eine KI verlassen? {#verlass}
 
@@ -36,9 +36,9 @@ Wenn vorher feststeht, was eine gute Antwort ist, und danach regelmäßig gemess
 
 Solche Zahlen gelten für die festgelegten Kriterien und nicht für jede denkbare Frage. Stichproben durch einen Menschen bleiben deshalb nötig.
 
-- [Erst der Maßstab, dann der Prompt](/de/journal/2026-12-09-wuffchat-testset-und-prompt/)
-- [Erst mit Fahrlehrer, dann allein](/de/journal/2026-12-09-klarflux-no-gos/)
-- [Aktuelle Zahlen zu WuffChat](/de/wuffchat/#performance)
+- [Erst der Maßstab, dann der Prompt]({{< relref "/journal/2026-12-09-wuffchat-testset-und-prompt" >}})
+- [Erst mit Fahrlehrer, dann allein]({{< relref "/journal/2026-12-09-klarflux-no-gos" >}})
+- [Aktuelle Zahlen zu WuffChat]({{< relref "/wuffchat#performance" >}})
 
 ## Wie bleiben Sicherheit und Datenschutz von Anfang an dabei? {#schutz}
 
@@ -48,8 +48,8 @@ Indem sie Teil des Entwurfs sind und nicht die letzte Prüfung vor dem Start. Ic
 
 Das Risiko ist kleiner, aber nicht weg. Meine Projekte orientieren sich an anerkannten Standards, sie sind nicht zertifiziert.
 
-- [Stellenanzeigen sind fremde Daten](/de/journal/2026-12-09-klarflux-fremde-daten/)
-- [Offen für alle, mit Zaun](/de/journal/2026-12-11-wuffchat-probegespraeche/)
+- [Stellenanzeigen sind fremde Daten]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
+- [Offen für alle, mit Zaun]({{< relref "/journal/2026-12-11-wuffchat-probegespraeche" >}})
 
 ## Wie wird aus einem Prototyp ein verlässlicher Betrieb? {#betrieb}
 
@@ -59,9 +59,9 @@ Mit klaren Kriterien, wenig Handarbeit und einem Plan für den Ausfall. Ein Prot
 
 fruehlux ist mein eigenes Labor auf einem einzelnen Server. Das Ziel von 99 Prozent Erreichbarkeit passt dazu, für ein kritisches System wäre es zu wenig.
 
-- [Ein Schlüssel, den niemand mehr kopiert](/de/journal/2026-12-18-neuaufbau-ohne-handarbeit/)
-- [Wann ist eine Plattform stabil?](/de/journal/2026-12-12-wann-ist-eine-plattform-stabil/)
-- [Aktuelle Zahlen zu fruehlux](/de/fruehlux/#performance)
+- [Ein Schlüssel, den niemand mehr kopiert]({{< relref "/journal/2026-12-18-neuaufbau-ohne-handarbeit" >}})
+- [Wann ist eine Plattform stabil?]({{< relref "/journal/2026-12-12-wann-ist-eine-plattform-stabil" >}})
+- [Aktuelle Zahlen zu fruehlux]({{< relref "/fruehlux#performance" >}})
 
 ## Wie kommt eine Lösung im Unternehmen an? {#einfuehrung}
 
@@ -71,5 +71,5 @@ Eine Lösung wirkt erst, wenn Menschen mit ihr arbeiten. Dafür müssen Fachbere
 
 Meine Laborprojekte zeigen, wie ich baue und entscheide. Eine Einführung bei Kunden belegen sie nicht.
 
-- [Meine Berufserfahrung](/de/ueber-mich/#erfahrung)
-- [Vom Handwerker zum Architekten](/de/journal/2026-12-04-architektenrolle/)
+- [Meine Berufserfahrung]({{< relref "/ueber-mich#erfahrung" >}})
+- [Vom Handwerker zum Architekten]({{< relref "/journal/2026-12-04-architektenrolle" >}})
