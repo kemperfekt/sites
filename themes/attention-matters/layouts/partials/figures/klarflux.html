@@ -1,0 +1,17 @@
+{{- /* klarflux: days from finding a posting to the application, precision and recall (estimated) over 30 days. */ -}}
+<div class="figs">
+  {{- with .days_to_application }}
+  <div>
+    <small>{{ T "daysToApplication" }}</small>
+    <p class="v">{{ $n := math.Round . }}{{ lang.FormatNumber 0 $n }}<span class="u">{{ if eq $n 1.0 }}{{ T "day" }}{{ else }}{{ T "days" }}{{ end }}</span></p>
+    <p class="s">{{ T "daysToApplicationNote" }}</p>
+  </div>
+  {{- end }}
+  {{- with .precision_percent }}
+  <div>
+    <small>Precision</small>
+    <p class="v">{{ lang.FormatNumber 0 . }}%</p>
+    <p class="s">{{ T "precisionNote" }}{{ with $.recall_percent }} · Recall ≈ {{ lang.FormatNumber 0 . }} % ({{ T "estimated" }}){{ end }}</p>
+  </div>
+  {{- end }}
+</div>

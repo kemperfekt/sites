@@ -35,4 +35,10 @@ architecture:
     - { label: "Threat Model öffentlich", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/threat-model.md" }
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
+performance:
+  quality:
+    - { label: "Nichts Passendes verloren", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: ≤ 1 von 20 Stellen fälschlich aussortiert" }
+    - { label: "Täglicher Lauf", norm: "ISO/IEC 25010", text: "Ziel: jeder geplante Lauf erfolgreich" }
+    - { label: "Kostendeckel", norm: "ISO/IEC 25010", text: "Ziel: ≤ 15 € KI-Kosten im Monat" }
+  source: "Benchmark: Precision und Recall aus dem Information Retrieval. Messung: meine Urteile zur Shortlist, wöchentliche Stichprobe der aussortierten Stellen, täglicher Export."
 ---

@@ -5,7 +5,7 @@
   {{- with $a }}
   <div>
     <small>{{ T "availability30d" }}</small>
-    <p class="v">{{ if ge .overall 100.0 }}100{{ else }}{{ lang.FormatNumber 2 .overall }}{{ end }} %</p>
+    <p class="v">{{ if ge .overall 100.0 }}100{{ else }}{{ lang.FormatNumber 2 .overall }}{{ end }}%</p>
     <p class="s">{{ T "targetAvailability" }}{{ with .measured_since }} · {{ T "measuredSince" }} {{ time.Format ":date_medium" (time.AsTime .) }}{{ end }}</p>
   </div>
   {{- end }}

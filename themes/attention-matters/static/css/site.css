@@ -201,6 +201,7 @@ a.fact.primary { background: var(--tx); border-color: var(--tx); color: var(--bg
 .figs > div + div { border-left: 1px solid var(--line); }
 .figs small, .facts6 dt { display: block; font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--mu); }
 .figs .v { font: 700 2rem/1.2 var(--font-code); margin: 4px 0 2px; }
+.figs .u { font-size: 0.6em; margin-left: 0.2em; }
 .figs .s { margin: 0; font-size: 0.82rem; color: var(--tx2); }
 .badge { display: inline-block; margin-top: var(--space-2); padding: 3px 10px; border-radius: 999px; background: var(--t); color: var(--am-ink); font: 600 0.75rem var(--font-code); }
 .soon { margin: var(--space-3) var(--space-6) 0; padding: var(--space-3) var(--space-4); border: 1.5px dashed var(--line); border-radius: 12px; font-size: 0.9rem; color: var(--mu); }
