@@ -104,9 +104,15 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .sec-h a { font-weight: 600; font-size: 0.95rem; color: var(--tx2); text-decoration: none; padding: 10px 0 10px 16px; }
 .intro p { margin: 0 0 var(--space-4); color: var(--tx2); max-width: var(--content-width); }
 
-/* Questions from practice: anchors clear of the top bar */
+/* Questions from practice: two columns on the home page, anchors clear of the top bar */
 .questions-page .prose h2 { scroll-margin-top: 5rem; margin-top: var(--space-12); }
 #erfahrung { scroll-margin-top: 5rem; }
+@media (min-width: 52.01rem) {
+  #questions .questions { display: grid; grid-template-columns: 1fr 1fr; }
+  #questions .questions li:nth-child(2) { border-top: 0; }
+  #questions .questions li:nth-child(odd) { border-right: 1px solid var(--line); }
+  #questions .questions .row { height: 100%; }
+}
 
 /* Project tiles: colour line, tinted field with the mark, text */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }

@@ -4,7 +4,9 @@
 
 {{ .Params.lead }}
 
-{{ .Params.lab }}
+{{ with .Params.why }}{{ . }}
+
+{{ end }}{{ .Params.lab }}
 
 {{ range .Params.about }}{{ . }}
 
