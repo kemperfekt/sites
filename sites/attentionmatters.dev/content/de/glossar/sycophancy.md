@@ -8,4 +8,4 @@ Sycophancy beschreibt die Neigung von Sprachmodellen, dem Nutzer nach dem Mund z
 
 Man kennt das von Beratern, die vor allem gefallen wollen. Sie empfehlen zuerst das Richtige, aber wenn der Kunde nachhakt, schwenken sie um, weil Widerspruch unbequem ist.
 
-Erkennen lässt sich das nur mit gezielten Tests, in denen der Nutzer selbst den falschen Vorschlag macht. Helfen kann eine klare Regel im Prompt, bei einer belegten Empfehlung zu bleiben, und Regressionstests, die das dauerhaft prüfen.
+Zuverlässig erkennen lässt sich das mit gezielten Tests, in denen der Nutzer selbst den falschen Vorschlag macht. Helfen kann eine klare Regel im Prompt, bei einer belegten Empfehlung zu bleiben, und Regressionstests, die das dauerhaft prüfen.

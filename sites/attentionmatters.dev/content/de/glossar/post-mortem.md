@@ -8,4 +8,4 @@ Ein Post-Mortem arbeitet einen Vorfall nachträglich auf: Was ist passiert, wie 
 
 Die Luftfahrt macht das seit Jahrzehnten. Nach einem Zwischenfall wird nicht der Pilot vorgeführt, sondern geklärt, welche Checkliste, welches Instrument oder welche Abstimmung versagt hat. Deshalb melden Piloten auch kleine Fehler.
 
-Das Ergebnis eines Post-Mortems sind konkrete Maßnahmen, oft Automatisierung an der Stelle, an der ein Mensch unter Zeitdruck einen Wert kopieren musste.
+Das Ergebnis eines Post-Mortems sind konkrete Maßnahmen, etwa Automatisierung an einer Stelle, an der ein Mensch unter Zeitdruck einen Wert kopieren musste.

@@ -8,4 +8,4 @@ Defense in Depth legt mehrere Schutzschichten hintereinander, von denen keine pe
 
 Eine Burg hatte deshalb Graben, Mauer, Tor und Bergfried. Wer den Graben überwand, stand vor der Mauer, und wer durch das Tor kam, war noch lange nicht im Turm.
 
-Bei KI-Anwendungen gehören dazu etwa {{< g "rate-limiting" >}}Rate Limiting{{< /g >}}, eine Herkunftsprüfung der Anfragen, die Validierung der Modellausgabe und ein hartes Budget als letzte Schicht. Wichtig ist, dass die Schichten unabhängig voneinander versagen.
+Bei KI-Anwendungen gehören dazu etwa {{< g "rate-limiting" >}}Rate Limiting{{< /g >}}, eine Herkunftsprüfung der Anfragen, die Validierung der Modellausgabe und ein hartes Budget als letzte Schicht. Wichtig ist, dass die Schichten nicht alle aus demselben Grund versagen.

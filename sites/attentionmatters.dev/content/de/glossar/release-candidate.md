@@ -8,4 +8,4 @@ Ein Release Candidate ist eine Version, die das Team für fertig hält. Ab diese
 
 Im Theater heißt das Generalprobe. Das Stück steht, Kostüme und Licht sind fertig, und jetzt zeigt sich, ob alles unter echten Bedingungen hält. Neue Szenen schreibt in dieser Phase niemand mehr.
 
-In der Versionierung steht der Kandidat im Namen, etwa `1.0.0-rc.1`. Jeder Fehler, der auftaucht, führt zu einem neuen Kandidaten, bis einer die Bewährungszeit übersteht.
+In der Versionierung steht der Kandidat im Namen, etwa `1.0.0-rc.1`. Jeder schwerwiegende Fehler führt zu einem neuen Kandidaten, bis einer die Bewährungszeit übersteht.

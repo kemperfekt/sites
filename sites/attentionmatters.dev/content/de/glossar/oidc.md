@@ -8,6 +8,6 @@ OpenID Connect, kurz OIDC, ist ein Standard für Identitäten. In CI-Pipelines e
 
 Das ist wie ein Besucherausweis an der Pforte. Statt einen Generalschlüssel zu verteilen, ruft die Pforte beim Gastgeber an, prüft die Einladung und gibt einen Ausweis aus, der am Abend verfällt.
 
-Weil nichts Dauerhaftes existiert, kann auch nichts dauerhaft gestohlen werden. Die Rechte hängen an einer Rolle mit engen Bedingungen.
+Weil kein dauerhafter Schlüssel gespeichert ist, kann auch keiner gestohlen werden. Die Rechte hängen an einer Rolle mit engen Bedingungen.
 
 Der Vertrauensanker ist die einmal eingerichtete Verbindung zwischen GitHub und dem Anbieter.
