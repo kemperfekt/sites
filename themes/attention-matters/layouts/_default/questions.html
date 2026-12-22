@@ -1,0 +1,8 @@
+{{ define "main" }}
+{{- /* Questions from practice: rows as a table of contents, then one section per question. */ -}}
+<article class="page questions-page">
+  <h1 class="ptitle">{{ .Title }}</h1>
+  {{ partial "question-rows.html" . }}
+  <div class="prose">{{ .Content }}</div>
+</article>
+{{ end }}

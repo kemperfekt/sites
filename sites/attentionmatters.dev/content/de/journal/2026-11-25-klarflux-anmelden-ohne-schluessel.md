@@ -20,7 +20,7 @@ Eingerichtet habe ich das vom Smartphone aus, und ein paar Dinge haben dabei geh
 
 ## Ergebnis
 
-Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und damit auch keinen, den ich schützen oder erneuern muss. Die Stolpersteine stehen jetzt in der [Anleitung](https://github.com/kemperfekt/klarflux/blob/main/docs/setup-google.md), und die Zugriffsprüfung scheitert inzwischen, wenn sie scheitern soll.
+Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und damit auch keinen, den ich schützen oder erneuern muss. Die Stolpersteine stehen jetzt in der [Anleitung](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/setup-google.md), und die Zugriffsprüfung scheitert inzwischen, wenn sie scheitern soll.
 
 Der Ausweis gilt nur für einen einzigen Lauf, und wer ihn abfängt, kann deshalb wenig damit anfangen.
 

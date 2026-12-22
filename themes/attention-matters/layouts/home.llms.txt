@@ -4,14 +4,22 @@
 
 {{ .Params.lead }}
 
-{{ .Params.lab }}
+{{ with .Params.why }}{{ . }}
+
+{{ end }}{{ .Params.lab }}
 
 {{ range .Params.about }}{{ . }}
+
+{{ end }}{{ range .Params.experience }}{{ . }}
 
 {{ end -}}
 The posts are written in German and translated by machine. German version: {{ "/de/" | absURL }}
 
-## Projects
+{{ with site.GetPage "/fragen" }}## Questions
+
+- [{{ .Title }}]({{ .Permalink }}): {{ .Description }}
+
+{{ end }}## Projects
 {{ range site.Params.projects }}{{ with site.GetPage .page }}
 - [{{ .Title }}]({{ .Permalink }}): {{ .Params.outcome }}{{ end }}{{ end }}
 

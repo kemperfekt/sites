@@ -4,8 +4,10 @@ title: "Attention shapes growth."
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"
-lead: "What we focus our attention on grows. With AI, that is no longer just a metaphor: it grows where we direct it, and faster than most of us can keep up with. The question is therefore no longer whether we use it, but how we use it effectively and take responsibility for what it does."
+lead: "What we focus our attention on grows. With AI, that is no longer just a metaphor. In my laboratory I try out how we can use it effectively and take responsibility for what it does."
+why: "What we focus our attention on grows. With AI, that is no longer just a metaphor: it grows where we direct it, and faster than most of us can keep up with. The question is therefore no longer whether we use it, but how we use it effectively and take responsibility for what it does."
 lab: "Attention Matters is my laboratory for this. Here I build software to enterprise standards to keep pace with AI’s development, and try out ways of learning what I need without losing touch."
+bridge: "I connect two sides that often talk past each other: business and technology. I clarify which problem is worth solving, build a solution with AI and explain both in a way that lets everyone join the decision."
 storyLabel: "Why a laboratory?"
 story:
   - "With AI, the resources available are, in theory, limitless: as many hands and as much knowledge as we can afford. The bottleneck has shifted: it is no longer about who works for us, but about what we understand well enough to delegate. With the right knowledge, we can choose our role freely, from writing code to leading an entire company. And knowledge grows where we direct our attention."
@@ -19,9 +21,18 @@ about:
   - "The ability to turn ideas directly into software, to access an almost inexhaustible reservoir of knowledge, and to expand our own abilities through AI opens up a new scope for shaping things."
   - "But what role do we as humans play in this? Which tasks do we want to continue taking on ourselves, which abilities do we want to develop, and what responsibility can and do we not want to give up?"
   - "Attention Matters is my space for exploring these questions, learning new things, and experiencing change first-hand. I am interested in how we can use AI to expand our possibilities without losing our self-determination."
-sourceHash: "3c1f30747d12b5d8"
+experienceLabel: "What I bring"
+experience:
+  - "For more than twenty years I have worked where customers, business departments, product and engineering need to understand each other: in technical sales, as a product owner, as a founder and as an IT project manager."
+  - "I have translated requirements into solutions, introduced cloud software at international companies and, in a regulated environment, led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
+  - "My laboratory adds the other half: I design and run AI applications myself. Claude writes most of the code; I set the goal and the frame, decide on the architecture and accept the result."
+sourceHash: "f7b7a275b558a679"
 machineTranslated: true
 ---
+
+{{< questions title="Six questions from practice" >}}
+Every project starts with a question, not with a technology. Here is how I answer them and where you can see it.
+{{< /questions >}}
 
 {{< section id="projects" title="Projects" projects="true" />}}
 
