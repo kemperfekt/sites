@@ -7,6 +7,8 @@ Checks every site in the given output directory (one folder per domain):
 - no page loads anything from another origin (no external scripts, styles,
   fonts or images), and no page uses inline scripts or style attributes,
   which the Content-Security-Policy would block;
+- no page is built below /<lang>/projects/, where nginx redirects to the
+  journal filter and would hide it;
 - no URL was rejected by Hugo's escaping (``#ZgotmplZ``);
 - every domain under sites/ is listed in deploy/nginx.conf.
 
@@ -62,6 +64,8 @@ def check_site(site: Path) -> list[str]:
         rel = page.relative_to(site)
         collector = Collector()
         html = page.read_text(encoding="utf-8")
+        if re.fullmatch(r"(de|en)/projects/[^/]+/index\.html", rel.as_posix()):
+            problems.append(f"{site.name}/{rel}: hidden by the redirect in deploy/nginx.conf")
         if "ZgotmplZ" in html:
             problems.append(f"{site.name}/{rel}: URL rejected by Hugo's escaping (ZgotmplZ)")
         collector.feed(html)
