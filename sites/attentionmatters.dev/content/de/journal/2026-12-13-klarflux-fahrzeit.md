@@ -10,7 +10,7 @@ tags: ["klarflux", "release", "geocoding", "routing", "jobsuche"]
 
 ## Kontext
 
-Eine Liste aller Orte, in denen ich arbeiten würde, wird nie fertig. klarflux sortiert Stellen aus, die regelmäßige Präsenz an einem Ort verlangen, der nicht zu meiner Region gehört, und bisher war diese Region eine Ortsliste, die ich von Hand gepflegt habe. Am 12. Dezember fiel deshalb eine passende Stelle heraus, rund eine Stunde Fahrt entfernt, nur weil ihr Ort auf der Liste fehlte.
+Eine Liste aller Orte, in denen ich arbeiten würde, wird nie fertig. klarflux sortiert Stellen aus, die regelmäßige Präsenz an einem Ort verlangen, der nicht zu meiner Region gehört, und bisher war diese Region eine Ortsliste, die ich von Hand gepflegt habe. Am 12. Dezember fiel deshalb eine passende Stelle in erreichbarer Entfernung heraus, nur weil ihr Ort auf der Liste fehlte.
 
 ## Vorgehen
 
@@ -24,6 +24,6 @@ Der erste echte Lauf hat 100 Orte nachgeschlagen und keinen einzigen geroutet. G
 
 Ich pflege keine Ortsliste mehr, und Stellen in der Nähe fallen nicht mehr heraus, weil ein Dorf fehlt. Weil Unbekanntes nie ausschließt, hat der fehlgeschlagene erste Lauf auch keine Stelle gekostet: Die Orte blieben einfach unklar, bis der nächste Lauf sie nachholte. Nach dem ersten Lauf reichen ein paar Dutzend Abfragen am Tag.
 
-Mit der Fahrzeit ist am 13. Dezember die Version `1.0.0-rc.2` erschienen, der zweite {{< g "release-candidate" >}}Release Candidate{{< /g >}}. Er bündelt außerdem die beiden Fehlerbehebungen aus dem [Beitrag zu rc.1](/de/journal/2026-12-12-klarflux-release-candidate/): Stellen aus E-Mail-Alerts bekommen ihren Text von der Jobbörse des Arbeitgebers, und abgeschnittene KI-Antworten kosten keine ganzen Stapel mehr. Der tägliche Lauf danach hat alle offenen Bewertungen nachgeholt, ohne eine einzige abgeschnittene Antwort.
+Mit der Fahrzeit ist am 13. Dezember die Version `1.0.0-rc.2` erschienen, der zweite {{< g "release-candidate" >}}Release Candidate{{< /g >}}. Er bündelt außerdem zwei Änderungen aus dem [Beitrag zu rc.1](/de/journal/2026-12-12-klarflux-release-candidate/): einen neuen Schritt, der Texte für Stellen aus E-Mail-Alerts suchen soll, und die Fehlerbehebung für abgeschnittene KI-Antworten. Die offenen Bewertungen waren schon am 12. Dezember nachgeholt, und der tägliche Lauf am 13. Dezember kam ohne eine einzige abgeschnittene Antwort aus.
 
 **Was ich daraus mitnehme:** Mocks testen nur, was wir über eine API zu wissen glauben, und Content Negotiation über den `Accept`-Header gehört genau zu den Details, die erst ein Integrationstest gegen den echten Dienst zeigt. Wenn der nicht möglich ist, braucht der erste Lauf eine geplante Prüfung anhand von Zählern im Log und einen Fail-safe-Default, bei dem ein Fehler nichts aussortiert.

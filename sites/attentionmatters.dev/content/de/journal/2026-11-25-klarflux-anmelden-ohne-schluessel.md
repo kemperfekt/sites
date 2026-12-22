@@ -10,11 +10,11 @@ tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-
 
 ## Kontext
 
-Der sicherste Schlüssel ist der, den es nicht gibt. klarflux liest Job-Alerts aus einem Ordner in Google Drive und schreibt die Ergebnisse in ein Google Sheet, der tägliche Lauf passiert aber in GitHub Actions. Normalerweise legt man dafür einen Schlüssel für ein Dienstkonto als Secret in GitHub ab, und genau das wollte ich vermeiden. Ein solcher Schlüssel ist wie ein Generalschlüssel, der unter der Fußmatte liegt: Er funktioniert für jeden, der ihn findet, und das so lange, bis jemand das Schloss tauscht.
+Der sicherste Schlüssel ist der, den es nicht gibt. klarflux soll Job-Alerts aus einem Ordner in Google Drive lesen und die Ergebnisse in ein Google Sheet schreiben, und zwar täglich in GitHub Actions. Normalerweise legt man dafür einen Schlüssel für ein Dienstkonto als Secret in GitHub ab, und genau das wollte ich vermeiden. Ein solcher Schlüssel ist wie ein Haustürschlüssel, den man beim Nachbarn hinterlegt: Er funktioniert für jeden, der ihn in die Hand bekommt, und das so lange, bis jemand das Schloss tauscht.
 
 ## Vorgehen
 
-Wir haben stattdessen Workload Identity Federation eingerichtet, ein Verfahren, das ich zugegebenermaßen vorher nicht kannte. Jeder Workflow-Lauf bekommt von GitHub ein kurzlebiges, signiertes Token, gewissermaßen einen Ausweis mit dem Vermerk: Ich bin ein Lauf aus dem Repository kemperfekt/klarflux. Google prüft die Signatur und zusätzlich eine Bedingung, die ich festgelegt habe, nämlich dass nur Läufe aus genau diesem Repository hineindürfen. Erst dann gibt Google ein Zugriffstoken für das Dienstkonto heraus, das nach einer Stunde verfällt. Im Workflow steht dafür nur die Zeile `id-token: write`, und das Dienstkonto sieht nur den einen Ordner und das Sheet, die ich mit ihm geteilt habe.
+Wir haben stattdessen Workload Identity Federation eingerichtet, ein Verfahren, das ich zugegebenermaßen vorher nicht kannte. Jeder Workflow-Lauf bekommt von GitHub ein kurzlebiges, signiertes Token, gewissermaßen einen Ausweis mit dem Vermerk: Ich bin ein Lauf aus dem Repository kemperfekt/klarflux. Google prüft die Signatur und zusätzlich eine Bedingung, die ich festgelegt habe, nämlich dass nur Läufe aus genau diesem Repository hineindürfen. Erst dann gibt Google ein Zugriffstoken für das Dienstkonto heraus, das nach einer Stunde verfällt. Im Workflow braucht es dafür die Berechtigung `id-token: write` und einen Anmeldeschritt, aber kein Geheimnis, und das Dienstkonto sieht nur, was ich mit ihm teile.
 
 Eingerichtet habe ich das vom Smartphone aus, und ein paar Dinge haben dabei gehakt. Drive schlägt Dienstkonten beim Teilen nicht vor, die Adresse muss man komplett eintippen. Die Ordner-ID muss genau aus der URL geschnitten werden, sonst gibt es einen 404. Und die erste Version unserer Zugriffsprüfung meldete Erfolg, obwohl Drive die Anfrage abgelehnt hatte.
 
@@ -22,6 +22,6 @@ Eingerichtet habe ich das vom Smartphone aus, und ein paar Dinge haben dabei geh
 
 Es gibt keinen Schlüssel, der irgendwo liegt und gestohlen werden könnte, und damit auch keinen, den ich schützen oder erneuern muss. Die Stolpersteine stehen jetzt in der [Anleitung](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/setup-google.md), und die Zugriffsprüfung scheitert inzwischen, wenn sie scheitern soll.
 
-Der Ausweis gilt nur für einen einzigen Lauf, und wer ihn abfängt, kann deshalb wenig damit anfangen.
+Ausweis und Zugriffstoken verfallen nach kurzer Zeit. Wer eines davon abfängt, hat deshalb nur ein kleines Zeitfenster.
 
 **Was ich daraus mitnehme:** Workload Identity Federation mit {{< g "oidc" >}}OIDC{{< /g >}}-Tokens aus GitHub Actions ersetzt langlebige Service-Account-Keys und schränkt den Zugriff per Bedingung auf ein einzelnes Repository ein. Ein Test, der nicht scheitern kann, ist kein Test: Auch Prüfskripte brauchen einen Negativfall.

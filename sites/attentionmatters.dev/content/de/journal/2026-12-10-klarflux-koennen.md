@@ -10,7 +10,7 @@ tags: ["klarflux", "llm", "prompt", "evaluation", "jobsuche"]
 
 ## Kontext
 
-Eine Stelle, die gut klingt, ist noch keine Stelle, die ich ausfüllen kann. Ein guter Bergführer fragt deshalb nicht nur, welche Tour jemand gehen möchte, sondern auch nach Kondition und Ausrüstung. Die Passungsprüfung in klarflux hat bis zum 10. Dezember vor allem gefragt, ob ich eine Rolle will. Bei der Durchsicht der Shortlist habe ich mir deshalb angesehen, warum ich Stellen ablehne, die als passend galten. Am häufigsten fehlte Erfahrung, die die Stelle zwingend voraussetzt, und Stellen, die nur anhand ihres Titels als passend galten, habe ich am seltensten behalten. Die Prüfung war also an zwei Stellen zu großzügig.
+Eine Stelle, die gut klingt, ist noch keine Stelle, die ich ausfüllen kann. Ein guter Bergführer fragt deshalb nicht nur, welche Tour jemand gehen möchte, sondern auch nach Kondition und Ausrüstung. Die Passungsprüfung in klarflux hat bis zum 10. Dezember vor allem gefragt, ob ich eine Rolle will. Bei der Durchsicht der Shortlist habe ich mir deshalb angesehen, warum ich Stellen ablehne, die als passend galten. Am häufigsten ging es um Erfahrung und Fähigkeiten, nach denen die Prüfung gar nicht gefragt hatte, und Stellen, die nur anhand ihres Titels als passend galten, habe ich am seltensten behalten. Die Prüfung war also an zwei Stellen zu großzügig.
 
 ## Vorgehen
 
@@ -20,6 +20,6 @@ Fordert eine Anzeige etwas zwingend und zentral, das mir fehlt, passt die Stelle
 
 ## Ergebnis
 
-Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst ab jetzt gegen diese neue Baseline. Offene Stellen wurden danach einmal neu bewertet. Die Shortlist liegt damit näher an dem, was ich realistisch bekommen kann.
+Der Testsatz wurde gezielt um Stellen mit fehlender Pflichtanforderung und um Stellen mit nur wünschenswerten Anforderungen erweitert. In zehn Läufen hat der neue Prompt keine passende Stelle verloren, und das {{< g "quality-gate" >}}Quality Gate{{< /g >}} misst ab jetzt gegen diese neue Baseline. Offene Stellen bewertet klarflux in den nächsten Läufen einmal neu. Die Passungsprüfung beantwortet damit zwei Fragen statt einer: ob ich eine Rolle will und ob ich sie ausfüllen kann.
 
-**Was ich daraus mitnehme:** Ein kurzes, kuratiertes Kompetenzprofil im Prompt wirkt besser als das ganze Erfahrungsinventar, weil Context Engineering die Frage schärft statt sie zu verwässern. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt, und jede Prompt-Änderung braucht erweiterte Testfälle und eine neue Baseline.
+**Was ich daraus mitnehme:** Ein kurzes, kuratiertes Kompetenzprofil im Prompt ist gutes Context Engineering: Es enthält nur, was für die Frage zählt, und lässt sich vollständig prüfen. Was eine feste Regel ist, gehört als Guardrail in den Code und nicht nur in den Prompt, und jede Prompt-Änderung braucht erweiterte Testfälle und eine neue Baseline.

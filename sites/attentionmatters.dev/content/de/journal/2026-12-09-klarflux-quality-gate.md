@@ -14,7 +14,7 @@ klarflux hatte eine {{< g "evaluation" >}}Evaluation{{< /g >}}, die rot wurde, o
 
 Die KI-Schritte in klarflux, etwa die Einschätzung, ob eine Stelle zu meinem Profil passt, werden mit einem synthetischen Testsatz geprüft: erfundene Anzeigen, für die das richtige Ergebnis feststeht. Bisher lief diese Prüfung einmal und verglich gegen feste 80 Prozent. Sprachmodelle antworten aber nicht jedes Mal gleich, und so war die Prüfung auf dem unveränderten Hauptstand an zwei Tagen rot, einmal wegen zweier fehlender Antworten und einmal wegen einer abgeschnittenen Antwort.
 
-Das war ein echtes Problem, weil ich den Code nicht selbst reviewe, sondern mich auf solche Signale verlasse. Eine wichtige Änderung, der Schutz vor manipulierten Anzeigen, lag deshalb fest.
+Das war ein echtes Problem, weil Merge-Entscheidungen auf solchen Signalen beruhen. Eine wichtige Änderung, der Schutz vor manipulierten Anzeigen, lag deshalb fest.
 
 ## Vorgehen
 
@@ -26,6 +26,6 @@ Einige Fehler fallen dagegen sofort durch, egal wie die Quote aussieht: wenn ein
 
 ## Ergebnis
 
-Auf dem unveränderten Stand ist das Gate jetzt in jedem Lauf grün, und die Zusammenfassung zeigt pro Schritt, welche Fälle schwanken. Direkt danach konnten wir damit die zurückgestellte Änderung prüfen, den Schutz vor manipulierten Anzeigen.
+In zwei Kontrollläufen auf dem unveränderten Stand war das Gate grün, und die Zusammenfassung zeigt pro Schritt, welche Fälle schwanken. Direkt danach konnten wir damit die zurückgestellte Änderung prüfen, den Schutz vor manipulierten Anzeigen.
 
 **Was ich daraus mitnehme:** LLM-Ausgaben sind nicht deterministisch, deshalb ist ein einzelner Lauf gegen eine feste Schwelle kein verlässlicher Test. Ein belastbares {{< g "quality-gate" >}}Quality Gate{{< /g >}} braucht eine gemessene Baseline der normalen Streuung, den Median über mehrere Läufe und harte Fehlerklassen, die unabhängig von jeder Quote durchfallen. So wird aus einem Flaky Test wieder ein Signal, auf das man Merge-Entscheidungen stützen kann.
