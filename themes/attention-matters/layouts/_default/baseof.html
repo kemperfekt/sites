@@ -20,6 +20,9 @@
 <link rel="icon" href="{{ .Params.favicon | default "/favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
+{{- with site.Params.analytics }}
+<script defer src="/js/count.js" data-website="{{ .website }}" data-domain="{{ .domain }}"></script>
+{{- end }}
 </head>
 <body data-brand="{{ .Params.mark | default site.Params.mark }}">
 <a class="skip" href="#main">{{ T "skip" }}</a>

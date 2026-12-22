@@ -147,6 +147,11 @@ mark = "wuffchat"
 page = "/wuffchat"
 
 
+# Page counter (README, "Web analytics"). The ID is public.
+[params.analytics]
+website = "6f0f5a3e-2f0b-4c55-9a53-6d1d6b7f3c21"
+domain = "attentionmatters.dev"
+
 [markup.goldmark.renderer]
 unsafe = false
 hardWraps = false

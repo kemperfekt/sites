@@ -7,6 +7,7 @@ Checks every site in the given output directory (one folder per domain):
 - no page loads anything from another origin (no external scripts, styles,
   fonts or images), and no page uses inline scripts or style attributes,
   which the Content-Security-Policy would block;
+- the only script is our own page counter, ``/js/count.js`` (hard rule 2);
 - no page is built below /<lang>/projects/, where nginx redirects to the
   journal filter and would hide it;
 - no URL was rejected by Hugo's escaping (``#ZgotmplZ``);
@@ -23,6 +24,7 @@ from html.parser import HTMLParser
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
+COUNTER = "/js/count.js"
 
 
 class Collector(HTMLParser):
@@ -33,7 +35,7 @@ class Collector(HTMLParser):
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
-        if tag == "script":
+        if tag == "script" and values.get("src") != COUNTER:
             self.problems.append("script tag")
         if tag == "style":
             self.problems.append("inline style element")

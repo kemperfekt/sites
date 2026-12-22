@@ -8,7 +8,7 @@ translationKey: "privacy"
 translate: false
 ---
 
-Stand: [DATUM DER VERÖFFENTLICHUNG]
+Stand: 22. Dezember 2026
 
 ## 1. Verantwortlicher
 
@@ -22,7 +22,7 @@ Einen Datenschutzbeauftragten habe ich nicht benannt, da dazu keine Pflicht best
 
 ## 2. Das Wichtigste in Kürze
 
-- Diese Websites setzen **keine Cookies** (Ausnahme: ein technisch notwendiges Cookie im Chat auf wuffchat.de, Abschnitt 6), nutzen **kein Tracking**, keine Analyse-Tools, keine Werbung und keine Social-Media-Plugins.
+- Diese Websites setzen **keine Cookies** (Ausnahme: ein technisch notwendiges Cookie im Chat auf wuffchat.de, Abschnitt 6) und nutzen keine Werbung und keine Social-Media-Plugins. Auf attentionmatters.dev zähle ich Seitenaufrufe und Klicks auf Kontaktlinks mit einem selbst betriebenen Werkzeug, ohne Cookies und ohne Weitergabe an Dritte (Abschnitt 7).
 - Es werden keine Schriftarten, Skripte oder Bilder von fremden Servern nachgeladen.
 - Alle Seiten laufen auf einem eigenen Server bei der Hetzner Online GmbH in einem Rechenzentrum in der EU.
 - Nur der Chat auf **wuffchat.de** gibt Inhalte an einen Dritten weiter: Deine Nachrichten gehen an die KI-Schnittstelle von OpenAI, damit eine Antwort erzeugt werden kann (Abschnitt 6).
@@ -78,15 +78,23 @@ Um eine Antwort zu erzeugen, wird der bisherige Gesprächsverlauf an die Program
 
 Die Verarbeitung der Nachrichten ist nötig, um dir den Chat bereitzustellen, den du selbst nutzt (Art. 6 Abs. 1 lit. b DSGVO). Die Verarbeitung der IP-Adresse und das Cookie zur Begrenzung von Missbrauch und Kosten beruhen auf meinem berechtigten Interesse an einem sicheren, bezahlbaren Betrieb (Art. 6 Abs. 1 lit. f DSGVO). Das Cookie ist für den von dir gewünschten Chat unbedingt erforderlich, weil er als kostenlose Vorschau auf zwei Gespräche pro Person begrenzt ist; deshalb ist keine Einwilligung nötig (§ 25 Abs. 2 Nr. 2 TDDDG).
 
-## 7. Kontakt per E-Mail
+## 7. Reichweitenmessung
+
+Auf attentionmatters.dev möchte ich wissen, welche Seiten gelesen werden und woher Besuche kommen. Dafür nutze ich die Software Umami auf separater Infrastruktur, die ich selbst betreibe. Dein Browser schickt die Meldung an meinen Server bei Hetzner (Abschnitt 3), der sie dorthin weiterleitet. Ein weiterer Dienstleister ist nicht beteiligt. Gespeichert werden die aufgerufene Seite, die Domain, von der du kommst, Kampagnen-Angaben im Link, Klicks auf Kontaktlinks, der Zeitpunkt sowie Browser, Betriebssystem und Gerätetyp.
+
+Aus deiner IP-Adresse und deiner Browser-Kennung wird eine Prüfsumme gebildet, die täglich wechselt. So kann ich Aufrufe eines Tages zusammenzählen, dich aber nicht über mehrere Tage wiedererkennen. Deine IP-Adresse wird dafür nicht gespeichert. Es werden keine Cookies gesetzt.
+
+Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO; mein berechtigtes Interesse ist es, die Inhalte zu verbessern. Einzeldaten lösche ich nach 90 Tagen, in Sicherungskopien spätestens 14 Tage danach. Danach bleiben nur Monatssummen, die keinem einzelnen Besuch zugeordnet sind. Sendet dein Browser das Signal „Do Not Track“ oder „Global Privacy Control“, wird nicht gezählt.
+
+## 8. Kontakt per E-Mail
 
 Wenn du mir eine E-Mail schreibst, verarbeite ich deine Adresse und deine Nachricht, um zu antworten (Art. 6 Abs. 1 lit. b oder f DSGVO). Ich lösche die Korrespondenz, sobald sie erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen. Mein E-Mail-Postfach liegt bei Google Workspace; Anbieter ist die Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, Irland, als Auftragsverarbeiter auf Grundlage eines Vertrags nach Art. 28 DSGVO. Google kann Daten auch in den USA verarbeiten; Grundlage ist die Zertifizierung von Google nach dem EU-US Data Privacy Framework (Art. 45 DSGVO), ergänzend die Standardvertragsklauseln der EU-Kommission.
 
-## 8. Externe Links
+## 9. Externe Links
 
 Die Seiten verlinken auf andere Angebote, etwa auf GitHub. Erst wenn du einen solchen Link anklickst, verlässt du meine Seiten; dann gilt die Datenschutzerklärung des jeweiligen Anbieters.
 
-## 9. Deine Rechte
+## 10. Deine Rechte
 
 Du hast das Recht auf Auskunft (Art. 15 DSGVO), Berichtigung (Art. 16), Löschung (Art. 17), Einschränkung der Verarbeitung (Art. 18), Datenübertragbarkeit (Art. 20) und auf Widerspruch gegen Verarbeitungen auf Grundlage berechtigter Interessen (Art. 21). Schreib mir dafür einfach eine E-Mail.
 
@@ -94,6 +102,6 @@ Da Chatverläufe nur kurz im Arbeitsspeicher liegen und keinem Namen zugeordnet 
 
 Du kannst dich außerdem bei einer Datenschutz-Aufsichtsbehörde beschweren, zum Beispiel bei der für meinen Wohnsitz zuständigen Behörde: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart, www.baden-wuerttemberg.datenschutz.de.
 
-## 10. Änderungen
+## 11. Änderungen
 
 Ich passe diese Erklärung an, wenn sich die Seiten oder die Rechtslage ändern. Es gilt die jeweils hier veröffentlichte Fassung.

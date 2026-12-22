@@ -46,6 +46,14 @@ class CheckSiteTests(unittest.TestCase):
         self.assertTrue(any("script tag" in p for p in problems))
         self.assertTrue(any("external resource" in p for p in problems))
 
+    def test_only_the_page_counter_is_allowed(self):
+        counter = {"js/count.js": "// counter"}
+        tag = '<script defer src="/js/count.js" data-website="x"></script>'
+        self.assertEqual(site_with({"index.html": page(tag), **counter}), [])
+        for other in ("<script>alert(1)</script>", '<script src="/js/other.js"></script>'):
+            problems = site_with({"index.html": page(other), **counter})
+            self.assertTrue(any("script tag" in p for p in problems))
+
     def test_external_font_stylesheet_fails(self):
         problems = site_with({"index.html": page('<link rel="stylesheet" href="https://fonts.example.com/css">')})
         self.assertTrue(any("external resource" in p for p in problems))
