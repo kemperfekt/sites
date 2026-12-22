@@ -16,16 +16,14 @@ Am 9. Dezember sollte WuffChat zum ersten Mal auf fruehlux laufen, meiner eigene
 
 Auf der dogbot-Seite haben wir an diesem Tag den Agent-Kern gebaut, dazu die Chat-Schnittstelle mit Grenzen für Länge und Anzahl der Anfragen und ein Container-Image. Das Image wird bei jedem Pull Request gebaut und mit einem kurzen Smoke-Test geprüft, so wie fruehlux es später startet, und jeder Merge auf `main` veröffentlicht ein neues.
 
-Auf der fruehlux-Seite läuft {{< g "flux" >}}Flux{{< /g >}}, ein {{< g "gitops" >}}GitOps{{< /g >}}-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt {{< g "sops" >}}SOPS{{< /g >}}, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
+Auf der fruehlux-Seite läuft {{< g "flux" >}}Flux{{< /g >}}, ein {{< g "gitops" >}}GitOps{{< /g >}}-Werkzeug, das jede Minute ins Repository schaut und den Cluster auf den dort beschriebenen Stand bringt. Flux arbeitet wie ein Hausmeister mit Bauplan: Er geht regelmäßig durchs Haus und stellt alles so hin, wie es im Plan steht, und wer etwas ändern will, ändert den Plan. Flux setzt um, was auf `main` steht, ohne nachzufragen, und deshalb schützt die CI genau diesen Zweig. Neue Images holt ein geplanter Job, der dafür selbst einen Pull Request öffnet. Bei grüner CI wird er automatisch gemergt, und ein Revert ist der Rollback. dogbot hat dabei keine Schreibrechte auf fruehlux. Den OpenAI-Schlüssel verschlüsselt {{< g "sops" >}}SOPS{{< /g >}}, sodass er im öffentlichen Repository liegen kann und nur der Cluster ihn lesen kann.
 
 ## Ergebnis
 
-Um 23:35 Uhr habe ich den Pull Request gemergt, der in einer Datei die Zahl der Instanzen von 0 auf 1 setzt, und kurz danach lief WuffChat: meine erste eigene Anwendung auf der eigenen Plattform. Jede Version auf dem Cluster hat seitdem einen Eintrag in der Git-Historie, und Starten oder Stoppen ist eine Änderung in einer Zeile. Von außen erreichbar war WuffChat an diesem Abend noch nicht, das kam erst mit der öffentlichen Adresse.
+Um 23:35 Uhr habe ich den Pull Request gemergt, der in einer Datei die Zahl der Instanzen von 0 auf 1 setzt, und kurz danach lief WuffChat: meine erste eigene Anwendung auf der eigenen Plattform. Jede Version auf dem Cluster hat seitdem einen Eintrag in der Git-Historie, und Starten oder Stoppen ist eine Änderung in einer Zeile. Von außen erreichbar ist WuffChat noch nicht, dafür fehlt die öffentliche Adresse.
 
-Ganz rund lief die Kette zugegebenermaßen nicht: Der geplante Job für neue Images ist in den Tagen danach nicht zuverlässig von selbst gelaufen und musste von Hand angestoßen werden.
+Ganz rund lief die Kette zugegebenermaßen nicht: Der geplante Job für neue Images ist bisher noch nicht von selbst gelaufen.
 
 ![kubectl zeigt den DogBot-Pod: 1/1 Running, 0 Restarts](/images/2026-12-09-dogbot-pod.jpeg)
-
-Flux setzt um, was auf `main` steht, ohne nachzufragen, und deshalb schützt die CI genau diesen Zweig.
 
 **Was ich daraus mitnehme:** Mit GitOps (Flux) wird jedes Deployment zu einem Commit, und ein Rollback ist ein Revert. Die Trennung von Build (Anwendungs-Repository) und Auslieferung (Plattform-Repository) per Pull Request hält die Schreibrechte klein. Secrets lassen sich mit SOPS verschlüsselt im Repository ablegen, solange nur der Cluster den Schlüssel besitzt.

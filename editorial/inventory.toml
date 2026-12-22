@@ -71,7 +71,12 @@ sources = [
   "fruehlux:docs/architecture/adr/0010-learning-by-briefing-and-teach-back.md",
   "fruehlux:docs/architecture/adr/0011-s3-native-state-locking.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie schneide ich ein großes Vorhaben so zu, dass es fertig wird?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "422e809e2244"
 
 [journal."2026-12-02-projekt-setup"]
 date = "2026-12-02"
@@ -81,7 +86,12 @@ sources = [
   "fruehlux:CLAUDE.md",
   "fruehlux:CONTRIBUTING.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie arbeiten KI-Sessions dauerhaft nach denselben Regeln?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "7f84be32af92"
 
 [journal."2026-12-04-architektenrolle"]
 date = "2026-12-04"
@@ -100,8 +110,17 @@ text = "d82a805aaff9"
 [journal."2026-12-06-ci-mit-sicherheitschecks"]
 date = "2026-12-06"
 projects = ["fruehlux"]
-sources = ["fruehlux#5", "fruehlux#8"]
-state = "open"
+sources = [
+  "fruehlux#5",
+  "fruehlux#8",
+  "fruehlux:tools/install_tools.sh",
+]
+state = "reviewed"
+question = "Wie sichere ich die Werkzeuge ab, die meine Software prüfen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "5a700892fbfa"
 
 [journal."2026-12-06-klarflux-zwei-rollen"]
 date = "2026-12-06"
@@ -133,7 +152,12 @@ sources = [
   "klarflux#256",
   "fruehlux:docs/architecture/adr/0016-quality-baseline-across-projects.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie mache ich Qualität für KI-Agenten überprüfbar?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "67cbdfcf38eb"
 
 [journal."2026-12-08-wuffchat-kurswechsel"]
 date = "2026-12-08"
@@ -162,8 +186,14 @@ sources = [
   "fruehlux#15",
   "fruehlux#16",
   "fruehlux#17",
+  "fruehlux:docs/architecture/adr/0015-k3s-server-provisioning-and-access.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie baue ich einen Kubernetes-Cluster auf, ohne ihn nach außen zu öffnen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "e1e770405291"
 
 [journal."2026-12-09-dogbot-laeuft"]
 date = "2026-12-09"
@@ -179,7 +209,12 @@ sources = [
   "fruehlux#51",
   "fruehlux#52",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie kommt eine Anwendung nachvollziehbar in den Betrieb?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "6de2ec0347a0"
 
 [journal."2026-12-09-klarflux-fremde-daten"]
 date = "2026-12-09"
@@ -263,8 +298,14 @@ sources = [
   "fruehlux#69",
   "fruehlux:docs/architecture/adr/0018-ingress-and-tls.md",
   "fruehlux:docs/architecture/adr/0019-platform-login-with-github.md",
+  "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie bekommt ein Cluster eine sichere öffentliche Adresse?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "49f11a65dc5a"
 
 [journal."2026-12-10-wuffchat-koeder"]
 date = "2026-12-10"
@@ -291,7 +332,12 @@ sources = [
   "fruehlux:docs/architecture/adr/0024-project-pages-under-attentionmatters-dev.md",
   "fruehlux:docs/architecture/adr/0026-bilingual-site-with-release-translation.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wann ist eine gemeinsame Website besser als viele einzelne?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "828c00949361"
 
 [journal."2026-12-11-wuffchat-probegespraeche"]
 date = "2026-12-11"
@@ -321,7 +367,12 @@ state = "open"
 date = "2026-12-12"
 projects = ["Attention Matters"]
 sources = ["sites#32", "sites#33"]
-state = "open"
+state = "reviewed"
+question = "Wie klingen KI-gestützte Texte trotzdem nach mir?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "2bc9dfd3252f"
 
 [journal."2026-12-12-neuaufbau-und-schluessel"]
 date = "2026-12-12"
@@ -332,8 +383,14 @@ sources = [
   "fruehlux#107",
   "fruehlux#109",
   "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
+  "fruehlux:docs/architecture/adr/0028-platform-sops-key-installed-by-pipeline.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Was lerne ich aus einem Ausfall, statt nur den Fehler zu beheben?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "0e784fe95570"
 
 [journal."2026-12-12-wann-ist-eine-plattform-stabil"]
 date = "2026-12-12"
@@ -342,7 +399,12 @@ sources = [
   "fruehlux#106",
   "fruehlux:docs/architecture/adr/0029-release-candidate-1-criteria.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Woran erkenne ich, dass eine Plattform bereit für den Betrieb ist?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "847c32e0e3d4"
 
 [journal."2026-12-12-wuffchat-release-candidate"]
 date = "2026-12-12"
@@ -399,8 +461,15 @@ sources = [
   "fruehlux#109",
   "fruehlux#120",
   "fruehlux:docs/architecture/adr/0030-platform-sops-key-sealed-with-aws-kms.md",
+  "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
+  "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie automatisiere ich den Umgang mit Schlüsseln beim Neuaufbau?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "7cb292ea11c4"
 
 [journal."2026-12-19-klarflux-titel-triage"]
 date = "2026-12-19"

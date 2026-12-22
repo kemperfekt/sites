@@ -10,7 +10,7 @@ tags: ["fruehlux", "release", "slo", "betrieb", "adr"]
 
 ## Kontext
 
-„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux laufen inzwischen meine Websites und WuffChat, die Anwendungen sind also weiter als der Betrieb darunter. Von neun MVP-Stories waren sechs fertig, offen waren noch Überwachung, {{< g "runbook" >}}Runbook{{< /g >}} und Notfallübung. Mein Ziel geht aber über das MVP hinaus: Die Plattform soll ohne tägliche Pflege laufen und sich nach Störungen selbst wieder in den gewollten Zustand bringen.
+„Stabil“ ist ein Gefühl, solange niemand aufschreibt, was es heißt. Auf fruehlux laufen inzwischen meine Websites und WuffChat, die Anwendungen sind also weiter als der Betrieb darunter. Von neun MVP-Stories waren sechs fertig und die siebte so gut wie, offen waren noch Überwachung, {{< g "runbook" >}}Runbook{{< /g >}} und Notfallübung. Mein Ziel geht aber über das MVP hinaus: Die Plattform soll ohne tägliche Pflege laufen und sich nach Störungen selbst wieder in den gewollten Zustand bringen.
 
 ## Vorgehen
 
@@ -18,7 +18,7 @@ Wir haben uns zuerst angesehen, wie die Branche das handhabt. Ein {{< g "release
 
 Drei Wege standen zur Wahl: den heutigen Stand einfach stabil nennen, einen Release Candidate mit Kriterien und Bewährungszeit oder vorher eine komplette Enterprise-Basis mit signierten Images und zweiter Umgebung. Der erste Weg schied aus, weil der Ausfall vom 11. Dezember im Browser aufgefallen war und nicht durch einen Alarm. Der dritte hätte rund vier Tage und mehr Speicher auf einem Server mit 4 GB gekostet. Also wurde es der mittlere Weg.
 
-Beim Hausbau ist das die Bauabnahme: Eine Liste von Punkten wird abgehakt, und danach beginnt die Gewährleistung, in der sich zeigt, ob das Haus hält. Die Kriterien in ADR-0029 decken drei Bereiche ab. Bei der Nutzung antwortet jede Website mit gültigem Zertifikat, und eine neue Version ist binnen 30 Minuten ohne Handgriff auf dem Cluster. Im Betrieb erfahre ich einen Ausfall innerhalb von 15 Minuten auf dem Handy, ein Neuaufbau bringt alle Seiten binnen einer Stunde zurück, und jeder Alarm hat ein Runbook, das in einer Übung mit absichtlichem Fehler erprobt wurde. Als Service Level Objective gelten 99 Prozent Verfügbarkeit im Monat, von außen gemessen. Das sind gut sieben Stunden Ausfall, was großzügig klingt, aber mit einem einzelnen Server ist mehr nicht seriös zu versprechen.
+Beim Hausbau ist das die Bauabnahme: Eine Liste von Punkten wird abgehakt, und danach beginnt die Gewährleistung, in der sich zeigt, ob das Haus hält. Die Kriterien in ADR-0029 decken Nutzung, Betrieb sowie Sicherheit und Kosten ab. Bei der Nutzung antwortet jede Website mit gültigem Zertifikat, und eine neue Version ist binnen 30 Minuten ohne Handgriff auf dem Cluster. Im Betrieb erfahre ich einen Ausfall innerhalb von 15 Minuten auf dem Handy, ein Neuaufbau bringt alle Seiten binnen einer Stunde zurück, jeder Alarm hat ein Runbook, und eine Übung mit einem absichtlich eingebauten Fehler ist gelaufen. Als Service Level Objective gelten 99 Prozent Verfügbarkeit im Monat, von außen gemessen. Das sind gut sieben Stunden Ausfall, was großzügig klingt, aber mit einem einzelnen Server ist mehr nicht seriös zu versprechen.
 
 ## Ergebnis
 

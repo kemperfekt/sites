@@ -10,7 +10,7 @@ tags: ["fruehlux", "gitops", "sops", "aws-kms", "secrets", "automatisierung", "p
 
 ## Kontext
 
-Am 11. Dezember war nach einem geplanten Neuaufbau des Clusters rund eine halbe Stunde lang keine meiner Seiten erreichbar. Bemerkt habe ich es an einer Zertifikatswarnung im Browser. Die Ursache war ein einziger Wert, den ich von Hand kopiert hatte.
+Am 11. Dezember war nach einem geplanten Neuaufbau des Clusters rund eine halbe Stunde lang keine meiner Seiten richtig erreichbar. Bemerkt habe ich es an einer Zertifikatswarnung im Browser. Die Ursache war ein einziger Wert, der von Hand übertragen werden musste.
 
 Die Secrets der Anwendungen liegen bei fruehlux verschlüsselt im Repository, und {{< g "flux" >}}Flux{{< /g >}} entschlüsselt sie im Cluster mit {{< g "sops" >}}SOPS{{< /g >}}. Bisher erzeugte jeder neue Server dafür einen eigenen Schlüssel. Nach jedem Neuaufbau musste ich ihn deshalb per SSH auslesen, in GitHub eintragen und alles neu verschlüsseln lassen. Am Handy und unter Zeitdruck ging dabei ein alter Wert durch, Flux konnte nichts entschlüsseln und rollte keine einzige App aus.
 
@@ -20,10 +20,10 @@ Das war, als müsste ein Hotel nach jeder Renovierung alle Zimmerschlüssel neu 
 
 Danach haben wir die Optionen abgewogen. Bleibt der Schlüssel pro Server, muss nach jedem Neuaufbau neu verschlüsselt werden. Gibt es dagegen einen festen Schlüssel für die Plattform, stellt sich die Frage, wo er sicher liegt. Ein GitHub-Secret ist bei kleinen Plattformen üblich. Ich hätte ihn aber einmal von Hand einfügen müssen, und Zugriffe darauf werden nicht protokolliert. Deshalb habe ich mich für AWS KMS entschieden: Der Schlüssel liegt versiegelt im Repository, nur die Apply-Rolle der Pipeline darf ihn entsiegeln, und jeder Zugriff steht in CloudTrail. Der Vertrauensanker ist die {{< g "oidc" >}}OIDC{{< /g >}}-Verbindung zwischen GitHub und AWS, die es ohnehin schon gab.
 
-Unterwegs fiel uns die nächste Handarbeit auf. Der AWS-Bootstrap brauchte für jeden Lauf einen temporären Zugriffsschlüssel, und am Handy habe ich dabei ID und Geheimnis vertauscht (zugegebenermaßen viermal). Heute läuft auch er über eine OIDC-Rolle und startet erst nach meiner Freigabe.
+Unterwegs fiel uns die nächste Handarbeit auf. Der AWS-Bootstrap brauchte für jeden Lauf einen temporären Zugriffsschlüssel, und am Handy habe ich dabei Werte vertauscht und am falschen Ort eingetragen (zugegebenermaßen brauchte es vier Anläufe). Heute läuft auch er über eine OIDC-Rolle und startet erst nach meiner Freigabe.
 
 ## Ergebnis
 
-Ein Neuaufbau ist jetzt ein Klick auf *Destroy* und einer auf *{{< g "terraform" >}}Terraform{{< /g >}}*. Die Pipeline spielt den Schlüssel über Tailscale in den Cluster ein und ist erst grün, wenn Flux alle Bausteine als bereit meldet. Beim ersten Test war sie rot, und zwar wegen eines Login-Bausteins, den keine App mehr nutzte. Die neue Prüfung hat ihn sichtbar gemacht, also haben wir ihn entfernt.
+Ein Neuaufbau ist jetzt ein Klick auf *Destroy* und einer auf *{{< g "terraform" >}}Terraform{{< /g >}}*. Die Pipeline spielt den Schlüssel über Tailscale in den Cluster ein und ist erst grün, wenn Flux alle Bausteine als bereit meldet. Beim ersten Lauf mit dem versiegelten Schlüssel war sie rot, und zwar wegen eines Login-Bausteins, den keine App mehr nutzte. Die neue Prüfung ließ ihn nicht mehr durchgehen, also haben wir ihn entfernt. Der erste komplette Neuaufbau auf diesem Weg steht noch aus.
 
 **Was ich daraus mitnehme:** Jeder Wert, den ein Mensch bei einem Deployment kopiert, ist ein Fehler mit Ansage. Secrets Management mit einem festen, per KMS versiegelten Schlüssel und eine Readiness-Prüfung im Deployment ersetzen diese Handarbeit, und ein Secret Zero bleibt nur dort, wo ohnehin schon Vertrauen besteht, etwa bei OIDC.
