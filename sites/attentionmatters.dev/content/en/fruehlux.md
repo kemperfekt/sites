@@ -1,13 +1,13 @@
 ---
 title: "fruehlux"
-outcome: "Keeps my applications running and can be rebuilt from code at any time."
+outcome: "Runs my applications on a cloud platform built from code."
 story:
   - label: "Initial situation"
     text: "Started in February 2026 as a learning project: I wanted to understand a cloud platform from the ground up."
   - label: "Problem"
     text: "My AI projects need a place where they can run safely, cheaply and reproducibly, without me clicking through consoles."
   - label: "Approach"
-    text: "Everything immutable from code: Terraform builds the cluster, CI checks every change, Flux delivers from Git. Nothing is changed by hand."
+    text: "Everything immutable from code: Terraform builds the cluster, CI checks every change, Flux delivers from Git. Changes to the platform are made through code."
   - label: "Outcome"
     text: "The infrastructure of my lab. It lets me look under the bonnet and do real research and development, not slides."
 layout: "project-page"
@@ -41,6 +41,6 @@ performance:
     - { label: "Security", norm: "ISO/IEC 25010", text: "Goal: 0 critical scan findings per change" }
     - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, without manual work" }
   source: "Benchmark: DORA State of DevOps Report 2024. Measurement: Blackbox probes from outside, daily export."
-sourceHash: "29fd3c53f97e013c"
+sourceHash: "731cafb0869271de"
 machineTranslated: true
 ---

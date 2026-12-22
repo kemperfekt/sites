@@ -353,7 +353,7 @@ question = "Was muss feststehen, bevor ich Sprachmodelle vergleiche?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "63ce6851f8d8"
+text = "501c512d4cf2"
 
 [journal."2026-12-10-klarflux-koennen"]
 date = "2026-12-10"
@@ -560,7 +560,7 @@ question = "Wie misst man, was eine KI übersehen hat?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "f55236980189"
+text = "c2343b7dfba8"
 
 [journal."2026-12-17-klarflux-stille-fehler"]
 date = "2026-12-17"
@@ -754,7 +754,7 @@ question = "Was ist eine Evaluation bei Sprachmodellen?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "1d66cca85a94"
+text = "425e3a20e2fd"
 
 [glossary."flux"]
 sources = [
@@ -778,7 +778,7 @@ question = "Was ist GitOps?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "d52c3457c9ec"
+text = "f7293f5c80e8"
 
 [glossary."groundedness"]
 sources = [
@@ -862,7 +862,7 @@ question = "Was sind Precision und Recall?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "9695bbb45d9e"
+text = "e7501bd61388"
 
 [glossary."prompt-injection"]
 sources = [

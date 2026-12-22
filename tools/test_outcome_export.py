@@ -59,9 +59,9 @@ class BuildTest(unittest.TestCase):
             {
                 "status": "up",
                 "last_run": "2026-12-21",
-                "days_to_application": 4.2,
-                "precision_percent": 75.3,
-                "recall_percent": 37.5,
+                "days_to_application": 4,
+                "precision_percent": 75,
+                "recall_percent": 38,
                 "recall_estimated": True,
             },
         )

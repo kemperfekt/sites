@@ -8,10 +8,6 @@
 
 {{ end -}}
 
-{{ with .Params.why }}{{ . }}
-
-{{ end }}{{ .Params.lab }}
-
 {{ range .Params.story }}{{ . }}
 
 {{ end -}}

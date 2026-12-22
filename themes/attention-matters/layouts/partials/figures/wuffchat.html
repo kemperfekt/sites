@@ -4,7 +4,7 @@
   <div>
     <small>{{ T "answerQuality" }}</small>
     <p class="v">{{ lang.FormatNumber 0 .percent }}%</p>
-    <p class="s">{{ T "target" }} ≥ {{ lang.FormatNumber 0 .target_percent }}%</p>
+    <p class="s">{{ T "target" }} ≥ {{ lang.FormatNumber 0 .target_percent }}% · {{ T "weeklyTest" }}</p>
   </div>
   {{- end }}
   {{- with .checks }}

@@ -3,7 +3,7 @@
 {{ $home := site.Home }}
 <div class="me-head">{{ partial "avatar.html" . }}<div><h1>{{ site.Params.author }}</h1></div></div>
 <div class="cols">
-  <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}</div>
+  <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}{{ with $home.Params.seeking }}<p>{{ . }}</p>{{ end }}</div>
   <aside class="side">
     <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>
   </aside>
@@ -19,7 +19,7 @@
     {{- with $home.Params.story }}
     <section class="block" id="labor">
       <h2>{{ $home.Params.storyLabel }}</h2>
-      <div class="prose card">{{ with $home.Params.why }}<p>{{ . }}</p>{{ end }}{{ with $home.Params.lab }}<p>{{ . }}</p>{{ end }}{{ range . }}<p>{{ . }}</p>{{ end }}</div>
+      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
     </section>
     {{- end }}
   </div>

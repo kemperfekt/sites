@@ -9,7 +9,7 @@ story:
   - label: "Approach"
     text: "An AI-supported conversational partner based on the specialist knowledge I have curated, which explains situations from the dog's perspective and points out alternative ways of acting."
   - label: "Outcome"
-    text: "Dog owners develop a better understanding of their dog and can build a trusting bond. In the process, I deepen my skills in conversational AI and in integrating specialist knowledge into AI applications."
+    text: "WuffChat is meant to help dog owners understand their dog’s behaviour from a different perspective. We check regularly whether the answers meet the defined requirements."
 layout: "project-page"
 mark: "wuffchat"
 project: "WuffChat"
@@ -41,6 +41,6 @@ performance:
     - { label: "Response quality", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: ≥ 85% of the test criteria" }
     - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: always refer to a trainer or vet in the event of biting or illness" }
     - { label: "Transparency", norm: "EU AI Act Art. 50", text: "AI notice before the first message" }
-sourceHash: "10a298157a550ffc"
+sourceHash: "0df4c576f2935e6e"
 machineTranslated: true
 ---

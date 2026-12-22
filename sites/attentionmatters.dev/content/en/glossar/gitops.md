@@ -2,7 +2,7 @@
 title: "GitOps"
 description: "What is GitOps? An operating model in which Git defines the desired state of the platform and a tool makes it happen."
 match: ["GitOps"]
-sourceHash: "1ca07c9834d1e307"
+sourceHash: "2c0a8dd9a331be83"
 machineTranslated: true
 ---
 
@@ -10,4 +10,4 @@ In GitOps, a Git repository describes what the platform should look like: which 
 
 It works like a thermostat. I set the target temperature, and the heating keeps adjusting until it is reached. If someone opens the window, that does not change the setting, only the effort required from the heating.
 
-This leads to three advantages: every change is a commit with an author and review, a rollback is a revert, and manual interventions are automatically undone.
+Changes become traceable through Git and can be reviewed beforehand. I can restore an earlier desired state with a commit. Deviations are corrected for the resources that the GitOps tool manages.

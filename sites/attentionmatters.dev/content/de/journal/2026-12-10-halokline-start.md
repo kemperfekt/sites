@@ -10,7 +10,7 @@ tags: ["halokline", "forschung", "llm", "governance", "lernen"]
 
 ## Kontext
 
-Ein schneller Benchmark verführt zu Aussagen, die der Versuch nicht hergibt. Im Sport stehen die Regeln deshalb vor dem Anpfiff fest, sonst gewinnt, wer sie während des Spiels ändert. halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal betreibt, anpasst, bewertet und in Anwendungen einbindet. Aus meinen anderen Projekten wusste ich, dass Regeln, die nicht von Anfang an im Repository stehen, später mühsam nachgezogen werden. Bei Forschung kommt hinzu, dass Ergebnisse nur etwas wert sind, wenn man sie wiederholen kann. Gearbeitet wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher.
+Ein Modell ist schnell gestartet. Aber welche Frage beantwortet der Versuch, und woran erkenne ich, ob die Antwort stimmt? Im Sport stehen die Regeln deshalb vor dem Anpfiff fest, sonst gewinnt, wer sie während des Spiels ändert. halokline ist mein Forschungsprojekt zu Sprachmodellen: wie man sie auswählt, lokal betreibt, anpasst, bewertet und in Anwendungen einbindet. Aus meinen anderen Projekten wusste ich, dass Regeln, die nicht von Anfang an im Repository stehen, später mühsam nachgezogen werden. Bei Forschung kommt hinzu, dass Ergebnisse nur etwas wert sind, wenn man sie wiederholen kann. Gearbeitet wird zunächst auf vorhandener Hardware, einem Apple M1 mit 16 GB Arbeitsspeicher.
 
 ## Vorgehen
 

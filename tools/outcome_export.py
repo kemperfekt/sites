@@ -95,9 +95,10 @@ def build(results: dict[str, list[dict]], now: datetime) -> dict:
         "klarflux": {
             "status": _fresh(single(results["run_timestamp"]), now),
             "last_run": _date(single(results["run_timestamp"])),
-            "days_to_application": _round(single(results["days_to_application"])),
-            "precision_percent": _percent(single(results["precision_ratio"])),
-            "recall_percent": _percent(single(results["recall_ratio"])),
+            # Whole numbers only: decimals would let readers infer how many postings are behind them.
+            "days_to_application": _whole(single(results["days_to_application"])),
+            "precision_percent": _whole(_percent(single(results["precision_ratio"]))),
+            "recall_percent": _whole(_percent(single(results["recall_ratio"]))),
             "recall_estimated": True,
         },
         "fruehlux": {
@@ -151,6 +152,10 @@ def _check(value: float | None) -> bool | None:
 
 def _minutes(seconds: float | None) -> int | None:
     return round(seconds / 60) if seconds is not None else None
+
+
+def _whole(value: float | None) -> int | None:
+    return round(value) if value is not None else None
 
 
 def _int(value: float | None) -> int | None:

@@ -8,4 +8,4 @@ Precision und Recall messen, wie gut eine Auswahl ist. Precision fragt: Wie viel
 
 Ein Pilzsammler mit hoher Precision hat fast nur essbare Pilze im Korb. Hat er auch hohen Recall, hat er kaum einen essbaren Pilz im Wald stehen lassen. Wer alles einsammelt, hat perfekten Recall und einen gefährlichen Korb.
 
-Beide Maße ziehen gegeneinander, deshalb braucht es beide. Precision lässt sich an den eigenen Entscheidungen über die Auswahl messen. Recall ist schwerer, weil man das Übersehene nicht sieht, und lässt sich meist nur über Stichproben schätzen.
+Wer strenger auswählt, erhöht häufig die Precision, findet aber weniger der relevanten Treffer. Ein besseres Verfahren kann beide Werte verbessern. Precision lässt sich an den eigenen Entscheidungen über die Auswahl messen. Recall ist schwerer, weil man das Übersehene nicht sieht, und lässt sich meist nur über Stichproben schätzen.
