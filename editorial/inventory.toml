@@ -645,9 +645,21 @@ text = "88cc08538f52"
 date = "2026-12-21"
 publish_date = "2026-12-29"
 projects = ["Attention Matters"]
-sources = []
-state = "blocked"
-note = "The agent and its first report are not in a public repository. Find public evidence or ask the owner."
+sources = [
+  "fruehlux#176",
+  "dogbot#105",
+  "dogbot#106",
+  "dogbot#107",
+  "sites#61",
+  "sites#62",
+  "sites#66",
+]
+state = "reviewed"
+question = "Wer findet, was die CI nicht prüft?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "rewritten"
+text = "9e0d08196a55"
 
 [journal."2026-12-21-kennzahlen-projektseiten"]
 date = "2026-12-21"
