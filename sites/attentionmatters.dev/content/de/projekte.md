@@ -1,5 +1,5 @@
 ---
-title: "Projekte"
+title: "Anwendungen"
 layout: "projects"
 area: "projects"
 slug: "projekte"

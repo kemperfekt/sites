@@ -1,6 +1,6 @@
 ---
 title: "WuffChat"
-outcome: "Mit einem Hund chatten und seine Welt verstehen."
+outcome: "Erklärt Hundehaltern, warum ihr Hund tut, was er tut."
 story:
   - label: "Ausgangslage"
     text: "Die intensive Auseinandersetzung mit Natural Dogmanship hat mein Verständnis von Kommunikation, Führung und Vertrauen nachhaltig geprägt. Dieses Wissen möchte ich anderen Menschen zugänglich machen."

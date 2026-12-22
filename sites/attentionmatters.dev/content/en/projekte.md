@@ -1,7 +1,7 @@
 ---
-title: "Projects"
+title: "Applications"
 layout: "projects"
 area: "projects"
 slug: "projects"
-sourceHash: "8866ba34a38352ca"
+sourceHash: "f98bfb38e986c965"
 ---

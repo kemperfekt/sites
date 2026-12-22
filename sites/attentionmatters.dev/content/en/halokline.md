@@ -1,6 +1,6 @@
 ---
 title: "halokline"
-outcome: "LLM engineering with local language models."
+outcome: "Explores which tasks a language model can handle on your own computer."
 story:
   - label: "Initial situation"
     text: "I use powerful models such as Claude or GPT via APIs. I want to understand what happens behind these interfaces."
@@ -23,6 +23,6 @@ architecture:
   note: "First experiment in preparation."
 performance:
   note: "The metrics will follow with the first experiment."
-sourceHash: "61d86fb390bc20af"
+sourceHash: "ffbd8d2d7f00fb33"
 machineTranslated: true
 ---

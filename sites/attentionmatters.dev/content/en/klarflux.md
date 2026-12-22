@@ -1,6 +1,6 @@
 ---
 title: "klarflux"
-outcome: "AI-assisted job search, structured and systematic."
+outcome: "Finds the few job listings that fit among a great many."
 story:
   - label: "Situation"
     text: "I want to be in the right place with the right people at the right time."
@@ -35,6 +35,6 @@ architecture:
     - { label: "Threat model public", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/threat-model.md" }
     - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
     - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
-sourceHash: "06690d0bd02e5a6e"
+sourceHash: "d50cbcb1650a73f9"
 machineTranslated: true
 ---

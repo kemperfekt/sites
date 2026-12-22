@@ -1,4 +1,4 @@
-{{- /* Project tiles: mark on a tinted field, colour line, name, outcome, tags and status
+{{- /* Project tiles: mark on a tinted field, colour line, name, outcome and status
        (from data/outcome.json; preparing = true in params.projects). The whole tile links to the page. */ -}}
 {{- $out := site.Data.outcome | default dict -}}
 <div class="tiles">
@@ -12,7 +12,6 @@
       <span class="bd">
         <span class="tile-name">{{ with $page }}{{ .Title }}{{ else }}{{ .name }}{{ end }}<span class="chev" aria-hidden="true">›</span></span>
         {{ with $page }}<span class="tile-text">{{ .Params.outcome }}</span>{{ end }}
-        {{ with .tags }}<span class="tags">{{ delimit . " · " }}</span>{{ end }}
       </span>
       {{- if $status }}
       <span class="tile-state"><i class="dot {{ $status }}" aria-hidden="true"></i>{{ T (printf "status_%s" $status) }}</span>

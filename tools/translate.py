@@ -40,8 +40,8 @@ Translate into natural, plain English (British spelling) in the same voice.
 The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
-  Translate only the values of these keys: title, description, lead, lab,
-  why, bridge, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
+  Translate only the values of these keys: title, description, question, lead, lab,
+  why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
   and under architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).
