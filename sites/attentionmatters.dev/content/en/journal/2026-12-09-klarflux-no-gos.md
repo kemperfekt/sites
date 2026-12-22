@@ -1,31 +1,31 @@
 ---
-title: "First with the driving instructor, then on my own"
+title: "Only with the driving instructor, then alone"
 description: "How a no-go filter in klarflux was first measured in shadow mode and then switched on, with LLM extraction and rules in code."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["klarflux"]
-tags: ["klarflux", "shadow mode", "llm", "job search"]
-sourceHash: "6a6e5ea314914f03"
+tags: ["klarflux", "schattenmodus", "llm", "jobsuche"]
+sourceHash: "a656f73592ee4f4b"
 machineTranslated: true
 ---
 
 ## Context
 
-I only wanted an AI to take something away from me once I had seen how well it judged. On 9 December, when I reviewed the shortlist, I rejected all the new entries, about half for reasons that klarflux already knew. I keep a list of my no-gos there, for example a lot of travel or too many days in the office, and since 7 December there had been a check that compares the must-have criteria of a job advert with that list. But it deliberately ran in shadow mode: it wrote down its results without changing the shortlist. It is like driving school with a dual brake: the pupil drives, but the instructor can brake at any time, and you only drive on your own once you have shown that you can do it.
+An AI should only take something away from me once I have seen how well it judges. On 9 December, when reviewing the shortlist, I rejected all new entries, about half of them for reasons that klarflux already knew. There I keep a list of exclusion criteria, my no-gos, and since 7 December there has been a check that compares a job ad’s must-have criteria against them. But it deliberately ran in shadow mode: it wrote its results down without changing the shortlist. It is like a learner driver who first rides along next to the driving instructor and says at every junction what they would do. They only get to take the wheel once their answers are right.
 
 ## Approach
 
-The check is in two parts. A small language model reads only facts from the advert, such as the amount of travel or the place of work, and it does not see my no-gos at all. The comparison is then done by normal code, in a way that is understandable and testable.
+The check is split in two. A small language model reads only facts from the ad, such as the amount of travel or the place of work, and does not see my no-gos at all. The comparison is then done by normal code, understandable and testable.
 
-In shadow mode, we compared each result with my earlier decisions. The most important figure was: how often does the check report a conflict for a job I had kept? In both runs, the answer was zero, and only then did I switch the check on.
+In shadow mode, we compared every result with my earlier decisions. The most important number was: how often does the check report a conflict for a role I had kept? In both runs, the answer was zero, and only then did I switch the check on.
 
-A second gap concerned adverts from email alerts, for example from LinkedIn, which only have a title, employer and location. If the location says “On site” or “Hybrid”, that is enough for the comparison, and code does it again without a model call. If there is no such hint, the job stays in by default, and if I explicitly wanted to keep a job last time, my decision always wins.
+A second gap concerned ads from email alerts, such as from LinkedIn, which only have a title, employer and location. If the location says “On-site” or “Hybrid”, that is enough for the comparison, and again code does it without a model call. We tested this rule in advance in a trial run. If such a hint is missing, the role stays in for now, and if I most recently explicitly wanted to keep a role, my decision always wins.
 
-## Outcome
+## Result
 
-Jobs with a conflict now disappear from the shortlist, but not without a trace: they are listed separately with the reason. I can only trust a shortlist if I can see what it leaves out. The review is shorter, and my attention goes to the jobs where it is worth thinking harder.
+Roles with a conflict now disappear from the shortlist, but not without a trace: they appear in a separate list with the reason. I can only trust a shortlist if I can see what it leaves out. That should make the review shorter, so my attention goes to the roles where thinking is worthwhile.
 
-The model does not learn from this. I am only measuring whether I can trust its judgement.
+The model does not learn from this. What is measured is only whether I can trust the check.
 
-**What I take from this:** A shadow mode in which an AI decision is first logged and measured against real human decisions is a safe way to switch it on. Separating LLM extraction from a deterministic rule in code makes the decision testable, and the false positive rate is the figure that matters.
+**What I take from this:** A shadow mode in which an AI decision is first logged and measured against real human decisions lowers the risk when switching it on. Separating LLM extraction and a deterministic rule in code makes the decision testable, and the false-positive rate is the key metric.

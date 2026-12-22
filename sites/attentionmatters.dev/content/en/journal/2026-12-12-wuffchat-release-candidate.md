@@ -6,26 +6,26 @@ draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "fruehlux", "ki", "openai", "release"]
-sourceHash: "639ce0e640c7cc61"
+sourceHash: "1600ff483df95759"
 machineTranslated: true
 ---
 
 ## Context
 
-Since 11 December, anyone can talk to WuffChat on [app.wuffchat.de](https://app.wuffchat.de), without signing in and on my own fruehlux cluster. That makes WuffChat V3 a {{< g "release-candidate" >}}release candidate{{< /g >}}, something like a dress rehearsal: the play is in place, the audience is there, and from now on it is about quality and operations.
+Since 11 December, anyone can speak to WuffChat on [app.wuffchat.de](https://app.wuffchat.de), without signing in and on my own fruehlux cluster. That makes WuffChat V3 a {{< g "release-candidate" >}}release candidate{{< /g >}}, something like a dress rehearsal: the play is ready, the audience is there, and from here on it is about quality and operations.
 
-A person describes in the chat what their dog is doing, and WuffChat explains it from the dog’s point of view through four instincts: hunting, territory, pack and sexuality. The model leads the conversation, not the code, and all the knowledge of around 55,000 tokens is in context, without a vector database.
+A person describes in the chat what their dog is doing, and WuffChat explains it from the dog’s point of view through four instincts: hunting, territory, pack and sexuality. The model runs the conversation, not the code, and all the knowledge of around 55,000 tokens sits in the context, without a vector database.
 
 ## Approach
 
-At first I wanted to put the chat behind a login. I decided against that because curious people should simply try WuffChat out. Because every answer calls a language model, the application has since protected itself: two trial conversations per visitor, limits per minute and hour, a provenance check and a fixed daily budget. The last line of defence is the limit in the OpenAI project. An answer takes 2.4 seconds at the median.
+Originally I wanted to put the chat behind a login. I decided against it because curious people should be able to try WuffChat straight away. Because every answer calls a language model, the application has protected itself ever since: two trial conversations per visitor, limits per minute and hour, a referrer check and a fixed daily budget. The last line of defence is the limit in the OpenAI project. An answer takes 2.4 seconds at the median.
 
-Measurement continues on the {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria, as described in the [post about the test set](/de/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first-aid texts, we had to adjust one scenario, because it still expected the old advice about being left alone and marked the correct answer as an error.
+Measurement continues on the {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria, as described in the [post about the test set](/de/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first aid texts, we had to adjust one scenario, because it still expected the old advice about being left alone and marked the correct answer as an error.
 
 ## Result
 
-The last full run is at 86.8 percent across two runs, and the target is 85 percent. It is still not entirely clean: in the vet emergency, WuffChat did not address the human as “du” in one run. The advice itself was correct, namely to go to the vet immediately, but the edge cases should pass without exception. I did not want a separate prompt rule just for that detail. That is the most important open point on the way to the release.
+The last full run comes to 86.8 per cent across two runs, and the target is 85 per cent. The {{< g "quality-gate" >}}quality gate{{< /g >}} is still not passed: in the vet emergency, WuffChat in one run did not address the person as “you”. The advice itself was right, namely to go to the vet immediately, but the edge cases must pass without exception. That point is still open before the release.
 
-Delivery also had a hiccup. After a planned rebuild of the cluster, the application key was still encrypted for the old cluster, and for about half an hour WuffChat and all pages were unreachable. I noticed it in the browser, not through an alert. Next on the list are therefore a stable fruehlux with alerting, the recurring weaknesses in the test set, and a comparison of two to three OpenAI models.
+The deployment also had a brief outage shortly before release. After a planned rebuild of the cluster, the application's secret was encrypted once again for the old cluster, and for about half an hour WuffChat and all pages were unavailable. I noticed it in the browser, not through an alert. Next up are therefore a stable fruehlux with alerting, the recurring weaknesses in the test set, and a comparison of two to three OpenAI models.
 
-**What I take from this:** The step to a public release candidate was small, because {{< g "evaluation" >}}evaluation{{< /g >}}, {{< g "rate-limiting" >}}rate limiting{{< /g >}} and {{< g "gitops" >}}GitOps{{< /g >}} delivery were already in place. The decision against the login was the real work, because it requires an application that limits its own costs. What is missing now cannot be measured without real users: how people who are not me talk to WuffChat.
+**What I take from this:** The step to a public release candidate was small, because {{< g "evaluation" >}}evaluation{{< /g >}}, {{< g "rate-limiting" >}}rate limiting{{< /g >}} and {{< g "gitops" >}}GitOps{{< /g >}} delivery were already in place. The decision against the login was the real work, because it requires an application that limits its own costs. What is still missing cannot be measured without real users: how people who are not me talk to WuffChat.
