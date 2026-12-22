@@ -16,10 +16,12 @@ Das Wissen hinter WuffChat sollte nachvollziehbar werden, Zeile für Zeile. Aus 
 
 Wir haben ein kleines Skript geschrieben, das jedes Tabellenblatt in eine Markdown-Datei umwandelt: 20 Verhaltensweisen, 11 Übungen, 17 Rassegruppen mit 503 Rassen, die vier Instinkte und sechs allgemeine Themen, zusammen etwa 55.000 bis 65.000 Tokens.
 
-Dabei fiel eine typische Excel-Falle auf, gewissermaßen eine falsch beschriftete Kiste: Gruppencodes wie „1.2“ hatte Excel als Datum gespeichert. Das Skript dreht das zurück und bricht ab, sobald noch ein Datum oder ein leeres Feld durchrutschen würde. Für die fehlenden Erste-Hilfe-Texte gab es Entwürfe, die nur Übungen aus derselben Wissensbasis verwenden. Ich habe sie einzeln geprüft, am 11. Dezember freigegeben und zwei davon nach meinem fachlichen Feedback umschreiben lassen, etwa beim Alleinbleiben: in kleinen Schritten üben, nie länger, als der Hund ruhig bleibt.
+Dabei fiel eine typische Excel-Falle auf, gewissermaßen eine falsch beschriftete Kiste: Gruppencodes wie „1.2“ hatte Excel als Datum gespeichert. Das Skript dreht das zurück und bricht ab, sobald noch ein Datum oder ein leeres Erste-Hilfe-Feld durchrutschen würde. Für die fehlenden Erste-Hilfe-Texte gab es Entwürfe, die nur Übungen aus derselben Wissensbasis verwenden. 
+
+Nachtrag vom 11. Dezember: Ich habe die Entwürfe einzeln geprüft, zwei davon nach meinem fachlichen Feedback umschreiben lassen und alle freigegeben. Beim Alleinbleiben heißt der Rat jetzt zum Beispiel: in kleinen Schritten üben, nie länger, als der Hund ruhig bleibt.
 
 ## Ergebnis
 
-Seitdem sind die Markdown-Dateien die einzige Quelle des Wissens, und jede Änderung daran ist ein Pull Request mit Diff. Das Format hielt beide Wege des späteren Spikes offen: das ganze Wissen im Kontext oder einzelne Einträge zum Nachschlagen. Tippfehler in den Überschriften haben wir bewusst stehen lassen, weil der Inhalt von mir kommt und die Konvertierung ihn nicht verändern sollte.
+Seitdem gelten die Markdown-Dateien als Quelle des Wissens, und jede Änderung daran ist ein Pull Request mit Diff. Das Format hielt beide Wege des späteren Spikes offen: das ganze Wissen im Kontext oder einzelne Einträge zum Nachschlagen. Tippfehler in den Überschriften haben wir bewusst stehen lassen, weil die Konvertierung den Inhalt nicht verändern sollte.
 
 **Was ich daraus mitnehme:** Fachwissen für ein Sprachmodell gehört als Text unter Versionskontrolle (Knowledge as Code), dann ist jede Änderung ein reviewbarer Diff. Eine Konvertierung sollte bei unerwarteten Werten hart abbrechen (fail fast), statt still falsche Daten weiterzugeben.

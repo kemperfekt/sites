@@ -20,7 +20,7 @@ Die Seite liefert die Chat-API selbst aus, aus demselben Container. Damit gibt e
 
 ## Ergebnis
 
-Am Morgen des 11. Dezember war die Seite fertig, mit hellem und dunklem Modus und für das Smartphone ausgelegt. Tests prüfen, dass das Skript nur mit der eigenen Schnittstelle spricht und keine Schlüssel in den ausgelieferten Dateien stehen. Es gibt keine Frontend-Toolchain, die gepflegt oder auf Sicherheitslücken geprüft werden muss.
+Herausgekommen ist eine Seite mit hellem und dunklem Modus, die für das Smartphone ausgelegt ist. Tests prüfen, dass das Skript nur mit der eigenen Schnittstelle spricht und keine Schlüssel in den ausgelieferten Dateien stehen. Es gibt keine Frontend-Toolchain, die gepflegt oder auf Sicherheitslücken geprüft werden muss.
 
 Der Preis steht im {{< g "adr" >}}ADR{{< /g >}}: Mit einfachem JavaScript bleibt die Oberfläche bei Nachrichtenliste, Eingabe und Hinweisen. Alles Aufwendigere bräuchte eine neue Entscheidung.
 

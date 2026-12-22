@@ -19,8 +19,14 @@ sources = [
   "dogbot#34",
   "dogbot#35",
   "dogbot#36",
+  "dogbot:README.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Was sollte ich klären, bevor ich eine Anwendung umbaue?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "ef98ed4c1560"
 
 [journal."2026-11-25-klarflux-anmelden-ohne-schluessel"]
 date = "2026-11-25"
@@ -195,13 +201,26 @@ sources = [
   "dogbot:docs/adr/ADR-007-hosting-on-fruehlux.md",
   "dogbot:docs/adr/ADR-008-runtime-model-openai.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie ändere ich eine Architekturentscheidung, ohne die alte zu verlieren?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "15f1981d146d"
 
 [journal."2026-12-08-wuffchat-wissensbasis"]
 date = "2026-12-08"
 projects = ["WuffChat"]
-sources = ["dogbot#51"]
-state = "open"
+sources = [
+  "dogbot#51",
+  "dogbot#78",
+]
+state = "reviewed"
+question = "Wie wird Fachwissen aus Excel für eine KI nachvollziehbar?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "7feb210216fd"
 
 [journal."2026-12-09-cluster-aus-code"]
 date = "2026-12-09"
@@ -286,7 +305,12 @@ text = "0d6b003d6c0e"
 date = "2026-12-09"
 projects = ["WuffChat"]
 sources = ["dogbot#58", "dogbot#60"]
-state = "open"
+state = "reviewed"
+question = "Kann ich einer KI vertrauen, die eine andere KI bewertet?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "7549b7962aa5"
 
 [journal."2026-12-09-wuffchat-testset-und-prompt"]
 date = "2026-12-09"
@@ -296,8 +320,15 @@ sources = [
   "dogbot#55",
   "dogbot#57",
   "dogbot#61",
+  "dogbot#58",
+  "dogbot#60",
 ]
-state = "open"
+state = "reviewed"
+question = "Woher weiß ich, ob ein Prompt besser geworden ist?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "c70067ea3e6c"
 
 [journal."2026-12-09-wuffchat-wissen-im-kontext"]
 date = "2026-12-09"
@@ -313,8 +344,16 @@ text = "57f9e56df13d"
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
 projects = ["halokline"]
-sources = ["halokline#6"]
-state = "open"
+sources = [
+  "halokline#6",
+  "halokline:README.md",
+]
+state = "reviewed"
+question = "Was muss feststehen, bevor ich Sprachmodelle vergleiche?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "63ce6851f8d8"
 
 [journal."2026-12-10-klarflux-koennen"]
 date = "2026-12-10"
@@ -355,13 +394,23 @@ text = "49f11a65dc5a"
 date = "2026-12-10"
 projects = ["WuffChat"]
 sources = ["dogbot#71", "dogbot#72", "dogbot#73"]
-state = "open"
+state = "reviewed"
+question = "Warum stimmt ein Chatbot zu schnell zu?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "1da1c9132016"
 
 [journal."2026-12-10-wuffchat-schlanker-chat"]
 date = "2026-12-10"
 projects = ["WuffChat"]
 sources = ["dogbot#76", "dogbot#77", "dogbot:docs/adr/ADR-010-lean-chat-ui.md"]
-state = "open"
+state = "reviewed"
+question = "Wie viel Technik braucht eine Chat-Oberfläche?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "655a5d5f2f4d"
 
 [journal."2026-12-11-websites-aus-einem-repository"]
 date = "2026-12-11"
@@ -392,8 +441,14 @@ sources = [
   "fruehlux#86",
   "fruehlux#96",
   "fruehlux:docs/architecture/adr/0027-release-wuffchat-without-login.md",
+  "fruehlux:docs/architecture/adr/0032-remove-the-platform-login.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie öffne ich einen KI-Chat für alle, ohne dass die Kosten davonlaufen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "c868fc99ace3"
 
 [journal."2026-12-12-klarflux-release-candidate"]
 date = "2026-12-12"
@@ -464,8 +519,14 @@ sources = [
   "dogbot#84",
   "dogbot#86",
   "fruehlux#96",
+  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wann ist ein KI-Chat reif für die Öffentlichkeit?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "1f5ee1d7a1fd"
 
 [journal."2026-12-13-klarflux-fahrzeit"]
 date = "2026-12-13"

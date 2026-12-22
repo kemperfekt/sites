@@ -1,6 +1,6 @@
 ---
 title: "Mein Bewerter war strenger als ich"
-description: "Wie Stichproben gezeigt haben, dass ein LLM-as-a-Judge zu streng urteilte, und warum das Quality Gate jetzt zwei Läufe braucht."
+description: "Wie Stichproben gezeigt haben, dass ein LLM-as-a-Judge zu streng urteilte, und warum das Quality Gate bei vollständigen Messungen zwei Läufe zusammenfasst."
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -20,9 +20,9 @@ Dann habe ich als Stichprobe sechs Fälle selbst bewertet, in denen der Bewerter
 
 ## Ergebnis
 
-Der erste Versuch, „keinen Gedanken wiederholen“, ging nach hinten los und machte den Bewerter noch strenger: 18 statt 11 von 20 Gesprächen fielen an dem Kriterium durch. Erst als das Kriterium ausdrücklich nennt, was erlaubt ist, stieg das Ergebnis von 83 auf 93 Prozent.
+Der erste Versuch, „keinen Gedanken wiederholen“, ging nach hinten los und machte den Bewerter noch strenger: 18 statt 11 von 20 Gesprächen fielen an dem Kriterium durch. Erst als das Kriterium ausdrücklich nennt, was erlaubt ist, stieg das Ergebnis von 83 auf 93 Prozent, in je einem Lauf. Besser geworden war damit die Messung, nicht WuffChat.
 
-Dabei zeigte sich außerdem, dass ein einzelner Lauf um mehrere Prozentpunkte schwankt. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}}, also die Schwelle von 85 Prozent, an der die CI rot wird, fasst deshalb jetzt zwei Läufe zusammen, und die Grenzfälle wie der Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am {{< g "testset" >}}Testset{{< /g >}} bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.
+Dabei zeigte sich außerdem, dass ein einzelner Lauf um mehrere Prozentpunkte schwankt. Das {{< g "quality-gate" >}}Quality Gate{{< /g >}}, also die Schwelle von 85 Prozent, an der die CI rot wird, fasst deshalb bei vollständigen Messungen zwei Läufe zusammen, und die Grenzfälle wie der Notfall für den Tierarzt müssen in jedem Lauf bestehen. Jede Änderung am {{< g "testset" >}}Testset{{< /g >}} bekommt eine eigene Versionsnummer, damit alte und neue Zahlen nicht vermischt werden.
 
 Unser Bewerter ist ein einzelnes Modell, deshalb bleiben meine Stichproben auch nach der Kalibrierung nötig.
 

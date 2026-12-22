@@ -18,10 +18,10 @@ Wir haben deshalb am 10. Dezember die Spielregeln geschrieben, noch vor dem erst
 
 Experimente haben eine eigene Definition of Ready, also eine klare Frage, eine vorher festgelegte Bewertungsmethode, geklärte Datenrechte und Ressourcengrenzen. Die Definition of Done verlangt, dass Konfiguration, Modellversion, Datenherkunft und Umgebung dokumentiert sind, und auch gescheiterte Versuche bleiben erhalten. Leistungsziele kommen erst, wenn eine gemessene Baseline existiert.
 
-Anders als in den anderen Projekten wird hier nichts automatisch gemergt. Gearbeitet wird in wöchentlichen Sprints, und am Ende steht ein Review mit Teach-back, bei dem ich das Gelernte selbst erkläre und auf eine neue Aufgabe übertrage. Technisch fertig und verstanden werden dabei bewusst getrennt betrachtet, weil das eine das andere nicht beweist.
+Anders als in fruehlux wird hier nichts automatisch gemergt. Gearbeitet wird in wöchentlichen Sprints, und am Ende steht ein Review mit Teach-back, bei dem ich das Gelernte selbst erkläre und auf eine neue Aufgabe übertrage. Technisch fertig und verstanden werden dabei bewusst getrennt betrachtet, weil das eine das andere nicht beweist.
 
 ## Ergebnis
 
-Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, die übernommene Qualitätsbasis mit ihren Abweichungen und eine Forschungsagenda. Die eigentliche Forschungsfrage ist noch offen, und das ist Absicht: Sie soll gewählt werden, statt sich aus dem ersten verfügbaren Modell zu ergeben. Der erste Sprint legt die Frage fest, misst eine lokale Baseline mit einer per {{< g "adr" >}}ADR{{< /g >}} gewählten Laufzeitumgebung und richtet erste Prüfungen in der CI ein.
+Das Repository enthält jetzt Arbeitsanweisungen für die Agenten, die übernommene Qualitätsbasis mit ihren Abweichungen und eine Forschungsagenda. Die eigentliche Forschungsfrage ist noch offen, und das ist Absicht: Sie soll gewählt werden, statt sich aus dem ersten verfügbaren Modell zu ergeben. Der erste Sprint soll die Frage festlegen, eine lokale Baseline mit einer per {{< g "adr" >}}ADR{{< /g >}} gewählten Laufzeitumgebung messen und erste Prüfungen in der CI einrichten.
 
 **Was ich daraus mitnehme:** Experimente mit Sprachmodellen brauchen vor dem ersten Lauf eine Definition of Ready mit Forschungsfrage und Evaluationsmethode, sonst bestimmt das Modell die Frage. Reproduzierbarkeit (Modellversion, Konfiguration, Datenherkunft) und dokumentierte Fehlschläge sind die Basis jeder belastbaren Aussage, und Teach-back trennt Fertigstellen von Verstehen.
