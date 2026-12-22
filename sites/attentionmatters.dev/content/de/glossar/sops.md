@@ -4,7 +4,7 @@ description: "Was ist SOPS? Ein Werkzeug, das Secrets verschlüsselt, damit sie 
 match: ["SOPS"]
 ---
 
-SOPS verschlüsselt Konfigurationsdateien so, dass nur die Werte unlesbar werden, die Schlüssel und die Struktur bleiben sichtbar. Damit können Secrets wie API-Schlüssel im Repository liegen, versioniert und reviewbar, ohne dass jemand sie im Klartext sieht.
+SOPS verschlüsselt Konfigurationsdateien so, dass nur die Werte unlesbar werden, während die Namen der Felder und die Struktur sichtbar bleiben. Damit können Secrets wie API-Schlüssel im Repository liegen, versioniert und reviewbar, ohne dass jemand sie im Klartext sieht.
 
 Das ist wie ein Bankschließfach mit Inventarliste. Jeder sieht, dass im Fach drei Dokumente liegen und wie sie heißen, aber nur wer den Schlüssel hat, kann sie lesen.
 

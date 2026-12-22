@@ -696,101 +696,298 @@ result = "kept"
 text = "46111bdaec8a"
 
 [glossary."adr"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/adr-process.md",
+  "fruehlux:docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md",
+  "klarflux:docs/architecture/adr/README.md",
+]
+state = "reviewed"
+question = "Was ist ein Architecture Decision Record?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "c0e9cdea324d"
 
 [glossary."content-security-policy"]
-sources = []
-state = "open"
+sources = [
+  "sites:deploy/nginx.conf",
+  "dogbot:docs/architecture/threat-model.md",
+]
+state = "reviewed"
+question = "Was ist eine Content Security Policy?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "578034e56252"
 
 [glossary."defense-in-depth"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:docs/architecture/threat-model.md",
+  "dogbot:docs/deployment/requirements.md",
+]
+state = "reviewed"
+question = "Was ist Defense in Depth?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "cffc00828007"
 
 [glossary."evaluation"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:evaluation/README.md",
+  "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
+]
+state = "reviewed"
+question = "Was ist eine Evaluation bei Sprachmodellen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "1d66cca85a94"
 
 [glossary."flux"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0017-gitops-with-flux-and-sops.md",
+  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
+]
+state = "reviewed"
+question = "Was ist Flux?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "607fbc2c26c5"
 
 [glossary."gitops"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0017-gitops-with-flux-and-sops.md",
+  "dogbot:docs/adr/ADR-007-hosting-on-fruehlux.md",
+]
+state = "reviewed"
+question = "Was ist GitOps?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "d52c3457c9ec"
 
 [glossary."groundedness"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:evaluation/README.md",
+  "dogbot:docs/quality.md",
+]
+state = "reviewed"
+question = "Was ist Groundedness bei KI-Antworten?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "c05b3a3ae00c"
 
 [glossary."kubernetes"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0009-k3s-on-hetzner-cloud.md",
+]
+state = "reviewed"
+question = "Was ist Kubernetes?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "bc935269d1e5"
 
 [glossary."llm-as-a-judge"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:evaluation/README.md",
+  "dogbot:docs/adr/ADR-005-test-set-as-quality-yardstick.md",
+]
+state = "reviewed"
+question = "Was ist LLM-as-a-Judge?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "613ad40640a2"
 
 [glossary."mock"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:CLAUDE.md",
+  "dogbot:tests/test_agent.py",
+  "klarflux#278",
+]
+state = "reviewed"
+question = "Was ist ein Mock in Tests?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "a5239a985ce4"
 
 [glossary."oidc"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md",
+  "fruehlux:docs/architecture/adr/0031-aws-bootstrap-through-oidc-with-owner-approval.md",
+]
+state = "reviewed"
+question = "Was ist OIDC in CI-Pipelines?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "1aa840d3cd9f"
 
 [glossary."post-mortem"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
+  "klarflux:docs/operations/postmortems/0001-local-checks-not-running.md",
+]
+state = "reviewed"
+question = "Was ist ein Post-Mortem?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "d110895e2c3b"
 
 [glossary."precision-und-recall"]
-sources = []
-state = "open"
+sources = [
+  "klarflux:docs/product/outcome-kpis.md",
+  "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
+]
+state = "reviewed"
+question = "Was sind Precision und Recall?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "9695bbb45d9e"
 
 [glossary."prompt-injection"]
-sources = []
-state = "open"
+sources = [
+  "klarflux:docs/architecture/threat-model.md",
+  "dogbot:docs/architecture/threat-model.md",
+]
+state = "reviewed"
+question = "Was ist Prompt Injection?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "dea66bad8781"
 
 [glossary."quality-gate"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/quality.md",
+  "dogbot:docs/quality.md",
+]
+state = "reviewed"
+question = "Was ist ein Quality Gate?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "df7a69e6eca9"
 
 [glossary."rate-limiting"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:docs/deployment/requirements.md",
+]
+state = "reviewed"
+question = "Was ist Rate Limiting?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "892812acbb1e"
 
 [glossary."release-candidate"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0029-release-candidate-1-criteria.md",
+]
+state = "reviewed"
+question = "Was ist ein Release Candidate?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "bd90b089756c"
 
 [glossary."runbook"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/runbooks/gitops.md",
+  "klarflux:docs/operations/runbook.md",
+]
+state = "reviewed"
+question = "Was ist ein Runbook?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "b5487bddd6a7"
 
 [glossary."sops"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0017-gitops-with-flux-and-sops.md",
+  "fruehlux:docs/architecture/adr/0030-platform-sops-key-sealed-with-aws-kms.md",
+]
+state = "reviewed"
+question = "Was ist SOPS?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "3247537d13b6"
 
 [glossary."spike"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:docs/adr/ADR-009-knowledge-in-context.md",
+  "klarflux:docs/research/spikes/0001-first-full-text-source.md",
+]
+state = "reviewed"
+question = "Was ist ein Spike in der Softwareentwicklung?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "fbaa01de820b"
 
 [glossary."sycophancy"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:evaluation/README.md",
+  "dogbot:evaluation/grounding.toml",
+]
+state = "reviewed"
+question = "Was ist Sycophancy bei Sprachmodellen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "8336d8a2d5d3"
 
 [glossary."terraform"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/adr/0003-terraform-remote-state-management.md",
+]
+state = "reviewed"
+question = "Was ist Terraform?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "41cb5f4cec5f"
 
 [glossary."testset"]
-sources = []
-state = "open"
+sources = [
+  "dogbot:docs/adr/ADR-005-test-set-as-quality-yardstick.md",
+  "dogbot:evaluation/README.md",
+]
+state = "reviewed"
+question = "Was ist ein Testset für ein KI-System?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "e14f5ca271e5"
 
 [glossary."threat-modeling"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture/threat-model.md",
+  "klarflux:docs/architecture/threat-model.md",
+]
+state = "reviewed"
+question = "Was ist Threat Modeling?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "9dec14fa64c1"
 
 [glossary."totmannschalter"]
-sources = []
-state = "open"
+sources = [
+  "fruehlux:docs/architecture.md",
+]
+state = "reviewed"
+question = "Was ist ein Totmannschalter im Monitoring?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "020984ee7d9a"

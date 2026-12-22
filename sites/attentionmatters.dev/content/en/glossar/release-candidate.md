@@ -2,7 +2,7 @@
 title: "Release Candidate"
 description: "What is a release candidate? A version that is considered ready to ship, after which only bugs are fixed."
 match: ["Release Candidate", "Release Candidates"]
-sourceHash: "0a3434ffa54626cf"
+sourceHash: "cb6a274a75a4e0ad"
 machineTranslated: true
 ---
 
@@ -10,4 +10,4 @@ A release candidate is a version that the team considers finished. From this poi
 
 In theatre, this is called a dress rehearsal. The play is set, costumes and lighting are ready, and now it shows whether everything holds up under real conditions. No one writes any new scenes at this stage.
 
-In versioning, the candidate appears in the name, for example `1.0.0-rc.1`. Every bug that turns up leads to a new candidate until one survives the trial period.
+In versioning, the candidate appears in the name, for example `1.0.0-rc.1`. Every serious bug leads to a new candidate until one survives the trial period.
