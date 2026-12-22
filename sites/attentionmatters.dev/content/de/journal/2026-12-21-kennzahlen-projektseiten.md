@@ -13,7 +13,7 @@ tags: ["kpi", "outcome", "dora", "lead-time", "verfuegbarkeit", "monitoring", "e
 
 Seit das Monitoring läuft, gibt es zu jedem Projekt Dutzende Messwerte: Speicher, Antwortzeiten, Deployments, Fehlerraten, Kosten. Die Frage war, welche davon auf die Projektseiten gehören. Zeigt man alle, liest niemand mehr etwas heraus, und zeigt man die falschen, beschreiben sie Technik statt Wirkung.
 
-Das Auto löst dasselbe Problem seit Jahrzehnten. Auf dem Armaturenbrett stehen Tempo, Tankfüllung und eine Warnleuchte, mehr braucht man zum Fahren nicht. Die Hunderte Werte aus dem Steuergerät liest die Werkstatt mit ihrem Diagnosegerät aus.
+Das Auto löst dasselbe Problem seit Jahrzehnten. Auf dem Armaturenbrett stehen Tempo, Tankfüllung und eine Warnleuchte, mehr braucht man zum Fahren nicht. Die vielen Hundert Werte aus dem Steuergerät liest die Werkstatt mit ihrem Diagnosegerät aus.
 
 ## Vorgehen
 
@@ -25,8 +25,8 @@ Wichtig war uns auch, wie die Zahlen auf die Website kommen. Ein Workflow liest 
 
 ## Ergebnis
 
-Jede Projektseite hat jetzt die Tabs *Leistung* und *Architektur*. Unter *Leistung* stehen Status, Kennzahlen und Qualitätsziele, unter *Architektur* die Bausteine, die wichtigsten Entscheidungen und Sicherheitsmaßnahmen, jeweils verlinkt auf ihre {{< g "adr" >}}ADRs{{< /g >}}. Für fruehlux ergab der erste Lauf gegen die echte Historie 27 Deployments in 30 Tagen, im Schnitt rund 79 Minuten von der Änderung bis live: nach DORA die Stufe Elite.
+Jede Projektseite hat jetzt die Tabs *Leistung* und *Architektur*. Unter *Leistung* stehen Status, Kennzahlen und Qualitätsziele, unter *Architektur* die Bausteine, die wichtigsten Entscheidungen und Sicherheitsmaßnahmen, jeweils verlinkt auf {{< g "adr" >}}ADRs{{< /g >}} oder Dokumente. Bei halokline folgen die Inhalte noch. Für fruehlux ergab der erste Lauf gegen die echte Historie im Schnitt rund 79 Minuten von der Änderung bis live: nach DORA die Stufe Elite.
 
 Unsere Zahlen kommen einmal am Tag. Für eine Projektseite reicht das, denn wer sie liest, will den Trend sehen und nicht die letzte Sekunde.
 
-Was ich daraus mitnehme: Öffentliche Kennzahlen sind Outcome-KPIs mit Ziel und Benchmark, etwa DORA-Stufen, und nicht alles, was das Monitoring hergibt. Ein täglicher statischer Export mit einer Allowlist von Werten zeigt sie, ohne das Monitoring von außen erreichbar zu machen.
+**Was ich daraus mitnehme:** Öffentliche Kennzahlen sind Outcome-KPIs mit Ziel und Benchmark, etwa DORA-Stufen, und nicht alles, was das Monitoring hergibt. Ein täglicher statischer Export mit einer Allowlist von Werten zeigt sie, ohne das Monitoring von außen erreichbar zu machen.

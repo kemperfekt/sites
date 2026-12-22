@@ -17,16 +17,16 @@ Das ist, als würde man ein Buch nach seinem Umschlag beurteilen. Der Prompt ver
 
 ## Vorgehen
 
-Zuerst haben wir den Fehler nicht im Prompt gesucht, sondern in der Aufteilung der Arbeit. Bei klarflux gilt der Grundsatz, dass feste Abläufe in den Code gehören und Prompts nur das Urteil liefern. Ob eine Anzeige Text hat, ist keine Urteilsfrage, und deshalb entscheidet jetzt der Code: Eine Stelle ohne Text bekommt nie eine Bewertung von der KI.
+Den Fehler haben wir nicht im Prompt gesucht, sondern in der Aufteilung der Arbeit. Bei klarflux gilt der Grundsatz, dass feste Abläufe in den Code gehören und Prompts nur das Urteil liefern. Ob eine Anzeige Text hat, ist keine Urteilsfrage, und deshalb entscheidet jetzt der Code: Eine Stelle ohne Text bekommt nie eine Bewertung von der KI.
 
-Weil das ein Verhalten ändert, das ich als Nutzer sehe, haben wir zuerst die Spezifikation angepasst, und ich habe sie freigegeben. Danach durchläuft eine Stelle ohne Text erst die festen Regeln, etwa für Ort, Erfahrungsstufe und Ausschlusskriterien. Was übrig bleibt, landet in einer täglichen Titel-Triage, in der ich selbst entscheide. Die Auswahl ist dieselbe wie auf den Karten für normale Stellen: aussortieren, erst nachfragen oder bewerben. Jede Entscheidung wird gespeichert, und wiederkehrende Muster schlägt klarflux einmal im Monat als neue feste Regel vor.
+Weil das ein Verhalten ändert, das ich als Nutzer sehe, haben wir zuerst die Spezifikation angepasst, und ich habe sie freigegeben. Seitdem durchläuft eine Stelle ohne Text erst die festen Regeln, etwa für Ort, Erfahrungsstufe und Ausschlusskriterien. Was übrig bleibt, landet in einer täglichen Titel-Triage, in der ich selbst entscheide. Die Auswahl ist dieselbe wie auf den Karten für normale Stellen: aussortieren, erst nachfragen oder bewerben. Jede Entscheidung wird gespeichert, und wiederkehrende Muster schlägt klarflux einmal im Monat als neue feste Regel vor, die erst nach meiner Freigabe gilt.
 
 Einmalig haben wir außerdem alle Stellen der letzten 14 Tage, die nur nach Titel bewertet worden waren, in die Triage zurückgeholt.
 
 ## Ergebnis
 
-Eine neue Kennzahl im Laufprotokoll zählt Stellen, die ohne Text bewertet wurden. Ihr Ziel ist null, und jeder andere Wert gilt als Fehler im Lauf. Die KI sortiert damit keine Stelle mehr allein nach ihrem Titel aus, und über die Grenzfälle entscheide ich.
+Eine neue Kennzahl im Laufprotokoll zählt Stellen, die ohne Text bewertet wurden. Ihr Ziel ist null, und jeder andere Wert gilt als Fehler im Lauf. Die KI sortiert damit keine Stelle mehr allein nach ihrem Titel aus, und über die übrigen Stellen ohne Text entscheide ich.
 
 Oft fehlt klarflux der Text der Anzeige. Deshalb versucht es weiter, ihn zu finden, und erst wenn das gelingt, darf die KI urteilen.
 
-Was ich daraus mitnehme: Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist Human in the Loop mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.
+**Was ich daraus mitnehme:** Ein Verbot im Prompt ist eine Bitte, keine Garantie, besonders bei kleinen Modellen. Guardrails gehören in den Code, und wo die Informationen für ein Urteil fehlen, ist Human in the Loop mit gespeicherten Entscheidungen der bessere Weg, weil daraus mit der Zeit feste Regeln werden.
