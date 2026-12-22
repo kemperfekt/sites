@@ -1,5 +1,5 @@
 ---
-title: "The architecture was in place, only the quota was missing"
+title: "The architecture was ready, only the quota was missing"
 description: "Why Claude on Vertex AI failed because of a missing quota, and why klarflux switched to the Anthropic API via a new ADR on the very same day."
 date: 2026-11-27
 draft: false
@@ -12,13 +12,13 @@ machineTranslated: true
 
 ## Context
 
-An architectural decision is only really decided once the first real call works. For assessing new job openings in klarflux, I wanted to use Claude Haiku via Vertex AI, so through Google’s AI platform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). It felt elegant, because passwordless sign-in with Google was already in place, processing would have stayed in the EU, and no additional provider would have been needed.
+An architectural decision is only really decided once the first real call works. For assessing new job openings in klarflux, I wanted to use Claude Haiku via Vertex AI, Google’s AI platform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). It felt elegant, because keyless sign-in with Google was already in place, processing would have stayed in the EU, and no additional provider would have been needed.
 
-It was like a new building whose plans have been approved and whose pipes are already in place. But whether the grid operator actually switches on the power only becomes clear when the lights are first turned on.
+It was like a new building whose plans have been approved and whose cables are already in place. But whether the grid operator actually switches on the power only becomes clear when the lights are first turned on.
 
 ## Approach
 
-Every call came back with `429 RESOURCE_EXHAUSTED`, and that was not because of too many requests. A new Google Cloud project simply has no quota for partner models such as Anthropic. I requested one, and Google rejected it because the project and billing account were still too new.
+Every call came back with `429 RESOURCE_EXHAUSTED`, and that was not because of too many requests. A new Google Cloud project simply has no quota for models from partners such as Anthropic. I requested one, and Google rejected it because the project and billing account were still too new.
 
 On the same day, we therefore switched to the Anthropic API, with prepaid credit and a spending limit in the console as a hard boundary ([ADR-0022](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0022-anthropic-api-for-role-fit.md)). That does mean there is now an API key as a secret after all, and processing is no longer guaranteed to stay in the EU, which I consider acceptable for my personal use. We rolled back the changes in Google Cloud again so that no unused permissions are left lying around there.
 

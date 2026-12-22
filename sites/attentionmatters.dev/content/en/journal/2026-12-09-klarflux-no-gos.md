@@ -1,5 +1,5 @@
 ---
-title: "Only with the driving instructor, then alone"
+title: "First with the driving instructor, then on my own"
 description: "How a no-go filter in klarflux was first measured in shadow mode and then switched on, with LLM extraction and rules in code."
 date: 2026-12-09
 draft: false
@@ -20,11 +20,11 @@ The check is split in two. A small language model reads only facts from the ad, 
 
 In shadow mode, we compared every result with my earlier decisions. The most important number was: how often does the check report a conflict for a role I had kept? In both runs, the answer was zero, and only then did I switch the check on.
 
-A second gap concerned ads from email alerts, such as from LinkedIn, which only have a title, employer and location. If the location says “On-site” or “Hybrid”, that is enough for the comparison, and again code does it without a model call. We tested this rule in advance in a trial run. If such a hint is missing, the role stays in for now, and if I most recently explicitly wanted to keep a role, my decision always wins.
+A second gap concerned ads from email alerts, such as from LinkedIn, which only have a title, employer and location. If the location says “On-site” or “Hybrid”, that is enough for the comparison, and again code does it without a model call. We checked this rule in a trial run beforehand. If such a hint is missing, the role stays in for now, and if my latest decision was to keep a role, that decision always wins.
 
 ## Result
 
-Roles with a conflict now disappear from the shortlist, but not without a trace: they appear in a separate list with the reason. I can only trust a shortlist if I can see what it leaves out. That should make the review shorter, so my attention goes to the roles where thinking is worthwhile.
+Roles with a conflict now disappear from the shortlist, but not without a trace: they appear in a separate list with the reason. I can only trust a shortlist if I can see what it leaves out. That should make the review shorter, so my attention goes to the roles that are worth thinking about.
 
 The model does not learn from this. What is measured is only whether I can trust the check.
 

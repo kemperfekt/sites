@@ -16,9 +16,9 @@ A chat without login is quick to build, but it can just as quickly lead to a hig
 
 ## Approach
 
-A public swimming pool solves the same problem with a ticket desk, turnstile and lifeguard, and no single shift has to handle everything alone. So we layered several protections on top of one another; in security, this is called {{< g "defense-in-depth" >}}defence in depth{{< /g >}}. The first version had one trial conversation per visitor, a daily budget and at most ten messages per conversation. After my feedback, that became two trial conversations, counted via a cookie and via the IP address, which is kept only as a salted hash in memory.
+A public swimming pool solves the same problem with a ticket desk, turnstile and lifeguard, and no single layer has to do everything alone. So we layered several protections on top of one another; in security, this is called {{< g "defense-in-depth" >}}defence in depth{{< /g >}}. The first version had one trial conversation per visitor, a daily budget and at most ten messages per conversation. After my feedback, that became two trial conversations, counted via a cookie and via the IP address, which is kept only as a salted hash in memory.
 
-Against bots, I opted for an origin check and against a calculation in the browser: the chat rejects requests that do not clearly come from its own site, and search engines are not meant to index it. After that, fruehlux released the chat without login.
+Against bots, I opted for an origin check and against a computing task in the browser: the chat rejects requests that do not clearly come from its own site, and search engines are not meant to index it. After that, fruehlux released the chat without login.
 
 ## Result
 

@@ -18,13 +18,13 @@ A person describes in the chat what their dog is doing, and WuffChat explains it
 
 ## Approach
 
-Originally I wanted to put the chat behind a login. I decided against it because curious people should be able to try WuffChat straight away. Because every answer calls a language model, the application has protected itself ever since: two trial conversations per visitor, limits per minute and hour, a referrer check and a fixed daily budget. The last line of defence is the limit in the OpenAI project. An answer takes 2.4 seconds at the median.
+Originally I wanted to put the chat behind a login. I decided against it because curious people should be able to try WuffChat straight away. Because every answer calls a language model, the application now protects itself: two trial conversations per visitor, limits per minute and hour, an origin check and a fixed daily budget. The last line of defence is the limit in the OpenAI project. An answer takes 2.4 seconds at the median.
 
-Measurement continues on the {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria, as described in the [post about the test set](/de/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first aid texts, we had to adjust one scenario, because it still expected the old advice about being left alone and marked the correct answer as an error.
+Measurement continues on the {{< g "testset" >}}test set{{< /g >}} with 21 scenarios and 163 criteria, as described in the [post about the test set](/en/journal/2026-12-09-wuffchat-testset-und-prompt/). After the new first aid texts, we had to adjust one scenario, because it still expected the old advice about being left alone and marked the correct answer as an error.
 
 ## Result
 
-The last full run comes to 86.8 per cent across two runs, and the target is 85 per cent. The {{< g "quality-gate" >}}quality gate{{< /g >}} is still not passed: in the vet emergency, WuffChat in one run did not address the person as “you”. The advice itself was right, namely to go to the vet immediately, but the edge cases must pass without exception. That point is still open before the release.
+The last full run comes to 86.8 per cent across two runs, and the target is 85 per cent. The {{< g "quality-gate" >}}quality gate{{< /g >}} is not passed all the same: in the vet emergency, WuffChat in one run did not address the person with the informal German “du”. The advice itself was right, namely to go to the vet immediately, but the edge cases must pass without exception. That point is still open before the release.
 
 The deployment also had a brief outage shortly before release. After a planned rebuild of the cluster, the application's secret was encrypted once again for the old cluster, and for about half an hour WuffChat and all pages were unavailable. I noticed it in the browser, not through an alert. Next up are therefore a stable fruehlux with alerting, the recurring weaknesses in the test set, and a comparison of two to three OpenAI models.
 

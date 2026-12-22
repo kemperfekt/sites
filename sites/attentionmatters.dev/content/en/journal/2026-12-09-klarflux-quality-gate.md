@@ -1,5 +1,5 @@
 ---
-title: "Weight it three times instead of once"
+title: "Weigh three times instead of once"
 description: "How a quality gate for LLM evaluations with a baseline and median stops turning red for no reason."
 date: 2026-12-09
 draft: false
@@ -12,7 +12,7 @@ machineTranslated: true
 
 ## Context
 
-klarflux had an {{< g "evaluation" >}}evaluation{{< /g >}} that turned red even though nothing had changed in the code, and a signal that turns red for no reason is no longer saying anything useful. It was like a bathroom scale showing a different number every time: if I weigh something once and compare it with a fixed threshold, I sometimes get a scare for no reason.
+klarflux had an {{< g "evaluation" >}}evaluation{{< /g >}} that turned red even though nothing had changed in the code, and a signal that turns red for no reason no longer tells you anything. It was like a bathroom scale showing a different number every time: if you weigh yourself once and compare the result with a fixed limit, you sometimes get a scare for no reason.
 
 The AI steps in klarflux, for example deciding whether a role fits my profile, are checked with a synthetic test set: invented adverts for which the correct result is already known. Until now, this check ran once and compared the result against a fixed 80 per cent. But language models do not answer the same way every time, so on two days the check on the unchanged main branch was red, once because of two missing answers and once because of a truncated answer.
 
@@ -20,9 +20,9 @@ That was a real problem, because merge decisions depend on signals like this. On
 
 ## Approach
 
-First we measured instead of guessing. Each of the four AI steps ran ten to fifteen times on the unchanged version. The differences always concerned the same few border cases, for example a matching role that was classified as “uncertain”, and no run contained an expensive error.
+First we measured instead of guessing. Each of the four AI steps ran ten to fifteen times on the unchanged version. The differences always concerned the same few borderline cases, for example a matching role that was classified as “uncertain”, and no run contained a costly error.
 
-The new gate is built on that, and it works like weighing something: measure several times and take the middle value. Each step runs three times, and the middle run, the median, is judged against the worst run on the unchanged version. A change only gets through if it pushes the typical run below the previous worst result. We count missing answers separately from wrong ones and retry them once.
+The new gate is built on that, and it works like weighing yourself: measure several times and take the middle value. Each step runs three times, and the middle run, the median, is judged against the worst run on the unchanged version. A change only fails if it pushes the typical run below the previous worst result. We count missing answers separately from wrong ones and retry them once.
 
 Some errors, by contrast, fail immediately, no matter what the percentage looks like: if a matching role is lost or an exclusion reason is detected when none exists. Those errors would hide a good role from me, and no statistic should make up for that.
 

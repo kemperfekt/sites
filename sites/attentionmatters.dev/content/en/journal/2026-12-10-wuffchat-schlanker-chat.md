@@ -16,14 +16,14 @@ An interface that only sends messages back and forth does not need a framework, 
 
 ## Approach
 
-I therefore decided on a new, as lean as possible interface ([ADR-010](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): a static page made up of HTML, CSS and simple JavaScript, without a framework, without npm and without a build step.
+I therefore decided on a new interface that is as lean as possible ([ADR-010](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): a static page made up of HTML, CSS and simple JavaScript, without a framework, without npm and without a build step.
 
-The page serves the chat API itself, from the same container. That means there is no second deployment and no approvals between different domains. In the browser, only the conversation ID is stored; the history stays on the server. Replies appear as plain text, never as HTML, and a strict {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} allows content only from the site's own address.
+The chat API serves the page itself, from the same container. That means there is no second deployment and no permissions to set up between different domains. In the browser, only the conversation ID is stored; the history stays on the server. Replies appear as plain text, never as HTML, and a strict {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} allows content only from the site's own address.
 
 ## Result
 
-What I ended up with is a page with light and dark mode, designed for smartphones. Tests check that the script only talks to its own interface and that there are no keys in the delivered files. There is no frontend toolchain that needs to be maintained or checked for security vulnerabilities.
+The result is a page with light and dark mode, designed for smartphones. Tests check that the script only talks to its own interface and that there are no keys in the delivered files. There is no frontend toolchain that needs to be maintained or checked for security vulnerabilities.
 
 The price is stated in the {{< g "adr" >}}ADR{{< /g >}}: with simple JavaScript, the interface stays limited to the message list, input and hints. Anything more complex would need a new decision.
 
-**What I take away from this:** Vanilla JavaScript without a build step reduces the attack surface and maintenance overhead, as long as the interface stays small. If API and frontend come from the same origin, CORS approvals are unnecessary, and a strict Content Security Policy becomes easy.
+**What I take away from this:** Vanilla JavaScript without a build step reduces the attack surface and maintenance overhead, as long as the interface stays small. If API and frontend come from the same origin, CORS permissions are unnecessary, and a strict Content Security Policy becomes easy.

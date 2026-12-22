@@ -1,6 +1,6 @@
 ---
-title: "An ID card instead of a key"
-description: "How Workload Identity Federation signs GitHub Actions into Google Cloud, without a service account key as a secret."
+title: "An ID instead of a key"
+description: "How Workload Identity Federation signs GitHub Actions into Google Cloud, without a service account key stored as a secret."
 date: 2026-11-25
 draft: false
 textLang: "de"
@@ -12,11 +12,11 @@ machineTranslated: true
 
 ## Context
 
-The safest key is the one that does not exist. klarflux needs to read job alerts from a folder in Google Drive and write the results into a Google Sheet, every day in GitHub Actions. Normally, you would store a service account key as a secret in GitHub, and that was exactly what I wanted to avoid. Such a key is like leaving your front door key with the neighbour: it works for anyone who gets hold of it, and keeps working until someone changes the lock.
+The safest key is the one that does not exist. klarflux is meant to read job alerts from a folder in Google Drive and write the results into a Google Sheet, every day in GitHub Actions. Normally, you would store a service account key as a secret in GitHub, and that was exactly what I wanted to avoid. Such a key is like leaving your front door key with the neighbour: it works for anyone who gets hold of it, and keeps working until someone changes the lock.
 
 ## Approach
 
-Instead, we set up Workload Identity Federation, a process I honestly did not know before. Each workflow run gets a short-lived, signed token from GitHub, in effect an ID card that says: I am a run from the repository kemperfekt/klarflux. Google checks the signature and, in addition, a condition I defined, namely that only runs from exactly this repository are allowed in. Only then does Google issue an access token for the service account, which expires after an hour. In the workflow, this requires the `id-token: write` permission and a login step, but no secret, and the service account only sees what I share with it.
+Instead, we set up Workload Identity Federation, a method I admittedly did not know before. Each workflow run gets a short-lived, signed token from GitHub, in effect an ID card that says: I am a run from the repository kemperfekt/klarflux. Google checks the signature and, in addition, a condition I defined, namely that only runs from exactly this repository are allowed in. Only then does Google issue an access token for the service account, which expires after an hour. In the workflow, this requires the `id-token: write` permission and a login step, but no secret, and the service account only sees what I share with it.
 
 I set this up from my phone, and a few things tripped me up along the way. Drive does not suggest service accounts when sharing, so you have to type the address in full. The folder ID has to be cut exactly from the URL, otherwise you get a 404. And the first version of our access check reported success even though Drive had rejected the request.
 

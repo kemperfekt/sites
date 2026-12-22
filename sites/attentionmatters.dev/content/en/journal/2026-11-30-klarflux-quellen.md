@@ -12,7 +12,7 @@ machineTranslated: true
 
 ## Context
 
-A model that only sees “Senior Consultant, Berlin” can only guess. Within a week, four more kinds of sources were added to klarflux alongside the LinkedIn alerts. What surprised me less was the effort per source than the question of how differently the sources reveal a role. It is like witnesses to an accident: everyone saw something else, and the most reliable account comes from the person who was involved.
+A model that only sees “Senior Consultant, Berlin” can only guess. Within a week, four more kinds of sources were added to klarflux alongside the LinkedIn alerts. What surprised me less was the effort per source than how much the sources differ in what they reveal about a job. It is like witnesses to an accident: everyone saw something different, and the most reliable account comes from the person who was involved.
 
 ## Approach
 
@@ -22,6 +22,6 @@ Behind this is a rule ([ADR-0019](https://github.com/kemperfekt/klarflux/blob/ma
 
 ## Result
 
-A new employer has since become just one row in the sheet, because there is code per format rather than per employer. What remains stubbornly open, though, is the location: sometimes it says “Remote”, sometimes “Berlin (On-site)”, sometimes only a country or even five cities, and what counts as office presence is still not solved.
+Since then, a new employer is just one row in the sheet, because there is code per format rather than per employer. What remains stubbornly open, though, is the location: sometimes it says “Remote”, sometimes “Berlin (On-site)”, sometimes only a country or even five cities, and what that means for office presence is still not solved.
 
 **What I take from this:** The quality of an AI assessment also depends on the data source, not just the model. Official ATS APIs and structured data according to schema.org (JobPosting) are more reliable than scraping, and one adapter per format keeps the data integration small.

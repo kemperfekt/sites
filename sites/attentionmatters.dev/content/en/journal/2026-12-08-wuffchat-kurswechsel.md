@@ -18,12 +18,12 @@ A change of course is cheapest before there is any code, much like it is easiest
 
 We did not change the old decisions, but replaced them with new ones, so that both remain in place with their reasoning.
 
-[ADR-007](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) moves the hosting to fruehlux, with a clear split of responsibilities: dogbot builds and tests a container image, and fruehlux is to deliver it via {{< g "gitops" >}}GitOps{{< /g >}}: Git describes the desired state, and the cluster reconciles itself to it, without any manual deployment. Starting and stopping is therefore a change in Git. For coordination between the projects, we created a folder in the dogbot repository, where fruehlux asks questions and dogbot answers them via pull request.
+[ADR-007](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) moves the hosting to fruehlux, with a clear split of responsibilities: dogbot builds and tests a container image, and fruehlux is to deliver it via {{< g "gitops" >}}GitOps{{< /g >}}. Git describes the desired state, and the cluster reconciles itself to it, without any manual deployment. Starting and stopping is therefore a change in Git. For coordination between the projects, we created a folder in the dogbot repository, where fruehlux asks questions and dogbot answers them via pull request.
 
-[ADR-008](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) तय了 that evening that WuffChat and the evaluator of the {{< g "evaluation" >}}evaluation{{< /g >}} would run via the OpenAI API, with an account, a key and a spending limit.
+[ADR-008](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) decided that evening that WuffChat and the evaluator of the {{< g "evaluation" >}}evaluation{{< /g >}} would run on the OpenAI API, with one account, one key and one spending limit.
 
 ## Result
 
-Neither change needed any rework in the code, because they came before the first line of application code. The price is written into the ADRs: WuffChat’s MVP has since depended on the stories of fruehlux, and development and operations run through two providers with separate invoices. In return, WuffChat becomes the first real test case for fruehlux.
+Neither change caused any rework in the code, because they came before the first line of application code. The price is stated in the ADRs: WuffChat’s MVP has since depended on the stories of fruehlux, and development and operations run through two providers with separate invoices. In return, WuffChat becomes the first real test case for fruehlux.
 
 **What I take from this:** a changed architecture decision gets a new ADR that supersedes the old one, rather than overwriting it. That keeps the history readable, and the consequences of the new decision are laid out openly, including the uncomfortable ones.

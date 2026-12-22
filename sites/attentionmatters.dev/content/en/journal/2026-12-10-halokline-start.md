@@ -12,11 +12,11 @@ machineTranslated: true
 
 ## Context
 
-A quick benchmark tempts you into claims that the test does not support. In sport, the rules are therefore fixed before kick-off; otherwise the winner is whoever changes them during the match. halokline is my research project on language models: how to choose them, run them locally, adapt them, evaluate them and integrate them into applications. From my other projects I knew that rules that are not in the repository from the start are hard to add later. In research, there is also the fact that results only count if they can be repeated. Work will first be done on existing hardware, an Apple M1 with 16 GB of memory.
+A quick benchmark tempts you into claims that the test does not support. In sport, the rules are therefore fixed before kick-off; otherwise the winner is whoever changes them during the match. halokline is my research project on language models: how to choose them, run them locally, adapt them, evaluate them and integrate them into applications. From my other projects I knew that rules that are not in the repository from the start are tedious to add later. In research, there is also the fact that results are only worth something if they can be repeated. Work will first be done on existing hardware, an Apple M1 with 16 GB of memory.
 
 ## Approach
 
-So on 10 December we wrote the rules before the first experiment. halokline takes over the shared quality baseline from my projects, adapted for research: the quality goals are the safety and provenance of models and data, reproducibility, model quality, resource use and interchangeability.
+So on 10 December we wrote the rules before the first experiment. halokline takes over the shared quality baseline from my projects, adapted for research: the quality goals are the security and provenance of models and data, reproducibility, model quality, resource use and interchangeability.
 
 Experiments have their own Definition of Ready, that is, a clear question, a predefined evaluation method, clarified data rights and resource limits. The Definition of Done requires that the configuration, model version, data provenance and environment are documented, and even failed attempts are kept. Performance goals only come once there is a measured baseline.
 
