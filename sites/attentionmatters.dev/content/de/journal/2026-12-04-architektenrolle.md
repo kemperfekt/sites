@@ -1,5 +1,5 @@
 ---
-title: "Kontrolle, ohne jede Zeile zu lesen"
+title: "Vom Handwerker zum Architekten"
 description: "Wie behält man die Kontrolle, wenn KI-Agenten die Software entwickeln? Mit Agentic Engineering, Guardrails und klaren Entscheidungen, am Beispiel fruehlux."
 date: 2026-12-04
 draft: false

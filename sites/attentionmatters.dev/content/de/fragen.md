@@ -70,7 +70,7 @@ Kontrolle entsteht, indem man den Rahmen gestaltet, statt jede Zeile zu lesen. I
 
 - [Ein Schlüssel, den niemand mehr kopiert]({{< relref "/journal/2026-12-18-neuaufbau-ohne-handarbeit" >}})
 - [Aktuelle Zahlen zu fruehlux]({{< relref "/fruehlux#performance" >}})
-- [Kontrolle, ohne jede Zeile zu lesen]({{< relref "/journal/2026-12-04-architektenrolle" >}})
+- [Vom Handwerker zum Architekten]({{< relref "/journal/2026-12-04-architektenrolle" >}})
 - [Wer entscheidet was (ADR-0013)](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)
 
 ## Wie kommt eine Lösung im Unternehmen an? {#einfuehrung}

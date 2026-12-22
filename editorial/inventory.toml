@@ -95,7 +95,7 @@ question = "Wie behalte ich die Kontrolle, wenn KI-Agenten die Software entwicke
 recipe = 1
 reviewed = "2026-12-22"
 result = "rewritten"
-text = "ccbde27e9743"
+text = "d82a805aaff9"
 
 [journal."2026-12-06-ci-mit-sicherheitschecks"]
 date = "2026-12-06"
