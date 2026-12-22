@@ -5,6 +5,12 @@
 <div class="cols">
   <div>
     <div class="prose card">{{ range $home.Params.about }}<p>{{ . }}</p>{{ end }}</div>
+    {{- with $home.Params.experience }}
+    <section class="block" id="erfahrung">
+      <h2>{{ $home.Params.experienceLabel }}</h2>
+      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}{{ with site.GetPage "/fragen" }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}</div>
+    </section>
+    {{- end }}
   </div>
   <aside class="side">
     <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>

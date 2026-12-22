@@ -6,6 +6,7 @@
     <h1{{ with .Params.titleLang }} lang="{{ . }}"{{ end }}>{{ delimit (first (sub $n 1) $words) " " }} <span class="g">{{ index $words (sub $n 1) }}</span></h1>
     {{ with .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
     {{ with .Params.lab }}<p>{{ . }}</p>{{ end }}
+    {{ with .Params.bridge }}<p>{{ . }}</p>{{ end }}
     {{ with .Params.story }}
     <details class="more">
       <summary>{{ $.Params.storyLabel | default (T "readStory") }}</summary>

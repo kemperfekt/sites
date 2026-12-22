@@ -1,0 +1,7 @@
+{{- /* Question headings (h2) of a page as a list of links. */ -}}
+{{- $page := . -}}
+<ul class="group questions">
+  {{- range $page.Fragments.Headings }}{{ range .Headings }}
+  <li><a class="row" href="{{ $page.RelPermalink }}#{{ .ID }}"><span class="tx"><span class="tt">{{ .Title }}</span></span><span class="chev" aria-hidden="true">›</span></a></li>
+  {{- end }}{{ end }}
+</ul>

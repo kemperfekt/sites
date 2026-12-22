@@ -104,6 +104,10 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .sec-h a { font-weight: 600; font-size: 0.95rem; color: var(--tx2); text-decoration: none; padding: 10px 0 10px 16px; }
 .intro p { margin: 0 0 var(--space-4); color: var(--tx2); max-width: var(--content-width); }
 
+/* Questions from practice: anchors clear of the top bar */
+.questions-page .prose h2 { scroll-margin-top: 5rem; margin-top: var(--space-12); }
+#erfahrung { scroll-margin-top: 5rem; }
+
 /* Project tiles: colour line, tinted field with the mark, text */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
 .tile { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; box-shadow: var(--lift); text-decoration: none; transition: transform 0.15s ease; }
