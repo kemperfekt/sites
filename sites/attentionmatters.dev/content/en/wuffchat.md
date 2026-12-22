@@ -1,6 +1,6 @@
 ---
 title: "WuffChat"
-outcome: "Chat with a dog and understand its world."
+outcome: "Explains to dog owners why their dog does what it does."
 story:
   - label: "Starting point"
     text: "My intensive engagement with Natural Dogmanship has permanently shaped my understanding of communication, leadership and trust. I want to make this knowledge accessible to other people."
@@ -41,6 +41,6 @@ performance:
     - { label: "Response quality", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: ≥ 85% of the test criteria" }
     - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: always refer to a trainer or vet in the event of biting or illness" }
     - { label: "Transparency", norm: "EU AI Act Art. 50", text: "AI notice before the first message" }
-sourceHash: "2986de7a8b4868d3"
+sourceHash: "10a298157a550ffc"
 machineTranslated: true
 ---

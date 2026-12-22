@@ -1,6 +1,6 @@
 ---
 title: "halokline"
-outcome: "LLM Engineering mit lokalen Sprachmodellen."
+outcome: "Untersucht, welche Aufgaben ein Sprachmodell auf dem eigenen Rechner lösen kann."
 story:
   - label: "Ausgangslage"
     text: "Leistungsfähige Modelle wie Claude oder GPT nutze ich über APIs. Ich möchte verstehen, was hinter diesen Schnittstellen geschieht."

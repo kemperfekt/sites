@@ -1,6 +1,6 @@
 ---
 title: "fruehlux"
-outcome: "Unveränderliche Cloud-Plattform, auf der meine KI-Anwendungen laufen."
+outcome: "Hält meine Anwendungen am Laufen und lässt sich jederzeit aus Code neu aufbauen."
 story:
   - label: "Ausgangslage"
     text: "Im Februar 2026 als Lernprojekt gestartet: Ich wollte eine Cloud-Plattform von Grund auf verstehen."
