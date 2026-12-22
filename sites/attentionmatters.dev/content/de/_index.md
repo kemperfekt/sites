@@ -30,7 +30,7 @@ about:
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
-  - "Ich habe Anforderungen in Lösungen übersetzt, Cloud-Software bei internationalen Unternehmen eingeführt und in einem regulierten Umfeld die Auswahl einer Finanzsoftware gesteuert und ihre Einführung mitgeleitet. Dabei ging es selten nur um Technik, sondern meist darum, dass alle dasselbe Ziel vor Augen haben."
+  - "Ich habe Anforderungen in Lösungen übersetzt, Cloud-Software bei internationalen Unternehmen eingeführt und die Auswahl einer Finanzsoftware gesteuert und ihre Einführung mitgeleitet. Dabei ging es selten nur um Technik, sondern meist darum, dass alle dasselbe Ziel vor Augen haben."
   - "In meinem Labor entwerfe und betreibe ich eigene KI-Anwendungen. Den Code schreibt überwiegend Claude. Ich lege Ziele und Akzeptanzkriterien fest, entscheide über die Architektur und prüfe das Ergebnis an diesen Kriterien."
 ---
 

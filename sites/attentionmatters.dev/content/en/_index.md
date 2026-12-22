@@ -30,9 +30,9 @@ about:
 experienceLabel: "What I bring"
 experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
-  - "I have translated requirements into solutions, introduced cloud software at international companies and, in a regulated environment, led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
+  - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "In my laboratory I design and run my own AI applications. Claude writes most of the code. I set the goals and acceptance criteria, decide on the architecture and check the result against them."
-sourceHash: "db7979d0d16a08d8"
+sourceHash: "77896de20aa0224c"
 machineTranslated: true
 ---
 

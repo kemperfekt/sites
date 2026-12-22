@@ -43,7 +43,7 @@ Solche Zahlen gelten für die festgelegten Kriterien und nicht für jede denkbar
 
 ### Sicherheit und Datenschutz {#schutz}
 
-Beides gehört in den Entwurf und nicht in die letzte Prüfung vor dem Start. In einem regulierten Unternehmen habe ich die Steuerung der IT nach MaRisk, BAIT und DORA aufgebaut: in der Organisation, in den Abläufen und in den Dokumenten. Dazu gehörte das gesamte Auslagerungsmanagement. Ich habe Verträge gestaltet und verhandelt, KPIs und SLAs festgelegt und nachgehalten, ob sie eingehalten werden. Bei der Einführung von KI kamen AI Act und DSGVO hinzu.
+Beides gehört in den Entwurf und nicht in die letzte Prüfung vor dem Start. Wer Software in ein reguliertes Unternehmen bringt, muss außerdem verstehen, wie solche Unternehmen ticken. Das habe ich im Detail gelernt: Ich habe die Steuerung der IT nach MaRisk, BAIT und DORA aufgebaut, und zwar in der Organisation, in den Abläufen und in den Dokumenten. Ich habe Auslagerungsverträge gestaltet und verhandelt, KPIs und SLAs festgelegt und nachgehalten, ob sie eingehalten werden. Beim Einsatz von KI gehören auch der AI Act und die DSGVO dazu.
 
 Auch meine eigenen Anwendungen folgen diesem Gedanken. Eine Stellenanzeige kann versteckte Anweisungen an die KI enthalten. klarflux behandelt solche Texte wie Post von Fremden: Das Modell soll sie lesen, aber nicht befolgen. Der erste Angriffstest zeigte, dass unser Schutz dafür nicht reichte. Nach der Korrektur hat das Modell die eingeschleuste Antwort in 14 Läufen kein einziges Mal gegeben. Persönliche Bewerbungsdaten kommen nicht ins Repository, und die Testdaten sind erfunden.
 

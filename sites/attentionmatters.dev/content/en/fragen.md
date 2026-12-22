@@ -4,7 +4,7 @@ description: "From the problem to an AI application: clarify the goal, test feas
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "697d750b024b9496"
+sourceHash: "eafaf9e1ea095f8c"
 machineTranslated: true
 ---
 
@@ -45,7 +45,7 @@ Such figures hold for the defined criteria, not for every conceivable question. 
 
 ### Security and privacy {#schutz}
 
-Both belong in the design and not in the last check before launch. In a regulated company I built up the governance of IT in line with MaRisk, BAIT and DORA: in the organisation, in the processes and in the documents. That included the entire outsourcing management. I drafted and negotiated contracts, defined KPIs and SLAs and followed up on whether they were met. When AI was introduced, the AI Act and the GDPR were added.
+Both belong in the design and not in the last check before launch. Anyone who brings software into a regulated company also has to understand how such companies work. I have learned that in detail: I built up the governance of IT in line with MaRisk, BAIT and DORA, in the organisation, in the processes and in the documents. I drafted and negotiated outsourcing contracts, defined KPIs and SLAs and followed up on whether they were met. When AI is used, the AI Act and the GDPR are part of it too.
 
 My own applications follow the same idea. A job listing can contain hidden instructions for the AI. klarflux treats such texts like letters from strangers: the model should read them but not obey them. The first attack test showed that our protection was not enough for that. After the correction, the model did not give the injected answer once in 14 runs. Personal application data does not go into the repository, and the test data is made up.
 
