@@ -29,4 +29,4 @@ An important step that delivers nothing, even though it should have delivered so
 
 Job adverts are very varied, and 20 per week show more of a direction than proof. That is why the figure is counted over several weeks.
 
-**What I take from this:** Silent failures are not found with error handling, but with health checks that compare outputs against expectations from the inputs. And if you filter, you should not only check what gets through, but also measure what is lost with a sample from what was discarded. Only then can {{< g "precision-und recall" >}}recall{{< /g >}} be estimated.
+**What I take from this:** Silent failures are not found with error handling, but with health checks that compare outputs against expectations from the inputs. And if you filter, you should not only check what gets through, but also measure what is lost with a sample from what was discarded. Only then can {{< g "precision-und-recall" >}}recall{{< /g >}} be estimated.
