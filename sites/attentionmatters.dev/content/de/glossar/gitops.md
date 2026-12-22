@@ -8,4 +8,4 @@ Bei GitOps beschreibt ein Git-Repository, wie die Plattform aussehen soll: welch
 
 Das funktioniert wie ein Thermostat. Ich stelle die Wunschtemperatur ein, und die Heizung regelt so lange nach, bis sie erreicht ist. Wer das Fenster öffnet, ändert nichts an der Einstellung, nur am Aufwand der Heizung.
 
-Daraus folgen drei Vorteile: Jede Änderung ist ein Commit mit Autor und Review, ein Rollback ist ein Revert, und manuelle Eingriffe werden automatisch zurückgedreht.
+Änderungen werden über Git nachvollziehbar und können vorab geprüft werden. Einen früheren Sollzustand kann ich über einen Commit wiederherstellen. Abweichungen werden für die Ressourcen korrigiert, die das GitOps-Werkzeug verwaltet.

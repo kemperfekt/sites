@@ -1,13 +1,13 @@
 ---
 title: "halokline"
-outcome: "Untersucht, welche Aufgaben ein Sprachmodell auf dem eigenen Rechner lösen kann."
+outcome: "Soll zeigen, welche Aufgaben ein Sprachmodell auf dem eigenen Rechner lösen kann."
 story:
   - label: "Ausgangslage"
     text: "Leistungsfähige Modelle wie Claude oder GPT nutze ich über APIs. Ich möchte verstehen, was hinter diesen Schnittstellen geschieht."
   - label: "Problem"
     text: "Fundierte Architekturentscheidungen erfordern ein Verständnis der Funktionsweise, Leistungsfähigkeit und Grenzen von Sprachmodellen."
   - label: "Lösungsansatz"
-    text: "Auf meinem MacBook Air betreibe, untersuche, adaptiere und evaluiere ich lokale Sprachmodelle. Meine Erkenntnisse dokumentiere ich anhand reproduzierbarer Experimente."
+    text: "Auf meinem MacBook Air will ich lokale Sprachmodelle betreiben, untersuchen, anpassen und evaluieren. Die Erkenntnisse werde ich anhand reproduzierbarer Experimente dokumentieren."
   - label: "Outcome"
     text: "Ich möchte fundiert entscheiden können, welches Modell sich für welchen Anwendungsfall eignet, wann sich der lokale Betrieb lohnt und wann eine Modellanpassung sinnvoll ist."
 layout: "project-page"

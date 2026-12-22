@@ -9,7 +9,7 @@ story:
   - label: "Lösungsansatz"
     text: "Ein KI-gestützter Gesprächspartner, der auf dem von mir aufbereiteten Fachwissen basiert, Situationen aus der Perspektive des Hundes erklärt und alternative Handlungsmöglichkeiten aufzeigt."
   - label: "Outcome"
-    text: "Hundehalter entwickeln ein besseres Verständnis für ihren Hund und können eine vertrauensvolle Bindung aufbauen. Ich vertiefe dabei meine Kompetenzen in Conversational AI und der Integration von Fachwissen in KI-Anwendungen."
+    text: "WuffChat soll Hundehaltern helfen, das Verhalten ihres Hundes aus einer anderen Perspektive zu verstehen. Ob die Antworten den festgelegten Anforderungen entsprechen, prüfen wir regelmäßig."
 layout: "project-page"
 mark: "wuffchat"
 project: "WuffChat"

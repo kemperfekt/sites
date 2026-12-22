@@ -6,13 +6,13 @@ draft: false
 textLang: "de"
 projects: ["halokline"]
 tags: ["halokline", "forschung", "llm", "governance", "lernen"]
-sourceHash: "0be666e1299329bf"
+sourceHash: "bfeb60224f935d19"
 machineTranslated: true
 ---
 
 ## Context
 
-A quick benchmark tempts you into claims that the test does not support. In sport, the rules are therefore fixed before kick-off; otherwise the winner is whoever changes them during the match. halokline is my research project on language models: how to choose them, run them locally, adapt them, evaluate them and integrate them into applications. From my other projects I knew that rules that are not in the repository from the start are tedious to add later. In research, there is also the fact that results are only worth something if they can be repeated. Work will first be done on existing hardware, an Apple M1 with 16 GB of memory.
+A model is quickly started. But which question does the experiment answer, and how do I recognise whether the answer is right? In sport, the rules are therefore fixed before kick-off; otherwise the winner is whoever changes them during the match. halokline is my research project on language models: how to choose them, run them locally, adapt them, evaluate them and integrate them into applications. From my other projects I knew that rules that are not in the repository from the start are tedious to add later. In research, there is also the fact that results are only worth something if they can be repeated. Work will first be done on existing hardware, an Apple M1 with 16 GB of memory.
 
 ## Approach
 

@@ -19,7 +19,7 @@
     {{- with $home.Params.story }}
     <section class="block" id="labor">
       <h2>{{ $home.Params.storyLabel }}</h2>
-      <div class="prose card">{{ with $home.Params.why }}<p>{{ . }}</p>{{ end }}{{ with $home.Params.lab }}<p>{{ . }}</p>{{ end }}{{ range . }}<p>{{ . }}</p>{{ end }}</div>
+      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
     </section>
     {{- end }}
   </div>

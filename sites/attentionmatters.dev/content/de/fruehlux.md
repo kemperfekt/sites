@@ -1,6 +1,6 @@
 ---
 title: "fruehlux"
-outcome: "Hält meine Anwendungen am Laufen und lässt sich jederzeit aus Code neu aufbauen."
+outcome: "Betreibt meine Anwendungen auf einer aus Code aufgebauten Cloud-Plattform."
 story:
   - label: "Ausgangslage"
     text: "Im Februar 2026 als Lernprojekt gestartet: Ich wollte eine Cloud-Plattform von Grund auf verstehen."

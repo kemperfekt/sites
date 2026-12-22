@@ -1,6 +1,6 @@
 ---
 title: "fruehlux"
-outcome: "Keeps my applications running and can be rebuilt from code at any time."
+outcome: "Runs my applications on a cloud platform built from code."
 story:
   - label: "Initial situation"
     text: "Started in February 2026 as a learning project: I wanted to understand a cloud platform from the ground up."
@@ -41,6 +41,6 @@ performance:
     - { label: "Security", norm: "ISO/IEC 25010", text: "Goal: 0 critical scan findings per change" }
     - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, without manual work" }
   source: "Benchmark: DORA State of DevOps Report 2024. Measurement: Blackbox probes from outside, daily export."
-sourceHash: "29fd3c53f97e013c"
+sourceHash: "e93214a5f15a7952"
 machineTranslated: true
 ---

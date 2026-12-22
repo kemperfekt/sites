@@ -1,13 +1,13 @@
 ---
 title: "halokline"
-outcome: "Explores which tasks a language model can handle on your own computer."
+outcome: "Is meant to show which tasks a language model can handle on your own computer."
 story:
   - label: "Initial situation"
     text: "I use powerful models such as Claude or GPT via APIs. I want to understand what happens behind these interfaces."
   - label: "Problem"
     text: "Sound architecture decisions require an understanding of how language models work, their capabilities, and their limits."
   - label: "Approach"
-    text: "On my MacBook Air, I run, examine, adapt, and evaluate local language models. I document my findings through reproducible experiments."
+    text: "On my MacBook Air, I want to run, examine, adapt and evaluate local language models. I will document the findings through reproducible experiments."
   - label: "Outcome"
     text: "I want to be able to make informed decisions about which model is suitable for which use case, when local operation is worthwhile, and when model adaptation makes sense."
 layout: "project-page"
@@ -23,6 +23,6 @@ architecture:
   note: "First experiment in preparation."
 performance:
   note: "The metrics will follow with the first experiment."
-sourceHash: "ffbd8d2d7f00fb33"
+sourceHash: "2388ff6197309876"
 machineTranslated: true
 ---

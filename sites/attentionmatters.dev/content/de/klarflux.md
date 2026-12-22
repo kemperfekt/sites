@@ -9,7 +9,7 @@ story:
   - label: "Lösungsansatz"
     text: "Ein KI-gestützter Workflow, der Stellenangebote systematisch erfasst, mit meinem Kompetenzprofil abgleicht, bewertet und die Erstellung individueller Bewerbungen unterstützt."
   - label: "Outcome"
-    text: "Ich kann mich gezielt und schnell auf relevante Stellen bewerben. Die gewonnene Zeit nutze ich, um meine Kompetenzen in der Orchestrierung und Evaluation KI-gestützter Workflows zu vertiefen."
+    text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Wie viel Zeit ich dadurch gewinne, muss ich noch messen."
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
