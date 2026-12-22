@@ -7,7 +7,7 @@ story:
   - label: "Problem"
     text: "Meine KI-Projekte brauchen einen Ort, an dem sie sicher, günstig und reproduzierbar laufen, ohne dass ich mich durch Konsolen klicke."
   - label: "Lösungsansatz"
-    text: "Alles unveränderlich aus Code: Terraform baut den Cluster, CI prüft jede Änderung, Flux liefert aus Git aus. Von Hand wird nichts geändert."
+    text: "Alles unveränderlich aus Code: Terraform baut den Cluster, CI prüft jede Änderung, Flux liefert aus Git aus. Änderungen an der Plattform erfolgen über Code."
   - label: "Outcome"
     text: "Die Infrastruktur meines Labors. Sie lässt mich unter die Haube schauen und echte Forschung und Entwicklung machen, keine Folien."
 layout: "project-page"

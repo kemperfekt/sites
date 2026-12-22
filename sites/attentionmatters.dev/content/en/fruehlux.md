@@ -7,7 +7,7 @@ story:
   - label: "Problem"
     text: "My AI projects need a place where they can run safely, cheaply and reproducibly, without me clicking through consoles."
   - label: "Approach"
-    text: "Everything immutable from code: Terraform builds the cluster, CI checks every change, Flux delivers from Git. Nothing is changed by hand."
+    text: "Everything immutable from code: Terraform builds the cluster, CI checks every change, Flux delivers from Git. Changes to the platform are made through code."
   - label: "Outcome"
     text: "The infrastructure of my lab. It lets me look under the bonnet and do real research and development, not slides."
 layout: "project-page"
@@ -41,6 +41,6 @@ performance:
     - { label: "Security", norm: "ISO/IEC 25010", text: "Goal: 0 critical scan findings per change" }
     - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, without manual work" }
   source: "Benchmark: DORA State of DevOps Report 2024. Measurement: Blackbox probes from outside, daily export."
-sourceHash: "e93214a5f15a7952"
+sourceHash: "731cafb0869271de"
 machineTranslated: true
 ---

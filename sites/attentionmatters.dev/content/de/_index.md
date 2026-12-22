@@ -8,10 +8,10 @@ question: "Was geht mit KI?"
 lead:
   - "Künstliche Intelligenz verschiebt die Grenzen dessen, was wir mit unserem Wissen und unserer Arbeitszeit erreichen können. Gestern noch Expertenwissen, haben wir KI heute selbst in der Hand."
   - "Prototypen sind schnell gebaut und schaffen kurzfristig Wirkung. Wie man KI dauerhaft, sicher und zuverlässig in die Prozesse eines Unternehmens integriert, ist damit noch nicht beantwortet."
-  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. Heute beschäftige ich mich damit, wie Unternehmen KI sinnvoll einsetzen und zuverlässig betreiben können."
-storyLabel: "Warum ein Labor?"
+  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. In meinen bisherigen Festanstellungen habe ich erlebt, worauf es dabei ankommt. Heute übertrage ich diese Erfahrung auf KI und suche eine langfristige Festanstellung, in der ich gemeinsam mit einem Team KI sinnvoll in Unternehmensprozesse integrieren kann."
+storyLabel: "Warum eigene Anwendungen?"
 story:
-  - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Attention Matters ist mein Labor dafür. Hier arbeite ich an eigenen Anwendungen, entscheide über ihre Architektur und überprüfe, was tatsächlich funktioniert."
+  - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Deshalb habe ich Attention Matters als persönliches Engineering-Labor aufgebaut. Hier erprobe ich neue Technologien an eigenen Anwendungen und dokumentiere, was funktioniert und wo die Grenzen liegen."
   - "Bei klarflux zum Beispiel sehe ich die unpassenden Vorschläge sofort. Was die KI übersehen hat, finde ich nur heraus, wenn ich gezielt danach suche. Genau solche Grenzen möchte ich verstehen und daraus lernen."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
@@ -19,14 +19,15 @@ contact:
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 about:
-  - "Ich bringe Software in Unternehmen, damit Menschen dort mit weniger Aufwand mehr erreichen. Dafür habe ich globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
-  - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. Heute gehören dazu auch eigene KI-Anwendungen."
+  - "In meinem bisherigen Berufsleben habe ich Software in Unternehmen nutzbar gemacht, damit Menschen dort mit weniger Aufwand mehr erreichen. Ich habe globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
+  - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. An eigenen KI-Anwendungen vertiefe ich heute meine technische Erfahrung."
   - "Am Anfang steht für mich ein gemeinsames Ziel, und am Ende entscheiden Menschen."
+seeking: "Für meine nächste berufliche Aufgabe suche ich eine Festanstellung, in der ich meine Erfahrung und mein Wissen über KI gemeinsam mit einem Team einbringen kann."
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
   - "Ich habe Anforderungen in Lösungen übersetzt, Cloud-Software bei internationalen Unternehmen eingeführt und die Auswahl einer Finanzsoftware gesteuert und ihre Einführung mitgeleitet. Dabei ging es selten nur um Technik, sondern meist darum, dass alle dasselbe Ziel vor Augen haben."
-  - "In meinem Labor übernehme ich die Verantwortung für Ziel, Lösungsentwurf und Abnahme. Ich lege fest, woran wir erkennen, ob eine Lösung funktioniert, treffe Architekturentscheidungen und prüfe die Ergebnisse. Den Code schreibt überwiegend Claude."
+  - "Bei meinen eigenen KI-Anwendungen übernehme ich die Verantwortung für Ziel, Lösungsentwurf und Abnahme. Ich lege fest, woran wir erkennen, ob eine Lösung funktioniert, treffe Architekturentscheidungen und prüfe die Ergebnisse. Den Code schreibt überwiegend Claude."
 ---
 
 {{< questions title="Fragen aus der Praxis" >}}

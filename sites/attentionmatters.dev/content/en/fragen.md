@@ -4,7 +4,7 @@ description: "From the problem to an AI application: clarify the goal, test feas
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "e4e055d135bdd775"
+sourceHash: "6ecd41adf0cf0426"
 machineTranslated: true
 ---
 
@@ -25,7 +25,7 @@ In klarflux the bottleneck was the time it takes to pick the suitable listings o
 
 Where fixed rules are enough, no language model is needed. klarflux recognises duplicate job listings by fixed rules. To assess the content it uses a language model. Which jobs I pursue is my decision.
 
-Where content has to be assessed, a short experiment shows better than a long discussion whether a model does the job reliably enough. It needs a precise question, at least two options to compare and a fixed time frame.
+Where content has to be assessed, a short experiment shows better than a long discussion whether a model does the job reliably enough. For such an experiment to be meaningful, it needs a clear question, comparable alternatives and a fixed time frame.
 
 **An example:** In WuffChat the open question was how the model gets to its knowledge: it can read everything with every answer or look up single entries. With all the specialist knowledge in the context, WuffChat answered in a median of just under two seconds in both test runs. With looking up it took 3.5 to 3.7 seconds. The measured quality was similar. So we chose the simpler option, which also needs less code.
 
@@ -44,13 +44,13 @@ When it is clear beforehand what a good answer is, and when it is measured regul
 
 **An example:** In WuffChat, a well-worded answer is not enough. If someone describes a veterinary emergency, the chat has to refer them to a vet. If that advice is missing, it fails the test.
 
-For WuffChat we wrote the test cases first and the instructions for the model second. When instructions, knowledge or model change, we measure against the same cases again: at least 85 per cent of the criteria must be met and all critical cases must pass. On 9 December this succeeded for the first time, with 87.7 per cent across two full runs.
+For WuffChat we wrote the test cases first and the instructions for the model second. When instructions, knowledge or model change, we measure against the same cases again: at least 85 per cent of the criteria must be met and all critical cases must pass. On 9 December this succeeded for the first time, with 87.7 per cent across two full runs. We also sharpened the assessment criteria along the way.
 
 Such figures hold for the defined criteria, not for every conceivable question. Spot checks by a person therefore remain necessary.
 
 ### Security and privacy {#schutz}
 
-Both belong in the design and not in the last check before launch. In regulated companies, IT also has to be governed in a verifiable way. I built up this governance in line with MaRisk, BAIT and DORA. I drafted and negotiated outsourcing contracts, defined KPIs and SLAs and followed up on whether they were met. When AI is used, the AI Act and the GDPR come on top.
+Security and privacy belong in the design and not in the last check before launch. In a regulated company I built up the IT outsourcing management from scratch and helped to shape the organisation it needed. I drafted and negotiated outsourcing contracts, defined KPIs and SLAs and followed up on whether they were met. MaRisk, BAIT and DORA were the regulatory framework of my work. With AI, too, legal requirements such as the AI Act and the GDPR and verifiable controls are part of the solution from the start.
 
 My own applications follow the same idea. A job listing can contain hidden instructions for the AI. klarflux treats such texts like letters from strangers: the model should read them but not obey them. The first attack test showed that our protection was not enough for that. In the 14 test runs after the correction, the model did not follow any of the attacks tested. A residual risk remains. Personal application data does not go into the repository, and the test data is made up.
 
@@ -65,7 +65,7 @@ My own applications follow the same idea. A job listing can contain hidden instr
 
 With clear criteria, little manual work and a plan for failure. A prototype shows that something works. Operation shows whether it still works tomorrow.
 
-**An example:** In December my sites were unreachable for about half an hour because I had copied a value incorrectly by hand. We wrote down the cause and removed the manual step. The infrastructure and the deployment are described in code. Today I only start the rebuild, and the pipeline reports success only when all intended components are ready. Whether the applications stay reachable afterwards is measured separately, from outside.
+**An example:** In December my sites were unreachable for about half an hour because I had copied a value incorrectly by hand. We wrote down the cause and removed the manual step. The infrastructure and the deployment are described in code. The pipeline checks whether all intended components are ready. Whether the applications stay reachable afterwards is measured separately, from outside.
 
 fruehlux runs on a single server, and the target for that is 99 per cent availability a month. In a company, the target depends on the consequences of an outage.
 
@@ -82,7 +82,7 @@ Control comes from designing the frame instead of reading every line. I define w
 
 ## How does a solution take hold in a company? {#einfuehrung}
 
-I recognise success when people in the company experience the benefit of the platform and its use spreads by itself as a result. For that, business, IT and management need to sit at one table early, and every step has to be understandable.
+I recognise success when people in the company experience the benefit of a solution in their daily work and its use spreads by itself as a result. For that, business, IT and management need to sit at one table early, and every step has to be understandable.
 
 **An example:** When introducing cloud software at an international company, I set the goals together with the people responsible. I supported the large offices in workshops on site until they could carry on independently. That approach became a guide, which the company used to introduce the software in its smaller regional offices itself.
 

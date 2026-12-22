@@ -9,7 +9,7 @@ story:
   - label: "Approach"
     text: "An AI-supported workflow that systematically captures job adverts, compares them with my skills profile, evaluates them, and supports the creation of individual applications."
   - label: "Outcome"
-    text: "klarflux helps me to recognise suitable roles and prepare applications. How much time that saves me I still have to measure."
+    text: "klarflux helps me to recognise suitable roles and prepare applications. I am still determining the actual time saved."
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
@@ -41,6 +41,6 @@ performance:
     - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
     - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
   source: "Benchmark: precision and recall from information retrieval. Measurement: my judgements on the shortlist, weekly sample of filtered-out roles, daily export."
-sourceHash: "e9a1b37dd2263471"
+sourceHash: "6127357ed0db5060"
 machineTranslated: true
 ---
