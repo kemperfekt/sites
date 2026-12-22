@@ -51,6 +51,12 @@ The home page follows the questions of its main visitor, someone with a role to 
 
 The texts of the About page live in the home page's front matter: `about` (short card, also on the home page), professional experience (`experienceLabel`, `experience`) and "Why a lab?" (`storyLabel`, `why`, `lab`, `story`). The journal filter by project is a page per project, `/<lang>/journal/<project>/`; nginx redirects the old addresses `/<lang>/projects/<project>/` there (301).
 
+## Web analytics
+
+The pages count views and clicks on contact links with Umami, run by ourselves (ADR-0037 and ADR-0038 in fruehlux). `themes/attention-matters/static/js/count.js` is the only script: it sends the page address, the domain a visit comes from, `utm_` parameters and the events `contact-email`, `contact-phone`, `contact-linkedin` and `contact-github` to `/api/send` on the same domain. No cookies, nothing stored in the browser, nothing sent with Do Not Track or Global Privacy Control. The privacy statement describes exactly this; change both together. A site takes part through `[params.analytics]` in its `hugo.toml` (`website`: ID in Umami, `domain`); without it no script is loaded.
+
+To recognise a source, add for example `?utm_source=linkedin` to a link.
+
 ## Search engines and AI assistants
 
 attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page names its canonical URL and its other language (`hreflang`, plus `x-default` for `/`); Hugo writes a sitemap per language and an index at `/sitemap.xml`. A page with `robots: "noindex"` and `sitemap: {disable: true}` in its front matter stays out (the legal texts). `static/robots.txt` lets AI assistants search and cite the pages but keeps crawlers that collect training data out. `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) is built from the English home page: projects, journal posts and contact, as plain text.
@@ -61,7 +67,7 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 | --- | --- |
 | `themes/attention-matters/` | Shared theme: design tokens, fonts (Fira Sans, Fira Code, SIL Open Font License, self-hosted), brand marks, layouts. Source of truth for the design is `docs/brand/` in the brand repository. |
 | `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
-| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy. |
+| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy (scripts and connections only from the own domain). |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `docs/tone-of-voice.md` | How texts are written and checked. |
 | `.claude/skills/write-journal/`, `editorial/` | Recipe for journal and glossary texts, and the inventory of their sources and reviews. |

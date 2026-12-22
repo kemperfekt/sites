@@ -9,7 +9,7 @@ translationKey: "privacy"
 
 *This is a translation for convenience. The German version ([Datenschutzerklärung](/de/datenschutz/)) is legally binding.*
 
-Last updated: [PUBLICATION DATE]
+Last updated: 22 December 2026
 
 ## 1. Controller
 
@@ -23,7 +23,7 @@ I have not appointed a data protection officer, as there is no obligation to do 
 
 ## 2. In short
 
-- These websites set **no cookies** (exception: one technically necessary cookie in the chat on wuffchat.de, section 6) and use **no tracking**, no analytics, no advertising and no social media plugins.
+- These websites set **no cookies** (exception: one technically necessary cookie in the chat on wuffchat.de, section 6) and use no advertising and no social media plugins. On attentionmatters.dev I count page views and clicks on contact links with a tool I run myself, without cookies and without passing data to third parties (section 7).
 - No fonts, scripts or images are loaded from third-party servers.
 - All sites run on my own server at Hetzner Online GmbH in a data centre in the EU.
 - Only the chat on **wuffchat.de** passes content to a third party: your messages are sent to OpenAI's API so that an answer can be generated (section 6).
@@ -79,15 +79,23 @@ To generate an answer, the conversation so far is sent to OpenAI's application p
 
 Processing your messages is necessary to provide the chat you choose to use (Art. 6(1)(b) GDPR). Processing your IP address and the cookie to limit abuse and costs are based on my legitimate interest in secure, affordable operation (Art. 6(1)(f) GDPR). The cookie is strictly necessary for the chat you request, because it is a free preview limited to two conversations per person; therefore no consent is required (Section 25(2) no. 2 TDDDG).
 
-## 7. Contact by email
+## 7. Web analytics
+
+On attentionmatters.dev I want to know which pages are read and where visits come from. For this I use the software Umami on separate infrastructure that I run myself. Your browser sends the message to my server at Hetzner (section 3), which passes it on there. No other service provider is involved. The data stored is the page opened, the domain you came from, campaign details in the link, clicks on contact links, the time, and the browser, operating system and device type.
+
+A checksum that changes every day is formed from your IP address and your browser identifier. This lets me add up the views of one day, but not recognise you across several days. Your IP address is not stored for this. No cookies are set.
+
+The legal basis is Art. 6(1)(f) GDPR; my legitimate interest is to improve the content. I delete individual records after 90 days, and in backup copies no later than 14 days after that. After that, only monthly totals remain, which are not linked to any single visit. If your browser sends the signal "Do Not Track" or "Global Privacy Control", nothing is counted.
+
+## 8. Contact by email
 
 If you email me, I process your address and message in order to reply (Art. 6(1)(b) or (f) GDPR). I delete the correspondence once it is settled, unless statutory retention obligations apply. My mailbox is hosted by Google Workspace; the provider is Google Cloud EMEA Limited, 70 Sir John Rogerson's Quay, Dublin 2, Ireland, acting as processor under an agreement pursuant to Art. 28 GDPR. Google may also process data in the USA; this is based on Google's certification under the EU-US Data Privacy Framework (Art. 45 GDPR), supplemented by the European Commission's standard contractual clauses.
 
-## 8. External links
+## 9. External links
 
 These pages link to other services, such as GitHub. You only leave my pages when you click such a link; the provider's own privacy policy then applies.
 
-## 9. Your rights
+## 10. Your rights
 
 You have the right of access (Art. 15 GDPR), rectification (Art. 16), erasure (Art. 17), restriction of processing (Art. 18), data portability (Art. 20) and to object to processing based on legitimate interests (Art. 21). Just send me an email.
 
@@ -95,6 +103,6 @@ As chat histories are kept only briefly in memory and are not linked to a name, 
 
 You may also lodge a complaint with a data protection supervisory authority, for example the authority responsible for my place of residence: Der Landesbeauftragte für den Datenschutz und die Informationsfreiheit Baden-Württemberg, Lautenschlagerstraße 20, 70173 Stuttgart, Germany, www.baden-wuerttemberg.datenschutz.de.
 
-## 10. Changes
+## 11. Changes
 
 I update this policy when the sites or the law change. The version published here applies.
