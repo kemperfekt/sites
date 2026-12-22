@@ -19,7 +19,7 @@ In a factory, that would be a conveyor belt running without anything arriving at
 
 ## Approach
 
-For the counter at the end of the belt, we built a health check. After every run, it compares for the important steps what they delivered with what should be expected from the run's inputs. If a planned run finds no job at all, or if new jobs make it through the filters and the AI evaluates none of them without reporting an error, then that is a finding. The run is then considered *partial*, meaning partially failed, and the summary names the expected numbers.
+For the counter at the end of the belt, we built a health check. After every run, it compares what the important steps delivered with what the run's inputs led us to expect. If a scheduled run finds no job at all, or if new jobs make it through the filters and the AI evaluates none of them without reporting an error, then that is a finding. The run is then considered *partial*, meaning partially failed, and the summary names the expected numbers.
 
 For the reject bin, we built a weekly sample. Each run marks up to 20 discarded jobs for the current week. A hash of the week and the job determines which ones they are, so the selection stays stable within a week and needs no stored state. Claude then goes through the marked jobs with a skill and presents each suspicion to me individually. Every false exclusion is stored with the rule that triggered it. The target is at most one false exclusion per 20 jobs.
 

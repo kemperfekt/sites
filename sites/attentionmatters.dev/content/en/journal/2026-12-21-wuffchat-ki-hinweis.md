@@ -21,11 +21,11 @@ But a notice that is added once can disappear again just as easily, for example 
 
 First, we built the notice itself. Under the chat header, before the first message, it now says: “Balu is an AI and not a human. His answers do not replace a visit to the vet.” I approved the wording.
 
-Then we checked in two places whether the sign was still hanging there. A test in the repository checks before every release that the published page contains the sentence “Balu is an AI” before the chat area. In production, a Blackbox Exporter, which looks at the site from the outside like a visitor, regularly loads the real page and searches for the same sentence. If it is missing for more than 30 minutes, an alert goes to my phone. This is called Synthetic Monitoring: a programme plays the visitor and checks what they would see.
+Then we checked in two places whether the sign was still hanging there. A test in the repository checks before every release that the published page contains the German sentence for “Balu is an AI” before the chat area. In production, a Blackbox Exporter, which looks at the site from the outside like a visitor, regularly loads the real page and searches for the same sentence. If it is missing for more than 30 minutes, an alert goes to my phone. This is called Synthetic Monitoring: a programme plays the visitor and checks what they would see.
 
-In the first draft, the round had taken place every 15 minutes. But Prometheus, which stores the results, treats a metric as gone after five minutes without a new measurement. It is as if the entry in the inspection log were only valid for five minutes, while the round only comes every fifteen. In between, the log looks empty, and because the rule deliberately treats an empty log as an alert, it could also have triggered even when the sign was hanging there. That is why the probe now checks every minute.
+In the first draft, the round took place every 15 minutes. But Prometheus, which stores the results, treats a metric as gone after five minutes without a new measurement. It is as if the entry in the inspection log were only valid for five minutes, while the round only comes every fifteen. In between, the log looks empty, and because the rule deliberately treats an empty log as an alert, it could have triggered even though the sign was hanging there. That is why the probe now checks every minute.
 
-## Outcome
+## Result
 
 The notice is in the chat, and two checks keep it there: the test before release and the probe in production. Whether the notice is there is also part of WuffChat’s public metrics. The probe only loads the static page and does not start a conversation, so it does not count against visitors’ trial conversations either.
 

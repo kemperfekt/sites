@@ -19,11 +19,11 @@ The police offer home security advice for flats and houses. Someone walks around
 
 ## Approach
 
-First we defined a shared standard for all projects. Each model starts with a data flow diagram: what data flows where, and where does it cross a trust boundary, for example from the internet into the cluster or from the pipeline to AWS? Those are the doors and windows. For each of them, we go through the six categories of STRIDE, a widely used Microsoft method: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service and Elevation of Privilege. For each threat there is the risk, and for each measure that has been built there is evidence that it really exists.
+First we defined a shared standard for all projects. Each model starts with a data flow diagram: what data flows where, and where does it cross a trust boundary, for example from the internet into the cluster or from the pipeline to AWS? Those are the doors and windows. For each of them, we go through the six categories of STRIDE, a widely used Microsoft method: Spoofing, Tampering, Repudiation, Information Disclosure, Denial of Service and Elevation of Privilege. Each threat is listed with its risk, and each measure we have built with evidence that it really exists.
 
 fruehlux is the base model, with 16 data flows and more than 20 threats. WuffChat builds on that and adds only its own flows, as well as the OWASP Top 10 for LLM Applications, which describe typical attacks on language models such as {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. klarflux has moved its existing security page into the new format.
 
-We made a mistake during the work: in a public issue, details of an open vulnerability were briefly visible. That is as if we had pinned the note about the open cellar window to the front door. Since then, a fixed rule has applied in all repositories: open vulnerabilities are tracked privately only, and publicly it says “open risk, tracked privately”. To make sure the rule is not forgotten, we built it as a hook in Claude Code. It stops public texts with security terms until I have decided.
+We made a mistake during the work: in a public issue, details of an open vulnerability were briefly visible. It is as if we had pinned the note about the open cellar window to the front door. Since then, a fixed rule has applied in all repositories: open vulnerabilities are tracked privately only, and publicly it says “open risk, tracked privately”. To make sure the rule is not forgotten, we built it as a hook in Claude Code. It holds public texts with security terms until I have decided.
 
 ## Result
 
