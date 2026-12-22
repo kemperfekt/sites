@@ -17,11 +17,11 @@ Genau so war es bei fruehlux zuerst geplant: Prometheus, Grafana und Loki, die �
 
 ## Vorgehen
 
-Eine Leitstelle außerhalb muss trotzdem erfahren, was im Haus passiert. Fährt ein Wachmann regelmäßig vorbei und schaut nach, braucht das Haus eine Tür, die für ihn offen steht. Meldet dagegen die Anlage im Haus von sich aus an die Leitstelle, bleiben alle Türen zu. Im Monitoring heißt das Pull oder Push, und wir haben uns für Push entschieden. Grafana Alloy, ein kleiner Agent im Cluster, sammelt Metriken und Logs ein und schickt sie per Remote Write über Tailscale, ein privates Netz zwischen den Rechnern, an die Monitoring-Infrastruktur. Am Server ist dadurch kein neuer Port offen, und nach einem Neuaufbau des Clusters muss dort nichts geändert werden. Ist die Gegenstelle kurz weg, puffert Alloy die Daten und liefert sie nach.
+Eine Leitstelle außerhalb muss trotzdem erfahren, was im Haus passiert. Fährt ein Wachmann regelmäßig vorbei und schaut nach, braucht das Haus eine Tür, die für ihn offen steht. Meldet dagegen die Anlage im Haus von sich aus an die Leitstelle, bleiben alle Türen zu. Im Monitoring heißt das Pull oder Push, und wir haben uns für Push entschieden. Grafana Alloy, ein kleiner Agent im Cluster, sammelt Metriken und Logs ein und schickt sie per Remote Write über Tailscale, ein privates Netz zwischen den Rechnern, an die Monitoring-Infrastruktur. Am Server ist dadurch kein neuer Port offen, und nach einem Neuaufbau des Clusters muss auf der Monitoring-Seite nichts geändert werden. Ist die Gegenstelle kurz weg, puffert Alloy die Daten und liefert sie nach.
 
-Damit war die Ausgangsfrage allerdings nur verschoben: Wer merkt es, wenn die Leitstelle selbst ausfällt? Ein Alarm, der nie gesendet wird, fällt niemandem auf. Die Antwort kommt aus der Bahn, vom {{< g "totmannschalter" >}}Totmannschalter{{< /g >}} des Lokführers, und heißt im Monitoring Dead Man's Switch. Nicht ein Alarm löst die Meldung aus, sondern ein fehlendes Lebenszeichen. Grafana schickt alle fünf Minuten einen Heartbeat an healthchecks.io, einen Dienst außerhalb meiner Infrastruktur. Bleibt er zehn Minuten aus, weil der Monitoring-Server, seine Internetverbindung, Prometheus oder Grafana ausfallen, schlägt healthchecks.io selbst Alarm.
+Damit war die Ausgangsfrage allerdings nur verschoben: Wer merkt es, wenn die Leitstelle selbst ausfällt? Ein Alarm, der nie gesendet wird, fällt niemandem auf. Die Antwort kommt aus der Bahn, vom {{< g "totmannschalter" >}}Totmannschalter{{< /g >}} des Lokführers, und heißt im Monitoring Dead Man's Switch. Nicht ein Alarm löst die Meldung aus, sondern ein fehlendes Lebenszeichen. Grafana schickt alle fünf Minuten einen Heartbeat an healthchecks.io, einen Dienst außerhalb meiner Infrastruktur. Bleibt er länger als eine Viertelstunde aus, weil der Monitoring-Server, seine Internetverbindung, Prometheus oder Grafana ausfallen, schlägt healthchecks.io selbst Alarm.
 
-Ob ein Alarm echt ist, legt bei uns jede Alarmregel vorher fest, als Code im Repository.
+Wann ein Alarm auslöst, steht vorher fest, und zwar als Code im Repository.
 
 ## Ergebnis
 
@@ -29,4 +29,4 @@ Seit dem 20. Dezember läuft das Monitoring getrennt vom Cluster. Fällt der Ser
 
 Ganz umsonst ist das nicht: Eine zweite Infrastruktur will selbst gewartet werden.
 
-Was ich daraus mitnehme: Monitoring gehört auf getrennte Infrastruktur, sonst fällt es zusammen mit dem aus, was es überwacht. Push statt Pull hält die Angriffsfläche des Servers klein, und ein Dead Man's Switch bei einem externen Dienst beantwortet die Frage, wer die Überwachung überwacht.
+**Was ich daraus mitnehme:** Monitoring gehört auf getrennte Infrastruktur, sonst fällt es zusammen mit dem aus, was es überwacht. Push statt Pull hält die Angriffsfläche des Servers klein, und ein Dead Man's Switch bei einem externen Dienst beantwortet die Frage, wer die Überwachung überwacht.

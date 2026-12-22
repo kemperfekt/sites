@@ -1,12 +1,12 @@
 ---
 title: "Woran erkennt man, dass man mit einer KI spricht?"
-description: "Wie WuffChat die Transparenzpflicht aus Art. 50 EU AI Act erfüllt und prüft: ein KI-Hinweis im Chat, ein Test im Repository und eine Blackbox-Probe im Monitoring, die jede Minute nachschaut."
+description: "Wie WuffChat die Transparenzpflicht aus Art. 50 EU AI Act umsetzt und prüft: ein KI-Hinweis im Chat, ein Test im Repository und eine Blackbox-Probe im Monitoring, die jede Minute nachschaut."
 date: 2026-12-21
 publishDate: 2026-12-23T00:00:00+01:00
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
-tags: ["wuffchat", "eu-ai-act", "transparenz", "compliance", "monitoring", "prometheus", "synthetic-monitoring"]
+tags: ["wuffchat", "eu-ai-act", "transparenz", "monitoring", "prometheus", "synthetic-monitoring"]
 ---
 
 ## Kontext
@@ -21,12 +21,12 @@ Zuerst haben wir den Hinweis selbst gebaut. Unter dem Kopf des Chats, noch vor d
 
 Danach haben wir an zwei Stellen nachgesehen, ob das Schild hängt. Ein Test im Repository prüft vor jedem Release, dass die ausgelieferte Seite den Satz „Balu ist eine KI“ vor dem Chatbereich enthält. Im Betrieb lädt ein Blackbox Exporter, der von außen auf die Seite schaut wie ein Besucher, regelmäßig die echte Seite und sucht denselben Satz. Fehlt er länger als 30 Minuten, kommt ein Alarm auf mein Handy. Das nennt man Synthetic Monitoring: Ein Programm spielt den Besucher und prüft, was er sehen würde.
 
-Beim ersten Entwurf kam der Rundgang alle 15 Minuten. Prometheus, das die Ergebnisse speichert, behandelt einen Messwert aber nach fünf Minuten ohne neue Messung als verschwunden. Im Bild heißt das: Der Eintrag im Prüfbuch gilt nur fünf Minuten, der Rundgang kommt aber nur alle fünfzehn. Dazwischen sieht das Prüfbuch leer aus, und weil die Regel ein leeres Prüfbuch absichtlich als Alarm wertet, hätte sie auch dann gemeldet, wenn das Schild hing. Deshalb prüft die Probe jetzt jede Minute.
+Beim ersten Entwurf kam der Rundgang alle 15 Minuten. Prometheus, das die Ergebnisse speichert, behandelt einen Messwert aber nach fünf Minuten ohne neue Messung als verschwunden. Es ist, als gälte der Eintrag im Prüfbuch nur fünf Minuten, während der Rundgang nur alle fünfzehn kommt. Dazwischen sieht das Prüfbuch leer aus, und weil die Regel ein leeres Prüfbuch absichtlich als Alarm wertet, hätte sie auch dann melden können, wenn das Schild hing. Deshalb prüft die Probe jetzt jede Minute.
 
 ## Ergebnis
 
 Der Hinweis steht im Chat, und zwei Prüfungen halten ihn dort: der Test vor dem Release und die Probe im Betrieb. Ob der Hinweis da ist, gehört außerdem zu den öffentlichen Kennzahlen von WuffChat. Die Probe lädt nur die statische Seite und startet kein Gespräch, sie zählt also auch nicht gegen die Probegespräche der Besucher.
 
-Verschwinden kann der Hinweis nur durch eine Änderung im Code, und die fängt meist schon der Test ab. Die Probe ist das zweite Netz für alles, was zwischen Repository und Betrieb passiert.
+Verschwinden kann der Hinweis vor allem durch eine Änderung im Code, und die fängt meist schon der Test ab. Die Probe ist das zweite Netz für alles, was zwischen Repository und Betrieb passiert.
 
-Was ich daraus mitnehme: Eine Pflicht aus der Regulierung wird erst dann verlässlich, wenn sie als Test und als Synthetic Monitoring geprüft wird. Und wenn eine Alarmregel fehlende Daten als Fehler wertet, muss die Probe öfter laufen, als Prometheus einen Messwert als aktuell betrachtet.
+**Was ich daraus mitnehme:** Eine Pflicht aus der Regulierung wird erst dann verlässlich, wenn sie als Test und als Synthetic Monitoring geprüft wird. Und wenn eine Alarmregel fehlende Daten als Fehler wertet, muss die Probe öfter laufen, als Prometheus einen Messwert als aktuell betrachtet.

@@ -382,7 +382,12 @@ date = "2026-12-17"
 publish_date = "2026-12-28T00:00:00+01:00"
 projects = ["klarflux"]
 sources = ["klarflux#299", "klarflux#309", "klarflux#314"]
-state = "open"
+state = "reviewed"
+question = "Wie merke ich, dass ein automatischer Ablauf still nichts mehr liefert?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "6245ac16439e"
 
 [journal."2026-12-18-neuaufbau-ohne-handarbeit"]
 date = "2026-12-18"
@@ -402,7 +407,12 @@ date = "2026-12-19"
 publish_date = "2026-12-27T00:00:00+01:00"
 projects = ["klarflux"]
 sources = ["klarflux#330", "klarflux#332"]
-state = "open"
+state = "reviewed"
+question = "Wann sollte eine KI gar nicht erst urteilen?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "8f62eb3ec057"
 
 [journal."2026-12-20-bedrohungsmodelle"]
 date = "2026-12-20"
@@ -414,7 +424,12 @@ sources = [
   "dogbot#94",
   "klarflux#336",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie finde ich Sicherheitsrisiken, bevor etwas passiert?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "fc3f37e150d7"
 
 [journal."2026-12-20-wer-ueberwacht-die-ueberwachung"]
 date = "2026-12-20"
@@ -427,7 +442,12 @@ sources = [
   "fruehlux#153",
   "fruehlux#156",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie merke ich, dass mein Monitoring selbst ausgefallen ist?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "88cc08538f52"
 
 [journal."2026-12-21-architekt-agent"]
 date = "2026-12-21"
@@ -452,21 +472,36 @@ sources = [
   "sites#42",
   "sites#46",
 ]
-state = "open"
+state = "reviewed"
+question = "Welche wenigen Kennzahlen zeigen, ob eine Anwendung gut läuft?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "7ab3f47114be"
 
 [journal."2026-12-21-wuffchat-ki-hinweis"]
 date = "2026-12-21"
 publish_date = "2026-12-23T00:00:00+01:00"
 projects = ["WuffChat"]
 sources = ["dogbot#100", "fruehlux#165", "fruehlux#171"]
-state = "open"
+state = "reviewed"
+question = "Wie stelle ich sicher, dass der KI-Hinweis nach dem EU AI Act immer sichtbar ist?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "f7ffdac98abe"
 
 [journal."2026-12-21-wuffchat-woechentliche-pruefung"]
 date = "2026-12-21"
 publish_date = "2026-12-26T00:00:00+01:00"
 projects = ["WuffChat"]
-sources = ["dogbot#102", "dogbot#103"]
-state = "open"
+sources = ["dogbot#102", "dogbot#103", "fruehlux#165"]
+state = "reviewed"
+question = "Wie prüfe ich die Qualität eines Chatbots im laufenden Betrieb?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "kept"
+text = "46111bdaec8a"
 
 [glossary."adr"]
 sources = []
