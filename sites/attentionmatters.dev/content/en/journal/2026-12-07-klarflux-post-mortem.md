@@ -6,13 +6,13 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring", "technische-schulden"]
-sourceHash: "a323b3aa1d9d571d"
+sourceHash: "a26ea4c27dc1cc0b"
 machineTranslated: true
 ---
 
 ## Context
 
-Really, klarflux only needed to learn one small check: compare the must-have criteria of a listing with my no-gos, such as a lot of travel. By the end of the day, it had turned into 13 pull requests in about four hours, I had lost track, and one deviation from the acceptance criterion had been merged without me deciding on it. Nothing was broken, but the day was worth a [Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/postmortems/0002-must-have-check-effort-and-overview.md) to me.
+Really, klarflux only needed to learn one small check: compare the must-have criteria of a listing with my no-gos, such as a lot of travel. By the end of the day, it had turned into 13 pull requests in about four hours, I had lost track, and one deviation from the acceptance criterion had been merged without me deciding on it. Nothing was broken, but the day was worth a [Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md) to me.
 
 ## Approach
 
