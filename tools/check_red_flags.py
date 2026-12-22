@@ -7,8 +7,8 @@ from the git-ignored file .redflags. One term per line, optionally prefixed
 with its category number, e.g. "3: some term"; lines starting with # are
 comments.
 
-Only German content files changed against the base are checked (the English
-pages are translated from them). A finding names file, line and category,
+Only German content files and the editorial inventory changed against the base
+are checked (the English pages are translated from the German ones). A finding names file, line and category,
 never the matched term. A finding fails the check unless the pull request
 carries the label red-flag-ok, which only the owner sets.
 
@@ -66,6 +66,8 @@ def find(text: str, terms: list[tuple[str, str]]) -> list[tuple[int, str]]:
 
 def is_checked(path: str) -> bool:
     parts = Path(path).parts
+    if parts[0] == "editorial":
+        return True
     return (
         path.endswith(".md")
         and "content" in parts

@@ -33,6 +33,16 @@ Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice
 
 The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) explains one term per page by the same guide, as schema.org `DefinedTerm` in microdata. Its front matter lists the spellings under `match`; `tools/link_glossary.py` links the first use of each term in every German post and entry with the shortcode `{{< g "key" >}}…{{< /g >}}`, which shows the definition on hover and leads to the entry. *Checks* fails when a term is used without its link. Each entry lists the posts that link to it.
 
+### How a text is made
+
+Journal posts and glossary entries are generated once and then frozen, like a container image: the result is stored in Git, and the website build uses no language model.
+
+1. **Recipe:** the skill [`.claude/skills/write-journal/SKILL.md`](.claude/skills/write-journal/SKILL.md) holds the steps: collect facts from the public repositories, choose the moment, write by the guide, review with a fresh context, link the glossary. The owner starts it in a Claude session, for example with "Schreib den nächsten Beitrag".
+2. **Inventory:** [`editorial/inventory.toml`](editorial/inventory.toml) records for every text its sources, the reader's question, the review and a fingerprint of the reviewed text. It lies outside `content/`, so that a change there does not trigger a new translation.
+3. **Check:** `tools/check_editorial.py` (part of `tools/check.sh`) fails when a text has no entry, an address, date or project changed, a source is not public, a text has more than 500 words, or a reviewed text was changed without a new review. `--open` lists the texts still to do.
+
+A failed run leaves the published text in place, and every change is a pull request that can be reverted. A text is only written again for a reason: a wrong fact, a changed rule or the owner's request.
+
 ## Navigation and look
 
 The pages follow the light or dark mode of the device. On phones they behave like an app: a bottom tab bar with the four areas Start, Projects, Journal and About (`/de/`, `/de/projekte/`, `/de/journal/`, `/de/ueber-mich/`; English `/en/`, `/en/projects/`, `/en/journal/`, `/en/about/`), a back link and a large title on sub pages, swipeable project cards. Wider screens show the same areas in the header. The contact button is on every page. Each project keeps its colour on cards, journal rows and filters. All of it is plain CSS; no script.
@@ -54,6 +64,7 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 | `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy. |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `docs/tone-of-voice.md` | How texts are written and checked. |
+| `.claude/skills/write-journal/`, `editorial/` | Recipe for journal and glossary texts, and the inventory of their sources and reviews. |
 | `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
 
 ## Add a project page
