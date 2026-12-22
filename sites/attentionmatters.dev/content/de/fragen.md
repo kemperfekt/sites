@@ -80,9 +80,9 @@ Kontrolle entsteht, indem man den Rahmen gestaltet, statt jede Zeile zu lesen. I
 
 ## Wie kommt eine Lösung im Unternehmen an? {#einfuehrung}
 
-Für mich ist die Einführung gelungen, wenn der Kunde ohne mein Team weiterkommt. Dafür müssen Fachbereich, IT und Geschäftsführung früh an einem Tisch sitzen und jeder Schritt verständlich sein.
+Erfolg erkenne ich daran, dass die Menschen im Unternehmen den Nutzen der Plattform erleben und sich die Nutzung dadurch von selbst verbreitet. Dafür müssen Fachbereich, IT und Geschäftsführung früh an einem Tisch sitzen und jeder Schritt verständlich sein.
 
-**Ein Beispiel:** Bei der Einführung einer Cloud-Software in einem international tätigen Unternehmen habe ich mit dem Kunden die Ziele vereinbart. Die großen Büros habe ich in Workshops vor Ort begleitet, bis sie selbstständig weiterarbeiten konnten. Aus diesem Vorgehen entstand ein Leitfaden, mit dem der Kunde die Software in seinen kleineren Regionalbüros selbst eingeführt hat. So hing die Einführung nicht mehr von meinem Team ab.
+**Ein Beispiel:** Bei der Einführung einer Cloud-Software in einem international tätigen Unternehmen habe ich die Ziele gemeinsam mit den Verantwortlichen festgelegt. Die großen Büros habe ich in Workshops vor Ort begleitet, bis sie selbstständig weiterarbeiten konnten. Aus diesem Vorgehen entstand ein Leitfaden, mit dem das Unternehmen die Software in seinen kleineren Regionalbüros selbst eingeführt hat.
 
 **Woran man das sieht:**
 

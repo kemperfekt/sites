@@ -8,7 +8,7 @@ question: "Was geht mit KI?"
 lead:
   - "Künstliche Intelligenz verschiebt die Grenzen dessen, was wir mit unserem Wissen und unserer Arbeitszeit erreichen können. Gestern noch Expertenwissen, haben wir KI heute selbst in der Hand."
   - "Prototypen sind schnell gebaut und schaffen kurzfristig Wirkung. Wie man KI dauerhaft, sicher und zuverlässig in die Prozesse eines Unternehmens integriert, ist damit noch nicht beantwortet."
-  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. Heute beschäftige ich mich damit, wie Unternehmen KI sinnvoll einsetzen und zuverlässig betreiben können. In meinem Labor erprobe ich die Lösungen selbst."
+  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. Heute beschäftige ich mich damit, wie Unternehmen KI sinnvoll einsetzen und zuverlässig betreiben können."
 storyLabel: "Warum ein Labor?"
 story:
   - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Attention Matters ist mein Labor dafür. Hier arbeite ich an eigenen Anwendungen, entscheide über ihre Architektur und überprüfe, was tatsächlich funktioniert."
@@ -34,9 +34,9 @@ Jede Anwendung beginnt mit einer Frage und nicht mit einer Technologie. Hier ste
 {{< /questions >}}
 
 {{< section id="projects" title="Anwendungen" projects="true" >}}
-An diesen Anwendungen erprobe ich, wie sich KI sinnvoll einsetzen, prüfen und betreiben lässt.
+Entwicklung, Integration und Betrieb eigener KI-Software.
 {{< /section >}}
 
 {{< section id="journal" title="Journal" posts="3" >}}
-Besondere Momente aus der Entwicklung: was schwierig war, was gelungen ist und was ich daraus mitnehme. „Ich“ bin ich, „wir“ sind Claude und ich.
+Besondere Momente aus der Entwicklung: was schwierig war, was gelungen ist und was ich daraus mitnehme.
 {{< /section >}}

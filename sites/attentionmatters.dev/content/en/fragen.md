@@ -4,7 +4,7 @@ description: "From the problem to an AI application: clarify the goal, test feas
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "50ffd73b78a32e8b"
+sourceHash: "e4e055d135bdd775"
 machineTranslated: true
 ---
 
@@ -82,9 +82,9 @@ Control comes from designing the frame instead of reading every line. I define w
 
 ## How does a solution take hold in a company? {#einfuehrung}
 
-For me, an introduction has succeeded when the customer can carry on without my team. For that, business, IT and management need to sit at one table early, and every step has to be understandable.
+I recognise success when people in the company experience the benefit of the platform and its use spreads by itself as a result. For that, business, IT and management need to sit at one table early, and every step has to be understandable.
 
-**An example:** When introducing cloud software at an international company, I agreed the goals with the customer. I supported the large offices in workshops on site until they could carry on independently. That approach became a guide, which the customer used to introduce the software in its smaller regional offices itself. So the introduction no longer depended on my team.
+**An example:** When introducing cloud software at an international company, I set the goals together with the people responsible. I supported the large offices in workshops on site until they could carry on independently. That approach became a guide, which the company used to introduce the software in its smaller regional offices itself.
 
 **Where you can see this:**
 

@@ -8,7 +8,7 @@ question: "What can AI do for us now?"
 lead:
   - "Artificial intelligence is shifting the limits of what we can achieve with our knowledge and our working time. Yesterday it was expert knowledge; today we hold AI in our own hands."
   - "Prototypes are quickly built and have a short-term effect. How to integrate AI into a company’s processes permanently, securely and reliably is a question they do not answer."
-  - "Making software useful for companies is my profession. Today I focus on how companies can use AI sensibly and run it reliably. In my laboratory I try out the solutions myself."
+  - "Making software useful for companies is my profession. Today I focus on how companies can use AI sensibly and run it reliably."
 storyLabel: "Why a laboratory?"
 story:
   - "I am interested in what we can create with AI when we understand enough to take responsibility for the result as well. Attention Matters is my laboratory for this. Here I work on my own applications, decide on their architecture and check what actually works."
@@ -27,7 +27,7 @@ experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "In my laboratory I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "9df6e1c584f01858"
+sourceHash: "9d21abb56840a2d1"
 machineTranslated: true
 ---
 
@@ -36,9 +36,9 @@ Every application starts with a question, not with a technology. Here is how I a
 {{< /questions >}}
 
 {{< section id="projects" title="Applications" projects="true" >}}
-With these applications I try out how AI can be used sensibly, tested and run.
+Development, integration and operation of my own AI software.
 {{< /section >}}
 
 {{< section id="journal" title="Journal" posts="3" >}}
-Special moments from development: what was difficult, what worked, and what I take away from it. “I” is me, “we” is Claude and I.
+Special moments from development: what was difficult, what worked, and what I take away from it.
 {{< /section >}}
