@@ -1,6 +1,6 @@
 ---
-title: "Das ganze Wissen auf einmal"
-description: "Ein Spike vergleicht Wissen im Kontext mit Nachschlagen per Tool (ähnlich RAG): gleiche Qualität, halbe Antwortzeit."
+title: "Muss eine KI ihr Wissen nachschlagen?"
+description: "Braucht ein Chatbot RAG, oder passt sein Wissen in den Kontext? Ein Spike mit WuffChat zeigt gleiche Qualität bei halber Antwortzeit, und wo die Grenze liegt."
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -10,18 +10,18 @@ tags: ["wuffchat", "ki", "openai", "rag", "spike", "adr", "prompt-caching"]
 
 ## Kontext
 
-Ohne Vektordatenbank im MVP war offen, wie WuffChat an sein Wissen kommt. Entweder liest das Modell bei jeder Antwort die ganze Wissensbasis mit, oder es schlägt einzelne Einträge gezielt über ein Werkzeug nach, ähnlich wie bei Retrieval-Augmented Generation, kurz RAG. Im Bild einer Küche: Entweder liegt das ganze Kochbuch aufgeschlagen neben dem Herd, oder für jedes Gericht geht jemand ins Archiv und holt das passende Rezept.
+Ein Chatbot, der sich in einem Fachgebiet auskennen soll, braucht Zugang zu diesem Wissen. Dafür gibt es zwei Wege, wie in einer Küche: Entweder liegt das ganze Kochbuch aufgeschlagen neben dem Herd, oder für jedes Gericht geht jemand ins Archiv und holt das passende Rezept. Der zweite Weg ähnelt dem, was bei KI-Anwendungen als Retrieval-Augmented Generation bekannt ist, kurz RAG. Er lohnt sich, wenn das Archiv groß ist. Die Wissensbasis von WuffChat hat aber nur 58 Einträge, also war offen, ob wir dafür überhaupt ein Archiv brauchen.
 
 ## Vorgehen
 
-Wir haben das in einem {{< g "spike" >}}Spike{{< /g >}} geklärt, also einem kurzen Experiment mit festem Zeitrahmen für genau diese eine Frage. Variante A bekommt die ganze Wissensbasis mit etwa 52.000 Tokens in die Anweisungen. Variante B sieht nur ein Verzeichnis der 58 Einträge und holt sich die passenden über zwei Werkzeuge. Beide liefen zweimal auf 15 Szenarien aus dem {{< g "testset" >}}Testset{{< /g >}}, und wir haben Qualität, Antwortzeit und Kosten pro Gespräch gemessen.
+Um das zu klären, haben wir beide Wege gebaut und verglichen, in einem {{< g "spike" >}}Spike{{< /g >}}, also einem kurzen Experiment für genau eine Frage. Im ersten Weg liest das Modell bei jeder Antwort die ganze Wissensbasis mit, das sind etwa 52.000 Tokens. Im zweiten sieht es nur ein Verzeichnis und holt sich die passenden Einträge über Werkzeuge. Beide liefen zweimal durch dieselben 15 Szenarien, und wir haben Qualität, Antwortzeit und Kosten gemessen.
 
 ## Ergebnis
 
-Die Qualität war im Rahmen der Schwankung gleich, 57 und 56 Prozent gegenüber 58 und 51 Prozent. Bei der Antwortzeit lag Variante A deutlich vorn: knapp zwei Sekunden im Median gegenüber etwa 3,7 Sekunden, weil Variante B für jede Antwort ein bis zwei zusätzliche Runden zum Nachschlagen braucht. Die Kosten waren dank Prompt-Cache bei beiden ähnlich. Der Cache hält allerdings nur wenige Minuten, deshalb beginnt bei wenig Betrieb fast jedes Gespräch mit einem aufwendigeren ersten Aufruf.
+Mit dem offenen Kochbuch ging es schneller, und das Ergebnis war genauso gut. Eine Antwort dauerte im Median knapp zwei Sekunden, mit Nachschlagen waren es 3,5 bis 3,7 Sekunden, weil jeder Gang ins Archiv eine zusätzliche Runde mit dem Modell bedeutet.
 
-Entschieden haben wir uns für Variante A ([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)), weil sie schneller ist und ohne Code zum Nachschlagen auskommt, den jemand pflegen müsste. Im {{< g "adr" >}}ADR{{< /g >}} steht auch, wann wir die Frage neu stellen: wenn die Wissensbasis über etwa 100.000 Tokens wächst.
+Bei der Qualität lagen beide im Rahmen der üblichen Schwankung gleichauf: 57 und 56 Prozent der Kriterien waren mit dem ganzen Wissen erfüllt, 58 und 51 Prozent mit Nachschlagen. Auch die Kosten waren ähnlich. Gut sind solche Werte noch nicht. Das lag aber vor allem an den vorläufigen Anweisungen und nicht daran, wie das Modell an sein Wissen kommt.
 
-Das Modell liest bei jeder Antwort das ganze Wissen mit. Das geht nur gut, weil der Prompt-Cache den immer gleichen Anfang wiederverwendet.
+Entschieden habe ich mich deshalb für den einfacheren Weg, der auch ohne zusätzlichen Code zum Nachschlagen auskommt. Er hat zwei Grenzen, die wir in [ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md) festgehalten haben. Wirtschaftlich bleibt er nur, solange der Anbieter den immer gleichen Anfang der Anfrage zwischenspeichert (Prompt Caching). Und wächst die Wissensbasis über etwa 100.000 Tokens, stellen wir die Frage neu.
 
-**Was ich daraus mitnehme:** Für eine kleine, stabile Wissensbasis ist Context Stuffing mit Prompt Caching einfacher und schneller als RAG oder Tool Calling. Ein Spike mit festem Zeitrahmen und eine Schwelle für die Neubewertung im ADR machen aus einer Bauchentscheidung eine messbare.
+**Was ich daraus mitnehme:** Für eine kleine, stabile Wissensbasis ist der volle Kontext mit Prompt Caching einfacher und schneller als das Nachschlagen per Tool Calling. Ein Spike mit gleichen Testfällen für beide Varianten macht die Entscheidung messbar, und eine Schwelle im {{< g "adr" >}}ADR{{< /g >}} sagt, wann sie wieder auf den Tisch gehört.

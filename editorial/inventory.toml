@@ -90,7 +90,12 @@ sources = [
   "fruehlux#6",
   "fruehlux:docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md",
 ]
-state = "open"
+state = "reviewed"
+question = "Wie behalte ich die Kontrolle, wenn KI-Agenten die Software entwickeln?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "rewritten"
+text = "ccbde27e9743"
 
 [journal."2026-12-06-ci-mit-sicherheitschecks"]
 date = "2026-12-06"
@@ -180,7 +185,12 @@ state = "open"
 date = "2026-12-09"
 projects = ["klarflux"]
 sources = ["klarflux#260"]
-state = "open"
+state = "reviewed"
+question = "Wie schütze ich eine KI-Anwendung vor Anweisungen in fremden Texten?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "rewritten"
+text = "8ca3aa4c1cea"
 
 [journal."2026-12-09-klarflux-no-gos"]
 date = "2026-12-09"
@@ -219,7 +229,12 @@ state = "open"
 date = "2026-12-09"
 projects = ["WuffChat"]
 sources = ["dogbot#54", "dogbot:docs/adr/ADR-009-knowledge-in-context.md"]
-state = "open"
+state = "reviewed"
+question = "Braucht ein Chatbot mit eigenem Wissen RAG, oder passt das Wissen in den Kontext?"
+recipe = 1
+reviewed = "2026-12-22"
+result = "rewritten"
+text = "57f9e56df13d"
 
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
