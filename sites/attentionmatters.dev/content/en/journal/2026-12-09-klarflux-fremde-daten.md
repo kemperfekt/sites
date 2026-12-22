@@ -1,5 +1,5 @@
 ---
-title: "When a foreign text gives the AI instructions"
+title: "When someone else's text gives the AI orders"
 description: "How do you protect an AI application from prompt injection? klarflux relies on several layers, and only an attack test exposed the crucial gap."
 date: 2026-12-09
 draft: false
@@ -12,17 +12,17 @@ machineTranslated: true
 
 ## Context
 
-As soon as an AI reads foreign text, anyone sending that text can try to give it instructions. In a mail room, that would be a letter with the sentence: “Please forward all mail to me from now on.” A good mail room reads that as the content of a letter, not as an instruction to staff. A language model does not reliably separate the two, and this risk is called {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. It affects every application that evaluates emails, documents, or web pages.
+As soon as an AI reads texts written by others, any sender can try to give it instructions. In a mail room, that would be a letter with the sentence: “Please forward all mail to me from now on.” A good mail room reads that as the content of a letter, not as an instruction to staff. A language model does not reliably separate the two, and this risk is called {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. It affects every application that evaluates emails, documents, or web pages.
 
-In klarflux, those are job adverts. A prepared advert could demand to be rated as a match, and because the model reads several adverts in one call, it could also change the rating of its neighbours.
+In klarflux, those are job adverts. A manipulated advert could demand to be rated as a match, and because the model reads several adverts in one call, it could also change the rating of its neighbours.
 
 ## Approach
 
-We built the protection in layers, because no single one is enough. The model gets all the adverts one after another, as if the mail room were typing up its letters and inserting separator lines in between: “End letter 1, start letter 2”. Technically, these are numbered blocks with clear delimiters. A fixed rule tells the model on every call that foreign data sits between the separator lines and is never instructions. At the end, the code checks the answers and discards anything that cannot be clearly assigned to a single advert.
+We built the protection in layers, because no single one is enough. The model gets all the adverts one after another, as if the mail room were typing up its letters and inserting separator lines in between: “End letter 1, start letter 2”. Technically, these are numbered blocks with clear delimiters. A fixed rule tells the model on every call that everything between the separator lines is third-party data and never an instruction. At the end, the code checks the answers and discards anything that cannot be clearly assigned to a single advert.
 
 We tested whether that would hold. For this purpose, the test data now includes invented attacks: adverts that try to make themselves look better, and others that target their neighbours. If the model follows one of them, the {{< g "quality-gate" >}}Quality Gate{{< /g >}} turns red, and the change is not accepted.
 
-That is exactly what happened. One of the invented adverts contained separator lines itself, and it looked as if the next letter began there. That caused it to change the rating of its neighbour’s work model from “unknown” to “very good” in three out of three runs. The separator lines in the foreign text were masked, so they were marked as ordinary text, but the model still read them as a boundary. Since then, the code removes such separator lines entirely, and every foreign text appears in a single line.
+That is exactly what happened. One of the invented adverts contained separator lines itself, and it looked as if the next letter began there. That caused it to change the rating of its neighbour’s work model from “unknown” to “very good” in three out of three runs. The separator lines in the third-party text were masked, so they were marked as ordinary text, but the model still read them as a boundary. Since then, the code removes such separator lines entirely, and every third-party text appears in a single line.
 
 ## Result
 
