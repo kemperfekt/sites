@@ -12,7 +12,8 @@ class RedFlagTests(unittest.TestCase):
         terms = [("2", "Keller")]
         self.assertEqual(find("Im keller.\nKellerfenster\n", terms), [(1, "2")])
 
-    def test_only_german_content_is_checked(self):
+    def test_only_german_content_and_the_inventory_are_checked(self):
+        self.assertTrue(is_checked("editorial/inventory.toml"))
         self.assertTrue(is_checked("sites/a/content/de/journal/x.md"))
         self.assertFalse(is_checked("sites/a/content/en/journal/x.md"))
         self.assertFalse(is_checked("docs/tone-of-voice.md"))

@@ -1,0 +1,554 @@
+# Inventory of all journal posts and glossary entries, kept by the recipe
+# .claude/skills/write-journal/SKILL.md and checked by tools/check_editorial.py.
+# One entry per German file; the key is the file name and with it the address.
+#
+# sources   where the facts come from, public repositories only:
+#           "fruehlux#57" (pull request) or "fruehlux:docs/quality.md" (file)
+# state     open: not yet through the recipe | blocked: see note
+#           reviewed: written and checked; needs question, recipe (its version),
+#           reviewed (date), result ("rewritten" or "kept"), text (fingerprint)
+# question  the reader's question the text answers
+#
+# This file is public: no private findings, no employers, no red flag terms.
+
+[journal."2026-11-12-wuffchat-review"]
+date = "2026-11-12"
+projects = ["WuffChat"]
+sources = [
+  "dogbot#33",
+  "dogbot#34",
+  "dogbot#35",
+  "dogbot#36",
+]
+state = "open"
+
+[journal."2026-11-25-klarflux-anmelden-ohne-schluessel"]
+date = "2026-11-25"
+projects = ["klarflux"]
+sources = [
+  "klarflux#53",
+  "klarflux#54",
+  "klarflux#56",
+  "klarflux#57",
+  "klarflux:docs/operations/setup-google.md",
+]
+state = "open"
+
+[journal."2026-11-27-klarflux-quote-429"]
+date = "2026-11-27"
+projects = ["klarflux"]
+sources = [
+  "klarflux#93",
+  "klarflux#95",
+  "klarflux#96",
+  "klarflux:docs/architecture/adr/0021-ai-model-access.md",
+  "klarflux:docs/architecture/adr/0022-anthropic-api-for-role-fit.md",
+]
+state = "open"
+
+[journal."2026-11-30-klarflux-quellen"]
+date = "2026-11-30"
+projects = ["klarflux"]
+sources = [
+  "klarflux#62",
+  "klarflux#75",
+  "klarflux#106",
+  "klarflux#114",
+  "klarflux#121",
+  "klarflux#165",
+  "klarflux#166",
+  "klarflux#170",
+  "klarflux:docs/architecture/adr/0019-aggregators-and-origins.md",
+]
+state = "open"
+
+[journal."2026-12-02-neuausrichtung"]
+date = "2026-12-02"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux:docs/architecture/adr/0008-mvp-scope-and-public-visibility.md",
+  "fruehlux:docs/architecture/adr/0009-k3s-on-hetzner-cloud.md",
+  "fruehlux:docs/architecture/adr/0010-learning-by-briefing-and-teach-back.md",
+  "fruehlux:docs/architecture/adr/0011-s3-native-state-locking.md",
+]
+state = "open"
+
+[journal."2026-12-02-projekt-setup"]
+date = "2026-12-02"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux:docs/architecture/adr/0012-shared-building-blocks.md",
+  "fruehlux:CLAUDE.md",
+  "fruehlux:CONTRIBUTING.md",
+]
+state = "open"
+
+[journal."2026-12-04-architektenrolle"]
+date = "2026-12-04"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#6",
+  "fruehlux:docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md",
+]
+state = "open"
+
+[journal."2026-12-06-ci-mit-sicherheitschecks"]
+date = "2026-12-06"
+projects = ["fruehlux"]
+sources = ["fruehlux#5", "fruehlux#8"]
+state = "open"
+
+[journal."2026-12-06-klarflux-zwei-rollen"]
+date = "2026-12-06"
+projects = ["klarflux"]
+sources = [
+  "klarflux#209",
+  "klarflux:docs/architecture/adr/0031-writer-agent-and-recruiter-review.md",
+]
+state = "open"
+
+[journal."2026-12-07-klarflux-post-mortem"]
+date = "2026-12-07"
+projects = ["klarflux"]
+sources = [
+  "klarflux#243",
+  "klarflux:docs/operations/postmortems/0002-must-have-check-effort-and-overview.md",
+]
+state = "open"
+
+[journal."2026-12-08-qualitaetsstandard"]
+date = "2026-12-08"
+projects = ["Attention Matters"]
+sources = [
+  "fruehlux#20",
+  "fruehlux#23",
+  "fruehlux#24",
+  "dogbot#44",
+  "klarflux#254",
+  "klarflux#256",
+  "fruehlux:docs/architecture/adr/0016-quality-baseline-across-projects.md",
+]
+state = "open"
+
+[journal."2026-12-08-wuffchat-kurswechsel"]
+date = "2026-12-08"
+projects = ["WuffChat"]
+sources = [
+  "dogbot#37",
+  "dogbot#38",
+  "dogbot#49",
+  "dogbot:docs/adr/ADR-007-hosting-on-fruehlux.md",
+  "dogbot:docs/adr/ADR-008-runtime-model-openai.md",
+]
+state = "open"
+
+[journal."2026-12-08-wuffchat-wissensbasis"]
+date = "2026-12-08"
+projects = ["WuffChat"]
+sources = ["dogbot#51"]
+state = "open"
+
+[journal."2026-12-09-cluster-aus-code"]
+date = "2026-12-09"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#11",
+  "fruehlux#12",
+  "fruehlux#15",
+  "fruehlux#16",
+  "fruehlux#17",
+]
+state = "open"
+
+[journal."2026-12-09-dogbot-laeuft"]
+date = "2026-12-09"
+projects = ["fruehlux", "WuffChat"]
+sources = [
+  "dogbot#63",
+  "dogbot#64",
+  "dogbot#65",
+  "dogbot#66",
+  "fruehlux#31",
+  "fruehlux#37",
+  "fruehlux#41",
+  "fruehlux#51",
+  "fruehlux#52",
+]
+state = "open"
+
+[journal."2026-12-09-klarflux-fremde-daten"]
+date = "2026-12-09"
+projects = ["klarflux"]
+sources = ["klarflux#260"]
+state = "open"
+
+[journal."2026-12-09-klarflux-no-gos"]
+date = "2026-12-09"
+projects = ["klarflux"]
+sources = [
+  "klarflux#217",
+  "klarflux#258",
+  "klarflux:docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md",
+]
+state = "open"
+
+[journal."2026-12-09-klarflux-quality-gate"]
+date = "2026-12-09"
+projects = ["klarflux"]
+sources = ["klarflux#259"]
+state = "open"
+
+[journal."2026-12-09-wuffchat-strenger-bewerter"]
+date = "2026-12-09"
+projects = ["WuffChat"]
+sources = ["dogbot#58", "dogbot#60"]
+state = "open"
+
+[journal."2026-12-09-wuffchat-testset-und-prompt"]
+date = "2026-12-09"
+projects = ["WuffChat"]
+sources = [
+  "dogbot#52",
+  "dogbot#55",
+  "dogbot#57",
+  "dogbot#61",
+]
+state = "open"
+
+[journal."2026-12-09-wuffchat-wissen-im-kontext"]
+date = "2026-12-09"
+projects = ["WuffChat"]
+sources = ["dogbot#54", "dogbot:docs/adr/ADR-009-knowledge-in-context.md"]
+state = "open"
+
+[journal."2026-12-10-halokline-start"]
+date = "2026-12-10"
+projects = ["halokline"]
+sources = ["halokline#6"]
+state = "open"
+
+[journal."2026-12-10-klarflux-koennen"]
+date = "2026-12-10"
+projects = ["klarflux"]
+sources = [
+  "klarflux#268",
+  "klarflux:docs/architecture/adr/0033-role-fit-judges-ability.md",
+]
+state = "open"
+
+[journal."2026-12-10-oeffentliche-tuer"]
+date = "2026-12-10"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#56",
+  "fruehlux#57",
+  "fruehlux#58",
+  "fruehlux#59",
+  "fruehlux#65",
+  "fruehlux#69",
+  "fruehlux:docs/architecture/adr/0018-ingress-and-tls.md",
+  "fruehlux:docs/architecture/adr/0019-platform-login-with-github.md",
+]
+state = "open"
+
+[journal."2026-12-10-wuffchat-koeder"]
+date = "2026-12-10"
+projects = ["WuffChat"]
+sources = ["dogbot#71", "dogbot#72", "dogbot#73"]
+state = "open"
+
+[journal."2026-12-10-wuffchat-schlanker-chat"]
+date = "2026-12-10"
+projects = ["WuffChat"]
+sources = ["dogbot#76", "dogbot#77", "dogbot:docs/adr/ADR-010-lean-chat-ui.md"]
+state = "open"
+
+[journal."2026-12-11-websites-aus-einem-repository"]
+date = "2026-12-11"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#64",
+  "fruehlux#82",
+  "fruehlux#85",
+  "sites#1",
+  "sites#20",
+  "fruehlux:docs/architecture/adr/0020-landing-pages-from-one-repository.md",
+  "fruehlux:docs/architecture/adr/0024-project-pages-under-attentionmatters-dev.md",
+  "fruehlux:docs/architecture/adr/0026-bilingual-site-with-release-translation.md",
+]
+state = "open"
+
+[journal."2026-12-11-wuffchat-probegespraeche"]
+date = "2026-12-11"
+projects = ["WuffChat"]
+sources = [
+  "dogbot#80",
+  "dogbot#83",
+  "fruehlux#86",
+  "fruehlux#96",
+  "fruehlux:docs/architecture/adr/0027-release-wuffchat-without-login.md",
+]
+state = "open"
+
+[journal."2026-12-12-klarflux-release-candidate"]
+date = "2026-12-12"
+projects = ["klarflux"]
+sources = [
+  "klarflux#262",
+  "klarflux#270",
+  "klarflux#272",
+  "klarflux#273",
+  "klarflux#275",
+]
+state = "open"
+
+[journal."2026-12-12-klingt-das-nach-mir"]
+date = "2026-12-12"
+projects = ["Attention Matters"]
+sources = ["sites#32", "sites#33"]
+state = "open"
+
+[journal."2026-12-12-neuaufbau-und-schluessel"]
+date = "2026-12-12"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#102",
+  "fruehlux#106",
+  "fruehlux#107",
+  "fruehlux#109",
+  "fruehlux:docs/postmortems/2026-12-11-sops-key-mismatch.md",
+]
+state = "open"
+
+[journal."2026-12-12-wann-ist-eine-plattform-stabil"]
+date = "2026-12-12"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#106",
+  "fruehlux:docs/architecture/adr/0029-release-candidate-1-criteria.md",
+]
+state = "open"
+
+[journal."2026-12-12-wuffchat-release-candidate"]
+date = "2026-12-12"
+projects = ["WuffChat"]
+sources = [
+  "dogbot#83",
+  "dogbot#84",
+  "dogbot#86",
+  "fruehlux#96",
+]
+state = "open"
+
+[journal."2026-12-13-klarflux-fahrzeit"]
+date = "2026-12-13"
+projects = ["klarflux"]
+sources = [
+  "klarflux#277",
+  "klarflux#278",
+  "klarflux#279",
+  "klarflux:docs/architecture/adr/0034-drive-time-with-openrouteservice.md",
+]
+state = "open"
+
+[journal."2026-12-16-klarflux-evaluation"]
+date = "2026-12-16"
+projects = ["klarflux"]
+sources = [
+  "klarflux#282",
+  "klarflux#286",
+  "klarflux#289",
+  "klarflux:docs/architecture/adr/0035-field-evaluation-of-ai-touchpoints.md",
+]
+state = "open"
+
+[journal."2026-12-17-klarflux-stille-fehler"]
+date = "2026-12-17"
+publish_date = "2026-12-28T00:00:00+01:00"
+projects = ["klarflux"]
+sources = ["klarflux#299", "klarflux#309", "klarflux#314"]
+state = "open"
+
+[journal."2026-12-18-neuaufbau-ohne-handarbeit"]
+date = "2026-12-18"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#102",
+  "fruehlux#106",
+  "fruehlux#107",
+  "fruehlux#109",
+  "fruehlux#120",
+  "fruehlux:docs/architecture/adr/0030-platform-sops-key-sealed-with-aws-kms.md",
+]
+state = "open"
+
+[journal."2026-12-19-klarflux-titel-triage"]
+date = "2026-12-19"
+publish_date = "2026-12-27T00:00:00+01:00"
+projects = ["klarflux"]
+sources = ["klarflux#330", "klarflux#332"]
+state = "open"
+
+[journal."2026-12-20-bedrohungsmodelle"]
+date = "2026-12-20"
+publish_date = "2026-12-25T00:00:00+01:00"
+projects = ["Attention Matters"]
+sources = [
+  "fruehlux#127",
+  "fruehlux#129",
+  "dogbot#94",
+  "klarflux#336",
+]
+state = "open"
+
+[journal."2026-12-20-wer-ueberwacht-die-ueberwachung"]
+date = "2026-12-20"
+publish_date = "2026-12-22T00:00:00+01:00"
+projects = ["fruehlux"]
+sources = [
+  "fruehlux#133",
+  "fruehlux#138",
+  "fruehlux#142",
+  "fruehlux#153",
+  "fruehlux#156",
+]
+state = "open"
+
+[journal."2026-12-21-architekt-agent"]
+date = "2026-12-21"
+publish_date = "2026-12-29"
+projects = ["Attention Matters"]
+sources = []
+state = "blocked"
+note = "The agent and its first report are not in a public repository. Find public evidence or ask the owner."
+
+[journal."2026-12-21-kennzahlen-projektseiten"]
+date = "2026-12-21"
+publish_date = "2026-12-24T00:00:00+01:00"
+projects = ["Attention Matters"]
+sources = [
+  "fruehlux#124",
+  "fruehlux#159",
+  "fruehlux#161",
+  "dogbot#91",
+  "dogbot#98",
+  "klarflux#326",
+  "klarflux#339",
+  "sites#42",
+  "sites#46",
+]
+state = "open"
+
+[journal."2026-12-21-wuffchat-ki-hinweis"]
+date = "2026-12-21"
+publish_date = "2026-12-23T00:00:00+01:00"
+projects = ["WuffChat"]
+sources = ["dogbot#100", "fruehlux#165", "fruehlux#171"]
+state = "open"
+
+[journal."2026-12-21-wuffchat-woechentliche-pruefung"]
+date = "2026-12-21"
+publish_date = "2026-12-26T00:00:00+01:00"
+projects = ["WuffChat"]
+sources = ["dogbot#102", "dogbot#103"]
+state = "open"
+
+[glossary."adr"]
+sources = []
+state = "open"
+
+[glossary."content-security-policy"]
+sources = []
+state = "open"
+
+[glossary."defense-in-depth"]
+sources = []
+state = "open"
+
+[glossary."evaluation"]
+sources = []
+state = "open"
+
+[glossary."flux"]
+sources = []
+state = "open"
+
+[glossary."gitops"]
+sources = []
+state = "open"
+
+[glossary."groundedness"]
+sources = []
+state = "open"
+
+[glossary."kubernetes"]
+sources = []
+state = "open"
+
+[glossary."llm-as-a-judge"]
+sources = []
+state = "open"
+
+[glossary."mock"]
+sources = []
+state = "open"
+
+[glossary."oidc"]
+sources = []
+state = "open"
+
+[glossary."post-mortem"]
+sources = []
+state = "open"
+
+[glossary."precision-und-recall"]
+sources = []
+state = "open"
+
+[glossary."prompt-injection"]
+sources = []
+state = "open"
+
+[glossary."quality-gate"]
+sources = []
+state = "open"
+
+[glossary."rate-limiting"]
+sources = []
+state = "open"
+
+[glossary."release-candidate"]
+sources = []
+state = "open"
+
+[glossary."runbook"]
+sources = []
+state = "open"
+
+[glossary."sops"]
+sources = []
+state = "open"
+
+[glossary."spike"]
+sources = []
+state = "open"
+
+[glossary."sycophancy"]
+sources = []
+state = "open"
+
+[glossary."terraform"]
+sources = []
+state = "open"
+
+[glossary."testset"]
+sources = []
+state = "open"
+
+[glossary."threat-modeling"]
+sources = []
+state = "open"
+
+[glossary."totmannschalter"]
+sources = []
+state = "open"

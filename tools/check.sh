@@ -22,6 +22,9 @@ python3 tools/check_sites.py "$out"
 echo "== Glossary links (first use of each term)"
 python3 tools/link_glossary.py --check
 
+echo "== Editorial inventory (sources, fixed dates and addresses, length, review)"
+python3 tools/check_editorial.py
+
 echo "== English pages (informational; binding for ready pull requests in CI)"
 python3 tools/translate.py --check || true
 
