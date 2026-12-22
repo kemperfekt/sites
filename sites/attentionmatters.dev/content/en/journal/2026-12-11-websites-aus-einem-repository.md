@@ -20,7 +20,7 @@ A chain store does not build a separate till for every branch either. In ADR-002
 
 A day later came the second correction. Five domains would have meant five separate websites for visitors, each with its own menu. With ADR-0024, the project pages are therefore paths under attentionmatters.dev, and the project domains redirect there.
 
-With ADR-0026, the site became bilingual. The source is the German version, and the English version is only created once a pull request is ready: a workflow translates only the changed files with a language model and adds the result to the same pull request. That means the translation lives in Git, and if the model fails it only stops the new post, not the live website. Which language a visitor sees is decided by the web server based on the browser setting, without script or cookie.
+With ADR-0026, the site became bilingual. The source is the German version, and the English version is only created once a pull request is ready: a workflow translates only the changed files with a language model and adds the result to the same pull request. That means the translation lives in Git, and if the model fails, only the new post has to wait, not the live website. Which language a visitor sees is decided by the web server based on the browser setting, without script or cookie.
 
 ## Result
 

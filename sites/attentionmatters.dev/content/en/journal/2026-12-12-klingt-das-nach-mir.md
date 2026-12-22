@@ -10,7 +10,7 @@ sourceHash: "1d99e9e891f31ca7"
 machineTranslated: true
 ---
 
-Attention matters also means, for me, deciding consciously what I spend my time on. Writing every Journal post myself takes hours that I then miss for developing my projects. That is why the posts are created with AI, and so that they still sound like me, we defined a tone of voice.
+Attention matters also means, for me, deciding consciously what I spend my time on. Writing every journal post myself takes hours that I then lack for developing my projects. That is why the posts are created with AI, and so that they still sound like me, we defined a tone of voice.
 
 ## Context
 
@@ -30,4 +30,4 @@ Then came three trials on real posts, each before and after. Every passage I mar
 
 The posts are now shorter and tell exactly one moment. The title arouses curiosity without using a technical term, and at the end there is a lesson that gives the reader something useful. “I” is me, “we” means Claude and me. Since then, individual approvals are no longer needed: Claude writes and checks every post against the guide, and I afterwards mark what does not sound like me. In this way, the guide stays alive, because it grows with every mark, and my time goes back into the projects.
 
-**What I take away from this:** an LLM handles a personal tone of voice better when it is derived from authentic texts written without AI and recorded as verifiable rules. A review step separated from writing, and human-in-the-loop feedback that turns every deviation into a new rule, keep the guide up to date.
+**What I take away from this:** an LLM captures a personal tone of voice better when it is derived from authentic texts written without AI and recorded as verifiable rules. A review step separated from writing, and human-in-the-loop feedback that turns every deviation into a new rule, keep the guide up to date.

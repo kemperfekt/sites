@@ -16,12 +16,12 @@ A server that lets nobody in is hard to attack. For fruehlux, the first {{< g "k
 
 ## Approach
 
-We set up a server in Helsinki with {{< g "terraform" >}}Terraform{{< /g >}}, and k3s is installed on it at first boot, a slim Kubernetes distribution. Pull requests show only with read access what would change, and only after the merge is the pipeline allowed to write. No keys are stored for AWS and Tailscale: GitHub issues a short-lived credential for each run via {{< g "oidc" >}}OIDC{{< /g >}}, which AWS and Tailscale verify. Budget alerts from AWS and Hetzner report back before the costs start to hurt.
+We set up a server in Helsinki with {{< g "terraform" >}}Terraform{{< /g >}}, which installs k3s, a slim Kubernetes distribution, at first boot. Pull requests show only with read access what would change, and only after the merge is the pipeline allowed to write. No keys are stored for AWS and Tailscale: GitHub issues a short-lived credential for each run via {{< g "oidc" >}}OIDC{{< /g >}}, which AWS and Tailscale verify. Budget alerts from AWS and Hetzner warn me before the costs start to hurt.
 
 What mattered most to me was that the server has no open port for administration and that the firewall only allows ping through. Access happens via Tailscale, a private network between my phone and the server that the server establishes on its own. Changes still go through GitHub anyway; Tailscale is only there for checking things and for emergencies.
 
 ## Result
 
-On 8 December, `kubectl get nodes` showed one node in the `Ready` state. Until then, there were admittedly three failed attempts: once AWS permissions were missing, once GitHub had changed the format of its credentials for new repositories, and once Tailscale was missing a setting. Each time, the pipeline stopped cleanly before anything wrong could be created, and the lessons are now in the {{< g "runbook" >}}Runbook{{< /g >}}. Since then, a change means a pull request and a tear-down means one click.
+On 8 December, `kubectl get nodes` showed one node in the `Ready` state. Before that, there were admittedly three failed attempts: once AWS permissions were missing, once GitHub had changed the format of its credentials for new repositories, and once Tailscale was missing a setting. Each time, the pipeline stopped cleanly before anything wrong could be created, and the lessons are now in the {{< g "runbook" >}}Runbook{{< /g >}}. Since then, a change means a pull request and a tear-down means one click.
 
 **What I take from this:** Infrastructure as Code with Terraform in a pipeline (plan on pull request, apply after merge) and OIDC instead of stored cloud keys, where the provider supports it, make changes traceable. A zero-trust access model over an overlay network like Tailscale replaces open management ports. By contrast, first-time setup across multiple providers is hardly testable in advance and needs a runbook.

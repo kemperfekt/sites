@@ -1,6 +1,6 @@
 ---
 title: "WuffChat runs on my cluster"
-description: "How WuffChat came onto its own Kubernetes platform fruehlux via GitOps with Flux and SOPS, and where the chain still caught."
+description: "How WuffChat came to my own Kubernetes platform fruehlux with GitOps with Flux and SOPS, and where the chain still snagged."
 date: 2026-12-09
 draft: false
 textLang: "de"
@@ -18,11 +18,11 @@ On 9 December, WuffChat was meant to run on fruehlux for the first time, my own 
 
 On the dogbot side, that day we built the agent core, along with the chat interface with limits on length and on the number of requests, and a container image. The image is built with every pull request and checked with a short smoke test, just as fruehlux later starts it, and every merge to `main` publishes a new one.
 
-On the fruehlux side, {{< g "flux" >}}Flux{{< /g >}} runs, a {{< g "gitops" >}}GitOps{{< /g >}} tool that looks in the repository every minute and brings the cluster to the state described there. Flux works like a caretaker with a building plan: he goes through the house regularly and puts everything where the plan says it should be, and anyone who wants to change something changes the plan. Flux implements what is on `main`, without asking, and that is why the CI protects exactly this branch. A scheduled job fetches new images and opens a pull request for them itself. If the CI is green, it is merged automatically, and a revert is the rollback. dogbot has no write access to fruehlux. The OpenAI key is encrypted by {{< g "sops" >}}SOPS{{< /g >}}, so it can live in the public repository and only the cluster can read it.
+On the fruehlux side, {{< g "flux" >}}Flux{{< /g >}} runs, a {{< g "gitops" >}}GitOps{{< /g >}} tool that looks in the repository every minute and brings the cluster to the state described there. Flux works like a caretaker with a building plan: they go through the house regularly and put everything where the plan says it should be, and anyone who wants to change something changes the plan. Flux applies whatever is on `main` without asking, and that is why the CI protects exactly this branch. A scheduled job fetches new images and opens a pull request for them itself. If the CI is green, it is merged automatically, and a revert is the rollback. dogbot has no write access to fruehlux. The OpenAI key is encrypted by {{< g "sops" >}}SOPS{{< /g >}}, so it can live in the public repository and only the cluster can read it.
 
 ## Result
 
-At 23:35 I merged the pull request that changes the number of instances in one file from 0 to 1, and shortly afterwards WuffChat was running: my first application of my own on my own platform. Since then, every version on the cluster has had an entry in Git history, and starting or stopping it is a change in one line. WuffChat is not yet reachable from outside, as the public address is still missing.
+At 23:35 I merged the pull request that changes the number of instances in one file from 0 to 1, and shortly afterwards WuffChat was running: my first own application on my own platform. Since then, every version on the cluster has had an entry in Git history, and starting or stopping it is a change in one line. WuffChat is not yet reachable from outside, as the public address is still missing.
 
 To be honest, the chain was not quite smooth: the scheduled job for new images has not yet run on its own.
 
