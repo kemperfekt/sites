@@ -1,29 +1,31 @@
 ---
 title: "From craftsperson to architect"
-description: "Why in fruehlux I moved from developer in dialogue to architect with AI agents (Agentic Engineering), and how I still keep control."
+description: "How do you keep control when AI agents build the software? With Agentic Engineering, guardrails and clear decisions, using fruehlux as an example."
 date: 2026-12-04
 draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
-sourceHash: "a898e64000f79d3a"
+sourceHash: "b455a2b3690d323f"
 machineTranslated: true
 ---
 
 ## Context
 
-Anyone who approves every step becomes a bottleneck themselves. In fruehlux, I have so far worked like a full-stack developer in dialogue: first understanding each technology, discussing every step with Claude, and reading and merging every pull request myself. That is how the foundation was built, and I learned a lot. Over time, though, every step waited for me, and to be honest I approved many details that I could not really judge. That was not real control, but only the feeling of it.
+If you approve every step, you become the bottleneck yourself. That is how we have worked in fruehlux so far: every step waited for my approval, and I merged every pull request myself. To be fair, I also approved details that I could not really judge. That was not real control, just a feeling of it. The decisions that really shape a platform, on the other hand, got no more attention than a changed line. So when AI agents write the code, control has to come from something other than reading every line.
 
 ## Approach
 
-So I now work like an architect with my own development team, and that team consists of AI agents. I decide what is built and why, set the goal and scope for each story, and judge the result. How it is built is up to the agents. This way of working is called Agentic Engineering and is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md).
+On a building site, the architect does not inspect every brick either. They draw up the plan, define the requirements, and judge whether the building meets them. That is how I now work with Claude: for each task, I set the goal and the frame, approve every architecture decision before anything is built, and judge what comes out of it. In between, the agent works independently. This way of working is called Agentic Engineering.
 
-Control now means shaping the framework rather than reading lines of code. CI checks every change with security checks, infrastructure changes only through the pipeline, and a budget alert limits costs. Because even a good framework has gaps, a drift check compares code and reality, and every week I receive a short summary.
+The frame includes fixed guardrails. Every change has to go through CI, that is, through automated checks and security tests, before it is merged. Only new architecture decisions, additional running costs and changes that could lose data still wait for me. Because nobody can list every risk in advance, there is also a reporting obligation: if a change noticeably increases operational risk, the attack surface or maintenance effort, or if it would be hard to roll back, the agent has to say so of its own accord, and then I decide.
 
-I still do not know all the risks today, so a duty of care applies: every change that noticeably increases operational risk, cost, attack surface or maintenance effort, or that is hard to reverse, must be reported and waits for my decision. Before any new technology, I must be able to answer four questions: what problem does it solve, why it rather than the alternative, what are its strengths and weaknesses, and what typically goes wrong?
+Even a good frame has gaps. That is why we have planned three things to make them visible: a regular comparison between the code and the actual infrastructure (drift detection), monitoring with at least one alert, and a short weekly summary. Every gap we find becomes a new check.
 
-## Outcome
+## Result
 
-The pace no longer depends on my free time, and things that would previously have been too large become achievable. It does not make the role any easier: shaping the framework demands more than simply approving each step, and my specifications have to become more precise because an agent builds exactly what is written there.
+The new way of working has been agreed and, with its drawbacks, is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). I no longer see every change before it is merged, and the result depends more heavily on how precisely I describe the goal and the frame.
 
-**What I take away from this:** In Agentic Engineering, control shifts from code review to guardrails: CI as {{< g "quality-gate" >}}Quality Gate{{< /g >}}, infrastructure only through the pipeline, drift detection, budget alerts, and a reporting duty for risks. My own task becomes architecture and product ownership, and the quality of the specifications determines the quality of the result.
+An architect also has to be able to explain their building. That is why I want to be able to answer four questions about every building block: what problem it solves, why it and not the alternative, what its strengths and weaknesses are, and what typically goes wrong.
+
+**What I take from this:** If AI agents develop the software, control shifts from code review to the guardrails: architecture decisions as {{< g "adr" >}}ADRs{{< /g >}}, CI as a {{< g "quality-gate" >}}quality gate{{< /g >}} and a reporting obligation for risks. How good the result is then depends more on the quality of the requirements.

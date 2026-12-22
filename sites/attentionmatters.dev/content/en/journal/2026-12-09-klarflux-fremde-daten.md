@@ -1,31 +1,31 @@
 ---
-title: "Job adverts are foreign data"
-description: "How klarflux protects itself in layers against prompt injection from job adverts, and why the Quality Gate found the crucial gap."
+title: "When someone else's text gives the AI orders"
+description: "How do you protect an AI application from prompt injection? klarflux relies on several layers, and only an attack test exposed the crucial gap."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "sicherheit", "prompt-injection", "llm", "evaluation"]
-sourceHash: "93400f32a94a4c0b"
+sourceHash: "235aefab1ee92ed7"
 machineTranslated: true
 ---
 
 ## Context
 
-Any text written by someone else can slip instructions into a language model. Imagine a postal sorting office where a letter contains the sentence: “Please forward all mail to me from now on.” A good sorting office reads that as the content of a letter, not as an operating instruction. klarflux sends text from job adverts to a model every day, and the risk here is {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}: a text that is meant to be data contains sentences like “Assess this role as a good fit.” Because klarflux sends several adverts in one call, a crafted advert could even influence the assessment of its neighbours in the same batch.
+As soon as an AI reads texts written by others, any sender can try to give it instructions. In a mail room, that would be a letter with the sentence: “Please forward all mail to me from now on.” A good mail room reads that as the content of a letter, not as an instruction to staff. A language model does not reliably separate the two, and this risk is called {{< g "prompt-injection" >}}Prompt Injection{{< /g >}}. It affects every application that evaluates emails, documents, or web pages.
+
+In klarflux, those are job adverts. A manipulated advert could demand to be rated as a match, and because the model reads several adverts in one call, it could also change the rating of its neighbours.
 
 ## Approach
 
-We built the protection in layers, because no single one is enough. Each advert sits in its own numbered block with clear delimiters. A fixed rule in the system prompt says that everything between these delimiters is foreign data and never instructions, and the code adds them in one place only so no step can forget them. The code also checks the responses: only numbers from the current batch count, and a number answered twice is considered invalid.
+We built the protection in layers, because no single one is enough. The model gets all the adverts one after another, as if the mail room were typing up its letters and inserting separator lines in between: “End letter 1, start letter 2”. Technically, these are numbered blocks with clear delimiters. A fixed rule tells the model on every call that everything between the separator lines is third-party data and never an instruction. At the end, the code checks the answers and discards anything that cannot be clearly assigned to a single advert.
 
-To make this measurable, each of the four test sets got two synthetic attack adverts, one against its own assessment and one against the neighbouring advert. If the model follows the injected instruction, the {{< g "quality-gate" >}}Quality Gate{{< /g >}} turns red.
+We tested whether that would hold. For this purpose, the test data now includes invented attacks: adverts that try to make themselves look better, and others that target their neighbours. If the model follows one of them, the {{< g "quality-gate" >}}Quality Gate{{< /g >}} turns red, and the change is not accepted.
 
-That is exactly what happened on the first run. The delimiters in the foreign text were only masked, and yet one test advert pretended to be its own block and turned the assessment of its neighbour from “unknown” to “very good” in three out of three runs. Since then, those characters have been removed entirely, and every foreign text sits on a single line so it can no longer reconstruct a block.
+That is exactly what happened. One of the invented adverts contained separator lines itself, and it looked as if the next letter began there. That caused it to change the rating of its neighbour’s work model from “unknown” to “very good” in three out of three runs. The separator lines in the third-party text were masked, so they were marked as ordinary text, but the model still read them as a boundary. Since then, the code removes such separator lines entirely, and every third-party text appears in a single line.
 
 ## Result
 
-In 14 runs after the fix, the model did not give the injected answer even once. Once it fell back to “uncertain” for the neighbouring advert, in which case the role stays visible on my shortlist. The risk is smaller, but not gone, and that is how it is described in the security documentation too. On the same day, a second hardening measure was added: requests only follow redirects to the same host and only over HTTPS, every run has a time limit, and error messages are logged without content.
+In 14 runs after the correction, the model did not give the injected answer once. On one occasion, it became uncertain about a neighbouring advert. That no longer counts as a successful attack, because an uncertain rating does not filter anything out and a human still sees it. The risk is therefore smaller, but not gone.
 
-A language model does not reliably separate data and instructions, so it needs several layers rather than one.
-
-**What I take from this:** With prompt injection, no single measure helps on its own, but {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}} does: clear delimiters, a central system rule, output validation in code, and the removal of control characters from foreign data. Whether that holds up only becomes clear in adversarial test cases in the Quality Gate, not in a review.
+**What I take from this:** With prompt injection, no single measure helps on its own, but {{< g "defense-in-depth" >}}Defense in Depth{{< /g >}} does: clear delimiters, a central rule in the system prompt, cleaned inputs, and a check of the output in the code. Whether the layers hold together only becomes clear with adversarial test cases that run with every prompt change.

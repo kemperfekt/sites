@@ -4,7 +4,7 @@ description: "From the problem to an AI application: clarify the goal, test feas
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "eafaf9e1ea095f8c"
+sourceHash: "781f2c8c5a41eb00"
 machineTranslated: true
 ---
 
@@ -31,7 +31,7 @@ This holds for a small knowledge base and depends on the model provider caching 
 
 **Where you can see this:**
 
-- [All the knowledge at once]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
+- [Does an AI need to look up its knowledge?]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
 - [All measurements of the comparison (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
 - [Why the AI in klarflux only assesses (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
@@ -53,7 +53,7 @@ My own applications follow the same idea. A job listing can contain hidden instr
 
 - [First the yardstick, then the prompt]({{< relref "/journal/2026-12-09-wuffchat-testset-und-prompt" >}})
 - [Current figures for WuffChat]({{< relref "/wuffchat#performance" >}})
-- [Job adverts are foreign data]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
+- [When someone else's text gives the AI orders]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
 - [Privacy from the first commit (ADR-0011)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
 
 ## How does a prototype become stable operation? {#betrieb}

@@ -1,29 +1,29 @@
 ---
-title: "All the knowledge at once"
-description: "A spike compares knowledge in context with looking things up via a tool (similar to RAG): the same quality, half the response time."
+title: "Does an AI need to look up its knowledge?"
+description: "Does a chatbot need RAG, or can its knowledge fit in the context? A spike with WuffChat shows the same quality at half the response time, and where the limit lies."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "openai", "rag", "spike", "adr", "prompt-caching"]
-sourceHash: "a52241edec82e641"
+sourceHash: "3eb57c704309f3fc"
 machineTranslated: true
 ---
 
 ## Context
 
-Without a vector database in the MVP, it was open how WuffChat gets to its knowledge. Either the model reads the whole knowledge base with every answer, or it looks up individual entries selectively via a tool, similar to Retrieval-Augmented Generation, or RAG for short. In kitchen terms: either the whole cookbook lies open next to the hob, or for each dish someone goes to the archive and fetches the matching recipe.
+A chatbot that is meant to know its way around a specialist area needs access to that knowledge. There are two ways to do this, like in a kitchen: either the whole cookbook lies open next to the hob, or for every dish someone goes to the archive and fetches the right recipe. The second approach is similar to what is known in AI applications as Retrieval-Augmented Generation, or RAG for short. It is worthwhile when the archive is large. But WuffChat’s knowledge base only has 58 entries, so it was unclear whether we needed an archive at all.
 
 ## Approach
 
-We clarified this in a {{< g "spike" >}}Spike{{< /g >}}, in other words a short experiment with a fixed time frame for exactly this one question. Variant A gets the whole knowledge base, around 52,000 tokens, in the instructions. Variant B only sees a directory of the 58 entries and fetches the relevant ones using two tools. Both ran twice across 15 scenarios from the {{< g "testset" >}}Testset{{< /g >}}, and we measured quality, response time and cost per conversation.
+To clarify this, we built and compared both approaches, in a {{< g "spike" >}}Spike{{< /g >}}, that is, a short experiment for exactly one question. In the first approach, the model reads the whole knowledge base with every answer, which is about 52,000 tokens. In the second, it only sees a directory and fetches the relevant entries using tools. Both ran through the same 15 scenarios twice, and we measured quality, response time and costs.
 
 ## Result
 
-The quality was the same within the margin of variation, 57 and 56 per cent versus 58 and 51 per cent. In terms of response time, Variant A was clearly ahead: just under two seconds median versus about 3.7 seconds, because Variant B needs one or two extra rounds for each answer to look things up. Thanks to the prompt cache, the costs were similar for both. However, the cache only lasts a few minutes, so with little traffic almost every conversation starts with a more expensive first call.
+With the open cookbook, it was faster, and the result was just as good. A response took just under two seconds at the median; with lookup, it was 3.5 to 3.7 seconds, because each trip to the archive means an extra round with the model.
 
-We chose Variant A ([ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)), because it is faster and does away with any lookup code that someone would have to maintain. The {{< g "adr" >}}ADR{{< /g >}} also says when we will revisit the question: if the knowledge base grows to around 100,000 tokens.
+On quality, both were on a par within the usual variation: 57 and 56 percent of the criteria were met with the full knowledge base, 58 and 51 percent with lookup. The costs were similar too. Those values are still not good. But that was mainly due to the preliminary instructions, not to the way the model gets to its knowledge.
 
-The model reads all the knowledge with every answer. That only works well because the prompt cache reuses the same beginning each time.
+So I decided on the simpler approach, which also does without extra code for lookup. It has two limits, which we have set out in [ADR-009](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md). It only remains economical as long as the provider caches the same opening part of the request every time (Prompt Caching). And if the knowledge base grows beyond about 100,000 tokens, we will ask the question again.
 
-**What I take from this:** for a small, stable knowledge base, context stuffing with prompt caching is simpler and faster than RAG or tool calling. A spike with a fixed time frame and a threshold for reassessment in the ADR turn a gut feeling into something measurable.
+**What I take from this:** For a small, stable knowledge base, the full context with Prompt Caching is simpler and faster than looking things up via Tool Calling. A spike with the same test cases for both variants makes the decision measurable, and a threshold in the {{< g "adr" >}}ADR{{< /g >}} says when it needs to come back to the table.

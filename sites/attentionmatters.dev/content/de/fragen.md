@@ -29,7 +29,7 @@ Das gilt für eine kleine Wissensbasis und hängt davon ab, dass der Modellanbie
 
 **Woran man das sieht:**
 
-- [Das ganze Wissen auf einmal]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
+- [Muss eine KI ihr Wissen nachschlagen?]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
 - [Alle Messwerte zum Vergleich (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
 - [Warum die KI bei klarflux nur urteilt (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
@@ -51,7 +51,7 @@ Auch meine eigenen Anwendungen folgen diesem Gedanken. Eine Stellenanzeige kann 
 
 - [Erst der Maßstab, dann der Prompt]({{< relref "/journal/2026-12-09-wuffchat-testset-und-prompt" >}})
 - [Aktuelle Zahlen zu WuffChat]({{< relref "/wuffchat#performance" >}})
-- [Stellenanzeigen sind fremde Daten]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
+- [Wenn ein fremder Text der KI Befehle gibt]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
 - [Datenschutz ab dem ersten Commit (ADR-0011)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
 
 ## Wie wird aus einem Prototyp ein stabiler Betrieb? {#betrieb}
