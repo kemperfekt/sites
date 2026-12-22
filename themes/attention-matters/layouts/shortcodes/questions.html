@@ -1,0 +1,8 @@
+{{- /* The questions of content/<lang>/fragen.md as rows; the headings there are the only source. */ -}}
+{{- with site.GetPage "/fragen" -}}
+<section class="block" id="questions">
+  <div class="sec-h"><h2>{{ $.Get "title" }}</h2></div>
+  {{ with $.Inner }}<div class="intro">{{ $.Page.RenderString (dict "display" "block") . }}</div>{{ end }}
+  {{ partial "question-rows.html" . }}
+</section>
+{{- end -}}

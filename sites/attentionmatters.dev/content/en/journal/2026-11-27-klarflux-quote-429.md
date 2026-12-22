@@ -6,13 +6,13 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
-sourceHash: "4602add0832326dc"
+sourceHash: "dc71dbc61abfd507"
 machineTranslated: true
 ---
 
 ## Context
 
-An architectural decision is only decided once the first real call works. For assessing new roles in klarflux, I wanted to use Claude Haiku via Vertex AI, that is, via Google’s AI platform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0021-ai-model-access.md)). It seemed elegant, because passwordless sign-in with Google was already in place, processing would have stayed in the EU, and no further provider would have been needed.
+An architectural decision is only decided once the first real call works. For assessing new roles in klarflux, I wanted to use Claude Haiku via Vertex AI, that is, via Google’s AI platform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). It seemed elegant, because passwordless sign-in with Google was already in place, processing would have stayed in the EU, and no further provider would have been needed.
 
 It was like a new building whose plans have been approved and whose pipes are already laid. Whether the network operator actually switches on the electricity only becomes clear when you flip the switch for the first time.
 
@@ -20,7 +20,7 @@ It was like a new building whose plans have been approved and whose pipes are al
 
 Every request came back with `429 RESOURCE_EXHAUSTED`, and that was not because of too many requests. A new Google Cloud project simply has no quota for partner models such as Anthropic. I applied for one, and Google rejected it because the project and billing account were still too new.
 
-So on the same day we switched to the Anthropic API, with prepaid credit and a spending limit in the console as a hard boundary ([ADR-0022](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0022-anthropic-api-for-role-fit.md)). That does mean there is now an API key as a secret, and processing is no longer necessarily kept in the EU, which I still consider acceptable for my personal use. We rolled back the changes in Google Cloud again so that no unused permissions are left lying around there.
+So on the same day we switched to the Anthropic API, with prepaid credit and a spending limit in the console as a hard boundary ([ADR-0022](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0022-anthropic-api-for-role-fit.md)). That does mean there is now an API key as a secret, and processing is no longer necessarily kept in the EU, which I still consider acceptable for my personal use. We rolled back the changes in Google Cloud again so that no unused permissions are left lying around there.
 
 ## Result
 

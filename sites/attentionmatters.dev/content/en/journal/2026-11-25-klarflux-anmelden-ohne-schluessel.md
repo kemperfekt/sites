@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "google", "github-actions", "sicherheit", "workload-identity-federation"]
-sourceHash: "6658be19b4d02303"
+sourceHash: "a416537adf1c29fd"
 machineTranslated: true
 ---
 
@@ -22,7 +22,7 @@ I set it up from my smartphone, and a few things snagged along the way. Drive do
 
 ## Outcome
 
-There is no key lying around that could be stolen, and therefore none that I need to protect or renew. The stumbling blocks are now in the [guide](https://github.com/kemperfekt/klarflux/blob/main/docs/setup-google.md), and the access check now fails when it is supposed to fail.
+There is no key lying around that could be stolen, and therefore none that I need to protect or renew. The stumbling blocks are now in the [guide](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/setup-google.md), and the access check now fails when it is supposed to fail.
 
 The ID is only valid for a single run, so if someone intercepts it, there is not much they can do with it.
 

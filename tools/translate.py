@@ -40,8 +40,8 @@ Translate into natural, plain English (British spelling) in the same voice.
 The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
-  Translate only the values of these keys: title, description, lead, lab,
-  storyLabel, story, about, outcome, label, text, summary, alt, note, source,
+  Translate only the values of these keys: title, description, question, lead, lab,
+  why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
   and under architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).
@@ -101,6 +101,18 @@ def keys(text: str) -> list[str]:
     return re.findall(r"^([A-Za-z]\w*):", front(text), re.M)
 
 
+def keep_slug(text: str, target: Path) -> str:
+    """Keep the address of an English page that already exists (e.g. /en/about/)."""
+    if not target.exists():
+        return text
+    slug = re.search(r"^slug: .*$", front(target.read_text("utf-8")), re.M)
+    match = FRONT.match(text)
+    if not slug or not match:
+        return text
+    head = re.sub(r"^slug: .*$", lambda _: slug.group(0), match.group(1), flags=re.M)
+    return f"---\n{head}\n---\n" + text[match.end() :]
+
+
 def translate(text: str, key: str) -> str:
     payload = {"model": MODEL, "instructions": PROMPT, "input": text, "store": False}
     request = urllib.request.Request(
@@ -146,7 +158,7 @@ def main() -> int:
             print(f"{name}: front matter keys changed, not written", file=sys.stderr)
             return 1
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(with_hash(result, fingerprint(source)), "utf-8")
+        target.write_text(with_hash(keep_slug(result, target), fingerprint(source)), "utf-8")
         print(f"translated {name}")
     return 0
 

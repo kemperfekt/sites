@@ -72,13 +72,20 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .contact svg { width: 16px; height: 16px; }
 
 /* Home: claim, lead, profile card */
-.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; gap: var(--space-12); align-items: start; padding: var(--space-16) 0 var(--space-8); }
+/* Home: text and questions on the left, profile card beside both; one column on narrow screens in the order text, questions, card */
+.home { display: grid; grid-template-columns: minmax(0, 1fr) 22rem; column-gap: var(--space-12); padding-top: var(--space-16); }
+.home > * { grid-column: 1 / -1; }
+.home .hero-grid { display: contents; }
+.home .hero { grid-column: 1; grid-row: 1; }
+.home #questions { grid-column: 1; grid-row: 2; }
+.home .profile { grid-column: 2; grid-row: 1 / span 2; align-self: start; }
 .hero h1 { font-size: clamp(2.25rem, 4.4vw, 3.5rem); line-height: 1.05; letter-spacing: -0.02em; margin: 0 0 var(--space-6); }
 .hero h1 .g { background: var(--am-bridge); -webkit-background-clip: text; background-clip: text; color: transparent; }
 .hero p { margin: 0 0 var(--space-4); color: var(--tx2); }
 .hero details.more { margin-top: var(--space-2); max-width: 40rem; }
 .hero details.more p { color: var(--tx); }
-.hero .lead { font-size: var(--text-lg); line-height: 1.55; color: var(--tx); }
+.hero .ask { font: 800 1.5rem/1.3 var(--font-wordmark); margin: 0 0 var(--space-3); }
+.hero .lead { font-size: 1.1rem; line-height: 1.55; color: var(--tx); }
 .profile { background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); padding: var(--space-6); box-shadow: var(--lift); }
 .profile-head { display: flex; align-items: center; gap: var(--space-4); margin-bottom: var(--space-4); }
 .profile-head h2 { margin: 0; font: 800 1.35rem var(--font-wordmark); }
@@ -104,6 +111,11 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .sec-h a { font-weight: 600; font-size: 0.95rem; color: var(--tx2); text-decoration: none; padding: 10px 0 10px 16px; }
 .intro p { margin: 0 0 var(--space-4); color: var(--tx2); max-width: var(--content-width); }
 
+/* Questions from practice: anchors clear of the top bar */
+.questions-page .prose h2, .questions-page .prose h3 { scroll-margin-top: 5rem; }
+.questions-page .prose h2 { margin-top: var(--space-12); }
+#erfahrung { scroll-margin-top: 5rem; }
+
 /* Project tiles: colour line, tinted field with the mark, text */
 .tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: var(--space-4); }
 .tile { position: relative; display: flex; flex-direction: column; background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); overflow: hidden; box-shadow: var(--lift); text-decoration: none; transition: transform 0.15s ease; }
@@ -115,7 +127,6 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .tile-name { display: flex; justify-content: space-between; align-items: center; font: 800 1.3rem var(--font-wordmark); }
 .chev { flex: none; display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: color-mix(in srgb, var(--t) 22%, var(--card)); font: 400 1rem var(--font-body); color: var(--tx); }
 .tile-text { color: var(--tx2); font-size: 0.98rem; line-height: 1.45; }
-.tags { margin-top: var(--space-2); font: 400 0.8rem var(--font-code); color: var(--mu); }
 @media (prefers-color-scheme: dark) {
   .art { background: radial-gradient(closest-side, color-mix(in srgb, var(--t) 38%, transparent), transparent) center / 180px 140px no-repeat, var(--color-mark-field); --mark-cutout: var(--color-mark-field); }
   .art svg, .banner .bm svg { filter: drop-shadow(0 0 14px color-mix(in srgb, var(--t) 50%, transparent)); }
@@ -283,9 +294,20 @@ footer a { color: var(--tx2); }
 /* Tab bar: phones only */
 .tabbar { display: none; }
 
+/* Narrow header: labels stay on one line, the contact button shows its icon only */
+.seg a, .wordmark { white-space: nowrap; }
+@media (max-width: 62rem) {
+  .contact { width: 40px; padding: 0; justify-content: center; }
+  .contact span { display: none; }
+}
+
 @media (max-width: 52rem) {
-  .hero-grid, .cols { grid-template-columns: 1fr; gap: var(--space-6); }
-  .hero-grid { padding: var(--space-6) 0 0; }
+  .cols { grid-template-columns: 1fr; gap: var(--space-6); }
+  .home { display: flex; flex-direction: column; padding-top: var(--space-6); }
+  .home > * { order: 3; }
+  .home .hero { order: 0; }
+  .home #questions { order: 1; }
+  .home .profile { order: 2; align-self: stretch; margin-top: var(--space-6); }
   .seg { display: none; }
 }
 

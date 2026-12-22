@@ -10,7 +10,7 @@ tags: ["klarflux", "ki", "claude", "google", "vertex-ai", "adr"]
 
 ## Kontext
 
-Eine Architekturentscheidung ist erst entschieden, wenn der erste echte Aufruf funktioniert. Für die Bewertung neuer Stellen in klarflux wollte ich Claude Haiku über Vertex AI nutzen, also über Googles KI-Plattform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0021-ai-model-access.md)). Das wirkte elegant, weil die schlüssellose Anmeldung bei Google schon stand, die Verarbeitung in der EU geblieben wäre und kein weiterer Anbieter nötig gewesen wäre.
+Eine Architekturentscheidung ist erst entschieden, wenn der erste echte Aufruf funktioniert. Für die Bewertung neuer Stellen in klarflux wollte ich Claude Haiku über Vertex AI nutzen, also über Googles KI-Plattform ([ADR-0021](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0021-ai-model-access.md)). Das wirkte elegant, weil die schlüssellose Anmeldung bei Google schon stand, die Verarbeitung in der EU geblieben wäre und kein weiterer Anbieter nötig gewesen wäre.
 
 Es war wie bei einem Neubau, dessen Plan genehmigt ist und dessen Leitungen schon liegen. Ob der Netzbetreiber den Strom tatsächlich freischaltet, zeigt sich aber erst beim ersten Einschalten.
 
@@ -18,7 +18,7 @@ Es war wie bei einem Neubau, dessen Plan genehmigt ist und dessen Leitungen scho
 
 Jeder Aufruf kam mit `429 RESOURCE_EXHAUSTED` zurück, und das lag nicht an zu vielen Anfragen. Ein neues Google-Cloud-Projekt hat für Modelle von Partnern wie Anthropic schlicht keine Quote. Ich habe eine beantragt, und Google hat abgelehnt, weil Projekt und Abrechnungskonto noch zu neu waren.
 
-Am selben Tag haben wir deshalb auf die Anthropic-API umgestellt, mit Prepaid-Guthaben und einem Ausgabenlimit in der Konsole als harter Grenze ([ADR-0022](https://github.com/kemperfekt/klarflux/blob/main/docs/adr/0022-anthropic-api-for-role-fit.md)). Dafür gibt es nun doch einen API-Schlüssel als Secret, und die Verarbeitung bleibt nicht zwingend in der EU, was ich für meine persönliche Nutzung vertretbar finde. Die Änderungen in Google Cloud haben wir wieder zurückgebaut, damit dort keine ungenutzten Berechtigungen liegen bleiben.
+Am selben Tag haben wir deshalb auf die Anthropic-API umgestellt, mit Prepaid-Guthaben und einem Ausgabenlimit in der Konsole als harter Grenze ([ADR-0022](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0022-anthropic-api-for-role-fit.md)). Dafür gibt es nun doch einen API-Schlüssel als Secret, und die Verarbeitung bleibt nicht zwingend in der EU, was ich für meine persönliche Nutzung vertretbar finde. Die Änderungen in Google Cloud haben wir wieder zurückgebaut, damit dort keine ungenutzten Berechtigungen liegen bleiben.
 
 ## Ergebnis
 

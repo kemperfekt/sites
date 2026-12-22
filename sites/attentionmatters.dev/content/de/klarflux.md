@@ -1,6 +1,6 @@
 ---
 title: "klarflux"
-outcome: "KI-gestützte Jobsuche mit System."
+outcome: "Findet unter sehr vielen Stellenanzeigen die wenigen, die passen."
 story:
   - label: "Ausgangslage"
     text: "Ich will zur richtigen Zeit mit den richtigen Leuten am richtigen Ort sein."

@@ -49,7 +49,7 @@ weight = 1
 [languages.de.menus.main.params]
 icon = "home"
 [[languages.de.menus.main]]
-name = "Projekte"
+name = "Anwendungen"
 url = "/de/projekte/"
 weight = 2
 [languages.de.menus.main.params]
@@ -92,7 +92,7 @@ weight = 1
 [languages.en.menus.main.params]
 icon = "home"
 [[languages.en.menus.main]]
-name = "Projects"
+name = "Applications"
 url = "/en/projects/"
 weight = 2
 [languages.en.menus.main.params]
@@ -123,19 +123,16 @@ stance = ""
 
 [[params.projects]]
 name = "fruehlux"
-tags = ["Kubernetes", "Terraform", "GitOps"]
 mark = "fruehlux"
 page = "/fruehlux"
 
 [[params.projects]]
 name = "klarflux"
-tags = ["LLM engineering", "Evaluation", "Python"]
 mark = "klarflux"
 page = "/klarflux"
 
 [[params.projects]]
 name = "halokline"
-tags = ["Local LLMs", "Fine-tuning", "Evaluation"]
 mark = "halokline"
 page = "/halokline"
 # No running experiment yet: the tile shows "In Vorbereitung".
@@ -143,7 +140,6 @@ preparing = true
 
 [[params.projects]]
 name = "WuffChat"
-tags = ["AI agent", "OpenAI API", "Evaluation"]
 mark = "wuffchat"
 page = "/wuffchat"
 
