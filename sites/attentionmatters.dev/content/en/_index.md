@@ -29,12 +29,12 @@ experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "a5c956dcafa26b7a"
+sourceHash: "9705c512ab27216f"
 machineTranslated: true
 ---
 
 {{< questions title="Questions from practice" >}}
-Software is there to solve problems in companies. On the way there I keep meeting the same questions. This is how I deal with them.
+How do we develop good software with AI? How do we make sure that it works reliably and can be operated securely? Here I share my experience and show how I answer these questions.
 {{< /questions >}}
 
 {{< section id="projects" title="Applications" projects="true" >}}

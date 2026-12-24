@@ -32,7 +32,7 @@ experience:
 ---
 
 {{< questions title="Fragen aus der Praxis" >}}
-Software ist dafür da, Probleme im Unternehmen zu lösen. Auf dem Weg dorthin begegnen mir immer wieder dieselben Fragen. So gehe ich damit um.
+Wie entwickeln wir mit KI gute Software? Wie stellen wir sicher, dass sie zuverlässig funktioniert und sicher betrieben werden kann? Hier teile ich meine Erfahrungen und zeige, wie ich diese Fragen beantworte.
 {{< /questions >}}
 
 {{< section id="projects" title="Anwendungen" projects="true" >}}
