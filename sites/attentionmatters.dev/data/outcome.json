@@ -10,23 +10,23 @@
       }
     },
     "lead_time": {
-      "average_30d_minutes": 54,
-      "deployments_30d": 51,
+      "average_30d_minutes": 58,
+      "deployments_30d": 52,
       "dora_level": "elite",
       "dora_source": "DORA State of DevOps report 2024",
-      "last_minutes": 3
+      "last_minutes": 255
     },
     "status": "up"
   },
   "klarflux": {
     "days_to_application": 3,
-    "last_run": "2026-12-23",
+    "last_run": "2026-12-24",
     "precision_percent": 12,
     "recall_estimated": true,
     "recall_percent": null,
     "status": "up"
   },
-  "updated": "2026-12-23",
+  "updated": "2026-12-24",
   "wuffchat": {
     "checks": {
       "ai_notice": true,
