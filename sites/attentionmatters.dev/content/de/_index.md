@@ -8,7 +8,7 @@ question: "Was geht mit KI?"
 lead:
   - "Künstliche Intelligenz verschiebt die Grenzen dessen, was wir mit unserem Wissen und unserer Arbeitszeit erreichen können. Gestern noch Expertenwissen, haben wir KI heute selbst in der Hand."
   - "Prototypen sind schnell gebaut und schaffen kurzfristig Wirkung. Wie man KI dauerhaft, sicher und zuverlässig in die Prozesse eines Unternehmens integriert, ist damit noch nicht beantwortet."
-  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. In meinen bisherigen Festanstellungen habe ich erlebt, worauf es dabei ankommt. Heute übertrage ich diese Erfahrung auf KI und suche eine langfristige Festanstellung, in der ich gemeinsam mit einem Team KI sinnvoll in Unternehmensprozesse integrieren kann."
+  - "Genau an dieser Schnittstelle arbeite ich am liebsten: dort, wo Software im Unternehmen ankommen und den Menschen die Arbeit erleichtern soll. Bei Arbeitgebern wie Freightos, Haufe und JobRad habe ich Plattformen weltweit eingeführt, Produkte auf den Markt gebracht und Abläufe digitalisiert. Als Nächstes möchte ich mit einem Team dasselbe für KI erreichen, am liebsten langfristig und in Festanstellung."
 storyLabel: "Warum eigene Anwendungen?"
 story:
   - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Deshalb habe ich Attention Matters als persönliches Engineering-Labor aufgebaut. Hier erprobe ich neue Technologien an eigenen Anwendungen und dokumentiere, was funktioniert und wo die Grenzen liegen."

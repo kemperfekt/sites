@@ -8,7 +8,7 @@ question: "What can AI do for us now?"
 lead:
   - "Artificial intelligence is shifting the limits of what we can achieve with our knowledge and our working time. Yesterday it was expert knowledge; today we hold AI in our own hands."
   - "Prototypes are quickly built and have a short-term effect. How to integrate AI into a company’s processes permanently, securely and reliably is a question they do not answer."
-  - "Making software useful for companies is my profession. In my previous employed positions I experienced what matters. Today I am applying this experience to AI and am looking for a long-term permanent position in which I can work with a team to integrate AI sensibly into business processes."
+  - "This is exactly where I like to work most: where software has to take hold in a company and make people’s work easier. With employers such as Freightos, Haufe and JobRad I have introduced platforms worldwide, brought products to market and digitalised processes. Next I would like to achieve the same for AI together with a team, ideally long term and as a permanent employee."
 storyLabel: "Why my own applications?"
 story:
   - "I am interested in what we can create with AI when we understand enough to take responsibility for the result as well. That is why I set up Attention Matters as a personal engineering lab. Here I try out new technologies on my own applications and document what works and where the limits are."
@@ -28,7 +28,7 @@ experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "a7d21c605d2477ea"
+sourceHash: "50cdcb2c66b9d3cb"
 machineTranslated: true
 ---
 
