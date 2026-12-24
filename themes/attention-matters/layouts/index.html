@@ -8,7 +8,7 @@
     {{ with .Params.question }}<h2 class="ask">{{ . }}</h2>{{ end }}
     {{ range .Params.lead }}<p class="lead">{{ . }}</p>{{ end }}
   </div>
-  {{ with .Params.about }}
+  {{ with .Params.card }}
   <aside class="profile" id="about">
     <div class="profile-head">{{ partial "avatar.html" . }}<h2>{{ site.Params.author }}</h2></div>
     <div class="profile-text">{{ range . }}<p>{{ . }}</p>{{ end }}{{ with site.GetPage "/ueber-mich" }}<p><a class="more-link" href="{{ .RelPermalink }}">{{ T "moreAbout" }} ›</a></p>{{ end }}</div>

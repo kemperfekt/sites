@@ -8,7 +8,8 @@ question: "Was geht mit KI?"
 lead:
   - "Künstliche Intelligenz verschiebt die Grenzen dessen, was wir mit unserem Wissen und unserer Arbeitszeit erreichen können. Gestern noch Expertenwissen, haben wir KI heute selbst in der Hand."
   - "Prototypen sind schnell gebaut und schaffen kurzfristig Wirkung. Wie man KI dauerhaft, sicher und zuverlässig in die Prozesse eines Unternehmens integriert, ist damit noch nicht beantwortet."
-  - "Software für Unternehmen nutzbar zu machen, ist mein Beruf. In meinen bisherigen Festanstellungen habe ich erlebt, worauf es dabei ankommt. Heute übertrage ich diese Erfahrung auf KI und suche eine langfristige Festanstellung, in der ich gemeinsam mit einem Team KI sinnvoll in Unternehmensprozesse integrieren kann."
+  - "Für meine bisherigen Arbeitgeber habe ich gemeinsam mit Kunden Lösungen entwickelt, Software in Unternehmen eingeführt und dafür gesorgt, dass sie wirkt."
+  - "Mit Attention Matters erforsche ich den Einsatz von KI in der Softwareentwicklung. Ich entwickle Anwendungen mit KI und betreibe sie auf meiner eigenen Cloud-Plattform."
 storyLabel: "Warum eigene Anwendungen?"
 story:
   - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Deshalb habe ich Attention Matters als persönliches Engineering-Labor aufgebaut. Hier erprobe ich neue Technologien an eigenen Anwendungen und dokumentiere, was funktioniert und wo die Grenzen liegen."
@@ -18,11 +19,13 @@ contact:
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
+card:
+  - "Meine Stärke liegt an der Schnittstelle zwischen Kunden und Technologie. Ich kläre, was Menschen brauchen, und entwickle gemeinsam mit technischen Teams die passenden Lösungen."
+  - "Ich suche eine Festanstellung in einem agilen Umfeld, nah an der Technologie, um Probleme zu lösen und Ziele zu erreichen."
 about:
-  - "In meinem bisherigen Berufsleben habe ich Software in Unternehmen nutzbar gemacht, damit Menschen dort mit weniger Aufwand mehr erreichen. Ich habe globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
-  - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. An eigenen KI-Anwendungen vertiefe ich heute meine technische Erfahrung."
-  - "Am Anfang steht für mich ein gemeinsames Ziel, und am Ende entscheiden Menschen."
-seeking: "Für meine nächste berufliche Aufgabe suche ich eine Festanstellung, in der ich meine Erfahrung und mein Wissen über KI gemeinsam mit einem Team einbringen kann."
+  - "Schon immer zieht es mich an die Schnittstelle zwischen Kunden und Unternehmen. Gerade bei der Einführung von Software knirscht es hier häufig. Der Fokus liegt auf der Lösung, während das eigentliche Problem und die Bedürfnisse der Menschen aus dem Blick geraten."
+  - "Genau hier liegt Potenzial. Meine Stärke ist es, unterschiedliche Perspektiven zu verstehen, zwischen fachlichen Anforderungen und technischen Möglichkeiten zu übersetzen und die Energie aus Konflikten auf ein gemeinsames Ziel zu richten."
+seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich meine technische Kompetenz und meine Erfahrung im Umgang mit Kunden einsetzen kann, um komplexe Software erfolgreich in Unternehmen zu bringen."
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
@@ -31,7 +34,7 @@ experience:
 ---
 
 {{< questions title="Fragen aus der Praxis" >}}
-Jede Anwendung beginnt mit einer Frage und nicht mit einer Technologie. Hier steht, wie ich sie beantworte und woran man das sieht.
+Wie entwickeln wir mit KI gute Software? Wie stellen wir sicher, dass sie zuverlässig funktioniert und sicher betrieben werden kann? Hier teile ich meine Erfahrungen und zeige, wie ich diese Fragen beantworte.
 {{< /questions >}}
 
 {{< section id="projects" title="Anwendungen" projects="true" >}}
