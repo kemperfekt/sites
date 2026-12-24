@@ -23,7 +23,7 @@ about:
   - "In meinem bisherigen Berufsleben habe ich Software in Unternehmen nutzbar gemacht, damit Menschen dort mit weniger Aufwand mehr erreichen. Ich habe globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
   - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. An eigenen KI-Anwendungen vertiefe ich heute meine technische Erfahrung."
   - "Am Anfang steht für mich ein gemeinsames Ziel, und am Ende entscheiden Menschen."
-seeking: "Ich suche eine Festanstellung mit Menschen, die etwas erreichen wollen: die ein klares Ziel haben, gemeinsam darauf hinarbeiten und dabei über sich hinauswachsen."
+seeking: "Ich suche eine Festanstellung in einem agilen Umfeld, in dem wir gemeinsam Ziele setzen und etwas bewegen. Ich möchte nah an der Technologie arbeiten und gerne auch an der Schnittstelle zum Kunden."
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
