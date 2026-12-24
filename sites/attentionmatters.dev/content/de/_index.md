@@ -8,7 +8,7 @@ question: "Was geht mit KI?"
 lead:
   - "Künstliche Intelligenz verschiebt die Grenzen dessen, was wir mit unserem Wissen und unserer Arbeitszeit erreichen können. Gestern noch Expertenwissen, haben wir KI heute selbst in der Hand."
   - "Prototypen sind schnell gebaut und schaffen kurzfristig Wirkung. Wie man KI dauerhaft, sicher und zuverlässig in die Prozesse eines Unternehmens integriert, ist damit noch nicht beantwortet."
-  - "Genau an dieser Schnittstelle arbeite ich am liebsten: dort, wo Software im Unternehmen ankommen und den Menschen die Arbeit erleichtern soll. Bei Arbeitgebern wie Freightos, Haufe und JobRad habe ich Plattformen weltweit eingeführt, Produkte auf den Markt gebracht und Abläufe digitalisiert. Als Nächstes möchte ich mit einem Team dasselbe für KI erreichen, am liebsten langfristig und in Festanstellung."
+  - "Genau an dieser Schnittstelle arbeite ich am liebsten: dort, wo Software im Unternehmen ankommen und den Menschen die Arbeit erleichtern soll. Bei Arbeitgebern wie Freightos, Haufe und JobRad habe ich Plattformen weltweit eingeführt, Produkte auf den Markt gebracht und Abläufe digitalisiert. Hier auf Attention Matters erforsche ich, was mit KI möglich ist, und entwickle dafür eigene Anwendungen."
 storyLabel: "Warum eigene Anwendungen?"
 story:
   - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Deshalb habe ich Attention Matters als persönliches Engineering-Labor aufgebaut. Hier erprobe ich neue Technologien an eigenen Anwendungen und dokumentiere, was funktioniert und wo die Grenzen liegen."
@@ -22,7 +22,7 @@ about:
   - "In meinem bisherigen Berufsleben habe ich Software in Unternehmen nutzbar gemacht, damit Menschen dort mit weniger Aufwand mehr erreichen. Ich habe globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
   - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. An eigenen KI-Anwendungen vertiefe ich heute meine technische Erfahrung."
   - "Am Anfang steht für mich ein gemeinsames Ziel, und am Ende entscheiden Menschen."
-seeking: "Für meine nächste berufliche Aufgabe suche ich eine Festanstellung, in der ich meine Erfahrung und mein Wissen über KI gemeinsam mit einem Team einbringen kann."
+seeking: "Für meine nächste berufliche Aufgabe suche ich eine Festanstellung, in der ich meine Erfahrung und mein Wissen über KI in ein Team einbringen kann."
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
