@@ -23,10 +23,9 @@ card:
   - "Meine Stärke liegt an der Schnittstelle zwischen Kunden und Technologie. Ich kläre, was Menschen brauchen, und entwickle gemeinsam mit technischen Teams die passenden Lösungen."
   - "Ich suche eine Festanstellung in einem agilen Umfeld, nah an der Technologie, um Probleme zu lösen und Ziele zu erreichen."
 about:
-  - "In meinem bisherigen Berufsleben habe ich Software in Unternehmen nutzbar gemacht, damit Menschen dort mit weniger Aufwand mehr erreichen. Ich habe globale Kunden gewonnen, Software weltweit eingeführt und Unternehmen auf dem Weg zu einer neuen Arbeitsweise begleitet: in der Logistik, im Kundenservice, in der Games-Branche und im Leasing."
-  - "Ich verbinde die Menschen, die eine Lösung brauchen, mit denen, die sie entwickeln. Dabei übersetze ich fachliche Anforderungen in technische Entscheidungen und prüfe, ob die Lösung das vereinbarte Ziel erreicht. An eigenen KI-Anwendungen vertiefe ich heute meine technische Erfahrung."
-  - "Am Anfang steht für mich ein gemeinsames Ziel, und am Ende entscheiden Menschen."
-seeking: "Ich suche eine Festanstellung in einem agilen Umfeld, in dem wir gemeinsam Ziele setzen und etwas bewegen. Ich möchte nah an der Technologie arbeiten und gerne auch an der Schnittstelle zum Kunden."
+  - "Schon immer zieht es mich an die Schnittstelle zwischen Kunden und Unternehmen. Gerade bei der Einführung von Software knirscht es hier häufig. Der Fokus liegt auf der Lösung, während das eigentliche Problem und die Bedürfnisse der Menschen aus dem Blick geraten."
+  - "Genau hier liegt Potenzial. Meine Stärke ist es, unterschiedliche Perspektiven zu verstehen, zwischen fachlichen Anforderungen und technischen Möglichkeiten zu übersetzen und die Energie aus Konflikten auf ein gemeinsames Ziel zu richten."
+seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich meine technische Kompetenz und meine Erfahrung im Umgang mit Kunden einsetzen kann, um komplexe Software erfolgreich in Unternehmen zu bringen."
 experienceLabel: "Was ich mitbringe"
 experience:
   - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."

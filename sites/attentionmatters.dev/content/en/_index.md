@@ -23,16 +23,15 @@ card:
   - "My strength lies at the interface between customers and technology. I find out what people need and develop the right solutions together with technical teams."
   - "I am looking for a permanent position in an agile environment, close to the technology, to solve problems and achieve goals."
 about:
-  - "In my career so far I have made software useful in companies, so that people there achieve more with less effort. I have won global customers, introduced software worldwide and supported companies on their way to a new way of working: in logistics, customer service, the games industry and leasing."
-  - "I connect the people who need a solution with those who develop it. I translate business requirements into technical decisions and check whether the solution reaches the agreed goal. With AI applications of my own I am deepening my technical experience today."
-  - "For me, it starts with a shared goal, and in the end people decide."
-seeking: "I am looking for a permanent position in an agile environment in which we set goals together and get things moving. I want to work close to the technology and, gladly, also at the interface to the customer."
+  - "I have always been drawn to the interface between customers and companies. Especially when software is introduced, there is often friction here. The focus is on the solution, while the actual problem and people’s needs drop out of sight."
+  - "This is exactly where the potential lies. My strength is understanding different perspectives, translating between business requirements and technical possibilities, and directing the energy of conflicts towards a common goal."
+seeking: "I am looking for a permanent position in an agile company where I can use my technical skills and my experience in working with customers to bring complex software into companies successfully."
 experienceLabel: "What I bring"
 experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "173dc802d014b1c0"
+sourceHash: "67b23096d8249425"
 machineTranslated: true
 ---
 
