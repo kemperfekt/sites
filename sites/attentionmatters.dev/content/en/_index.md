@@ -8,7 +8,8 @@ question: "What can AI do for us now?"
 lead:
   - "Artificial intelligence is shifting the limits of what we can achieve with our knowledge and our working time. Yesterday it was expert knowledge; today we hold AI in our own hands."
   - "Prototypes are quickly built and have a short-term effect. How to integrate AI into a company’s processes permanently, securely and reliably is a question they do not answer."
-  - "This is exactly where I like to work most: where software has to take hold in a company and make people’s work easier. With employers such as Freightos, Haufe and JobRad I have introduced platforms worldwide, brought products to market and digitalised processes. Here on Attention Matters I explore what is possible with AI and develop my own applications to do so."
+  - "For my previous employers I developed solutions together with customers, introduced software in companies and made sure that it has an effect."
+  - "With Attention Matters I explore the use of AI in software development. I develop applications with AI and run them on my own cloud platform."
 storyLabel: "Why my own applications?"
 story:
   - "I am interested in what we can create with AI when we understand enough to take responsibility for the result as well. That is why I set up Attention Matters as a personal engineering lab. Here I try out new technologies on my own applications and document what works and where the limits are."
@@ -22,18 +23,18 @@ about:
   - "In my career so far I have made software useful in companies, so that people there achieve more with less effort. I have won global customers, introduced software worldwide and supported companies on their way to a new way of working: in logistics, customer service, the games industry and leasing."
   - "I connect the people who need a solution with those who develop it. I translate business requirements into technical decisions and check whether the solution reaches the agreed goal. With AI applications of my own I am deepening my technical experience today."
   - "For me, it starts with a shared goal, and in the end people decide."
-seeking: "For my next professional role I am looking for a permanent position in which I can contribute my experience and my knowledge of AI to a team."
+seeking: "I am looking for a permanent position with people who want to achieve something: who have a clear goal, work towards it together and surpass themselves in doing so."
 experienceLabel: "What I bring"
 experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "c77c7014d68cbcd2"
+sourceHash: "a5c956dcafa26b7a"
 machineTranslated: true
 ---
 
 {{< questions title="Questions from practice" >}}
-Every application starts with a question, not with a technology. Here is how I answer them and where you can see it.
+Software is there to solve problems in companies. On the way there I keep meeting the same questions. This is how I deal with them.
 {{< /questions >}}
 
 {{< section id="projects" title="Applications" projects="true" >}}
