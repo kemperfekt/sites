@@ -19,6 +19,9 @@ contact:
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
   - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
+card:
+  - "My strength lies at the interface between customers and technology. I find out what people need and develop the right solutions together with technical teams."
+  - "I am looking for a permanent position in an agile environment, close to the technology, to solve problems and achieve goals."
 about:
   - "In my career so far I have made software useful in companies, so that people there achieve more with less effort. I have won global customers, introduced software worldwide and supported companies on their way to a new way of working: in logistics, customer service, the games industry and leasing."
   - "I connect the people who need a solution with those who develop it. I translate business requirements into technical decisions and check whether the solution reaches the agreed goal. With AI applications of my own I am deepening my technical experience today."
@@ -29,7 +32,7 @@ experience:
   - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
   - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
   - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "395cd26d037dd670"
+sourceHash: "173dc802d014b1c0"
 machineTranslated: true
 ---
 
