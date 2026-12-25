@@ -1,19 +1,17 @@
 ---
 title: "Shadow mode"
-seoTitle: "Shadow mode: test an AI filter before it takes effect"
-description: "What is shadow mode in AI? The system judges real cases, but without any effect yet, until its judgements have been checked."
+seoTitle: "What does it mean to run an AI filter in shadow mode?"
+description: "Shadow mode lets you see what a filter would exclude. I used it in klarflux to compare the filter’s decisions with my own."
 match: ["Schattenmodus", "Schattenbetrieb", "Shadow Mode"]
 matchEn: ["shadow mode", "Shadow mode", "Shadow Mode", "shadow operation"]
-sourceHash: "490dd85cc0a9a12b"
+sourceHash: "f00146c4a8d5309e"
 machineTranslated: true
 ---
 
-In shadow mode, an AI already judges real cases, but its judgement has no effect yet. It is only written down and compared with what a person decided. This protects against an error that nobody would otherwise notice: a filter that judges wrongly simply makes good matches disappear. In shadow mode, I see beforehand what it would sort out.
+In shadow mode, a new system, such as an AI filter, runs alongside the one already in use. It records the decisions it would make. People using the existing system carry on as usual. That way, a wrong decision shows up before it has any effect. This matters most with a filter, because nobody would otherwise see what it wrongly excluded.
 
-A new referee can be tested in the same way: they sit in the stands and note when they would blow the whistle, while someone else runs the match on the pitch. A wrong call in the stands costs nobody a goal.
+Imagine a second referee watching a match from the stands, making a note of when they’d have blown the whistle. Only the referee on the pitch can stop play. Afterwards, the two can go over the calls they disagreed on.
 
-Shadow mode ends with a decision, and the rule for it is set in advance. In my own job search with klarflux the rule was: the filter must not want to sort out any posting that I had kept. That held in two test runs, and [only then did I switch it on]({{< relref "/journal/2026-12-09-klarflux-no-gos" >}}). Since then it really has been leaving postings out, and it lists them with the reason.
+When I tried a new filter in [klarflux]({{< relref "/klarflux#shadow-mode" >}}), the tool I use for my job search, I had one particular question in mind. Which jobs would the filter have ruled out that I’d chosen to keep?
 
-Two test runs without a wrongly sorted-out posting guarantee nothing for the future. That is why, once the filter is on, there has to be a check that [looks for missed matches]({{< relref "/journal/2026-12-16-klarflux-evaluation" >}}).
-
-Shadow mode has nothing to do with shadow AI, meaning AI tools used in a company without approval.
+Across [two test runs]({{< relref "/journal/2026-12-09-klarflux-no-gos" >}}), it didn’t flag a single one of them. Only then did I let it narrow down my shortlist. Two test runs don’t guarantee anything, so I can check everything it excludes in a separate list, with the reason for each job.
