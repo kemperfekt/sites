@@ -5,5 +5,6 @@
   <h1 class="ptitle">{{ .Title }}</h1>
   <p class="post-meta"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date | time.Format "2. January 2006" }}</time>{{ range $terms }} · <a href="{{ .RelPermalink }}" data-mark="{{ .Data.Term | lower | urlize }}" class="tag-link"><i aria-hidden="true"></i>{{ .Data.Term }}</a>{{ end }}</p>
   <div class="prose">{{ .Content }}</div>
+  {{ partial "contact-invite.html" . }}
 </article>
 {{ end }}

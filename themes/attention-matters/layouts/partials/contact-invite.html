@@ -1,0 +1,22 @@
+{{- /* Invitation to get in touch, once after the text of a page. "Write a message" opens a mail draft
+       that names the page by title and canonical address; nothing is sent from here. Mail address and
+       LinkedIn come from the home page (front matter contact), the wording from i18n/. */ -}}
+{{- $mail := dict -}}{{- $linkedin := dict -}}
+{{- range site.Home.Params.contact -}}
+  {{- if eq .icon "mail" }}{{ $mail = . }}{{ else if eq .icon "linkedin" }}{{ $linkedin = . }}{{ end -}}
+{{- end -}}
+{{- $subject := T "inviteSubject" (dict "title" .Title) -}}
+{{- $body := printf "%s\n\n%s\n\n\n%s\n%s\n" (T "inviteGreeting") (T "inviteMessage") (T "inviteContext" (dict "title" .Title)) .Permalink -}}
+{{- /* In a mailto address a space is %20 (a plus sign stays a plus sign) and a line break is %0D%0A (RFC 6068). */ -}}
+{{- $subject = replace (urlquery $subject) "+" "%20" -}}
+{{- $body = replace (replace (urlquery $body) "+" "%20") "%0A" "%0D%0A" -}}
+<aside class="invite" aria-labelledby="invite">
+  {{ partial "avatar.html" . }}
+  <div>
+    <h2 id="invite">{{ T "inviteTitle" }}</h2>
+    <p>{{ T "inviteText" }}</p>
+    <p class="who">{{ site.Params.author }}</p>
+    <p class="invite-acts"><a class="fact primary" href="{{ printf "%s?subject=%s&body=%s" $mail.url $subject $body | safeURL }}">{{ partial "icon.html" "mail" }}{{ T "inviteWrite" }}</a> <a class="fact" href="{{ $linkedin.url }}">{{ partial "icon.html" "linkedin" }}{{ $linkedin.label }}</a></p>
+    <p class="hint">{{ T "inviteHint" }} <span class="address">{{ $mail.label }}</span></p>
+  </div>
+</aside>

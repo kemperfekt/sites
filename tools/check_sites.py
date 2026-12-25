@@ -19,7 +19,10 @@ Checks every site in the given output directory (one folder per domain):
   language versions name themselves and each other (hreflang) and the English
   page as x-default, the sitemaps list
   exactly the pages without ``noindex``, and robots.txt names the sitemap and
-  does not shut out everyone.
+  does not shut out everyone;
+- the invitation to get in touch stands exactly once after every journal post,
+  on the applications and on the questions page and nowhere else, and its mail
+  draft names the page by its canonical address, without query or fragment.
 
 Usage: ``python3 tools/check_sites.py <output-dir>``
 """
@@ -30,9 +33,10 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
-from urllib.parse import unquote
+from urllib.parse import parse_qs, unquote, urlsplit
 
 ROOT = Path(__file__).resolve().parent.parent
+INVITED = re.compile(r"(de|en)/(journal/\d{4}-\d\d-\d\d-[^/]+|projekte|projects|fragen|questions)/index\.html")
 COUNTER = "/js/count.js"
 
 
@@ -143,6 +147,28 @@ def check_site(site: Path) -> list[str]:
     return problems
 
 
+def check_invitation(site: Path) -> list[str]:
+    """One invitation with a complete mail draft per page that has to carry one."""
+    problems: list[str] = []
+    for page in sorted(site.rglob("index.html")):
+        rel = page.relative_to(site).as_posix()
+        collector = Collector()
+        collector.feed(page.read_text(encoding="utf-8"))
+        drafts = [ref for _, ref in collector.refs if ref.startswith("mailto:") and "?" in ref]
+        expected = 1 if INVITED.fullmatch(rel) else 0
+        if len(drafts) != expected:
+            problems.append(f"{site.name}/{rel}: {len(drafts)} invitations with a mail draft, expected {expected}")
+        for draft in drafts:
+            query = urlsplit(draft).query
+            fields = parse_qs(query)
+            # Mail programs show a plus sign as it is, only %20 is a space (RFC 6068).
+            if "+" in query or set(fields) != {"subject", "body"}:
+                problems.append(f"{site.name}/{rel}: mail draft is not encoded correctly")
+            elif collector.canonical not in fields["body"][0].split("\r\n"):
+                problems.append(f"{site.name}/{rel}: mail draft does not name the page")
+    return problems
+
+
 def sitemap_urls(site: Path, name: str = "sitemap.xml") -> set[str]:
     text = (site / name).read_text(encoding="utf-8") if (site / name).is_file() else ""
     urls = set(re.findall(r"<loc>(.*?)</loc>", text))
@@ -202,7 +228,7 @@ def main() -> int:
         if not any((out / domain).glob("index.html")) and not any((out / domain).glob("*/index.html")):
             problems.append(f"{domain}: not built")
             continue
-        problems += check_site(out / domain) + check_search(out / domain)
+        problems += check_site(out / domain) + check_search(out / domain) + check_invitation(out / domain)
     for problem in problems:
         print(problem)
     print(f"{len(domains)} sites checked, {len(problems)} problems")
