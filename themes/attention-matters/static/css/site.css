@@ -189,6 +189,9 @@ a.fact.primary { background: var(--tx); border-color: var(--tx); color: var(--bg
 .project:has(#journal:target) .ptabs a[href="#journal"],
 .project:not(:has(.pane:target)) .ptabs a[href="#overview"] { background: var(--card); color: var(--tx); box-shadow: 0 1px 3px rgba(0, 0, 0, 0.1); }
 .pane > .block:first-of-type { padding-top: var(--space-6); }
+.example { max-width: var(--content-width); scroll-margin-top: 4rem; }
+.example .prose p:first-child { margin-top: 0; }
+.example .chips { margin: 0; }
 .vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 
 /* Tabs "Leistung" and "Architektur": one sheet with the project colour line */
