@@ -3,6 +3,6 @@
 <section class="block" id="questions">
   <div class="sec-h"><h2>{{ $.Get "title" }}</h2></div>
   {{ with $.Inner }}<div class="intro">{{ $.Page.RenderString (dict "display" "block") . }}</div>{{ end }}
-  {{ partial "question-rows.html" . }}
+  {{ partial "question-answers.html" . }}
 </section>
 {{- end -}}
