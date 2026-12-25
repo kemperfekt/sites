@@ -1,0 +1,21 @@
+{{- /* Questions (h2) of a page as rows that open a teaser and a link to the full answer. The teaser is the start
+       of the answer itself: whole sentences of its first paragraph, up to $max characters (two lines on wide screens). */ -}}
+{{- $page := . -}}
+{{- $max := 190 -}}
+{{- $sections := after 1 (split $page.Content "<h2 ") -}}
+{{- $questions := slice -}}
+{{- range $page.Fragments.Headings }}{{ range .Headings }}{{ $questions = $questions | append . }}{{ end }}{{ end -}}
+{{- if ne (len $sections) (len $questions) }}{{ errorf "question-teasers: %d sections but %d questions in %s" (len $sections) (len $questions) $page.File }}{{ end -}}
+<ul class="group questions">
+  {{- range $i, $q := $questions }}
+  {{- $first := index (split (index (split (index $sections $i) "<p>") 1) "</p>") 0 | plainify | htmlUnescape }}
+  {{- $teaser := "" }}{{ $open := true }}
+  {{- range findRE `[^.!?]+[.!?]+(?:\s+|$)` $first }}
+    {{- if and $open (or (eq $teaser "") (le (strings.RuneCount (print $teaser (strings.TrimSpace .))) $max)) }}{{ $teaser = print $teaser (strings.TrimSpace .) " " }}{{ else }}{{ $open = false }}{{ end }}
+  {{- end }}
+  <li><details>
+    <summary class="row"><span class="tx"><span class="tt">{{ $q.Title }}</span></span><span class="chev" aria-hidden="true">›</span></summary>
+    <p class="teaser">{{ strings.TrimSpace $teaser }} <a href="{{ $page.RelPermalink }}#{{ $q.ID }}" aria-label="{{ T "more" }}: {{ $q.Title }}">{{ T "more" }} <span aria-hidden="true">›</span></a></p>
+  </details></li>
+  {{- end }}
+</ul>
