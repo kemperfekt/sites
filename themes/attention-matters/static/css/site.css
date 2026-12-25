@@ -348,12 +348,13 @@ footer a { color: var(--tx2); }
   .wrap { padding: 0 var(--space-4); }
   .top .in { padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-4) var(--space-2); gap: var(--space-2); }
   .wordmark { font-size: 1.05rem; }
+  /* Portrait and title form the head, text and button share its left edge */
   .invite { grid-template-columns: auto 1fr; gap: var(--space-3); }
-  .invite > div { grid-area: 1 / 1 / auto / -1; }
-  .invite h2 { font-size: 1rem; }
-  .invite .avatar { width: 44px; height: 44px; border-radius: 14px; }
-  .invite .avatar img { border-radius: 11px; }
-  .invite a.fact { justify-self: end; }
+  .invite > div { display: contents; }
+  .invite .avatar { width: 52px; height: 52px; }
+  .invite h2 { grid-area: 1 / 2; margin: 0; font-size: 1.1rem; }
+  .invite p, .invite a.fact { grid-column: 1 / -1; }
+  .invite a.fact { justify-content: center; }
   .brand svg { width: 30px; }
   .brand-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-right: auto; font-weight: 600; text-decoration: none; }
