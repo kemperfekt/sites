@@ -10,7 +10,7 @@ tags: ["klarflux", "schattenmodus", "llm", "jobsuche"]
 
 ## Kontext
 
-Eine KI sollte mir erst dann etwas wegnehmen, wenn ich gesehen habe, wie gut sie urteilt. Am 9. Dezember habe ich bei der Durchsicht der Shortlist alle neuen Einträge abgelehnt, etwa die Hälfte aus Gründen, die klarflux eigentlich kannte. Ich pflege dort eine Liste von Ausschlusskriterien, meine No-Gos, und seit dem 7. Dezember gab es eine Prüfung, die Muss-Kriterien einer Anzeige damit abgleicht. Sie lief aber bewusst im {{< g "shadow-mode" >}}Schattenmodus{{< /g >}}: Sie schrieb ihre Ergebnisse auf, ohne die Shortlist zu ändern. Das ist wie bei einem Fahrschüler, der zuerst neben dem Fahrlehrer mitfährt und an jeder Kreuzung sagt, was er tun würde. Ans Steuer darf er erst, wenn seine Antworten stimmen.
+Eine KI sollte mir erst dann etwas wegnehmen, wenn ich gesehen habe, wie gut sie urteilt. Am 9. Dezember habe ich bei der Durchsicht der Shortlist alle neuen Einträge abgelehnt, etwa die Hälfte aus Gründen, die klarflux eigentlich kannte. Ich pflege dort eine Liste von Ausschlusskriterien, meine No-Gos, und seit dem 7. Dezember gab es eine Prüfung, die Muss-Kriterien einer Anzeige damit abgleicht. Sie lief aber bewusst im Schattenmodus: Sie schrieb ihre Ergebnisse auf, ohne die Shortlist zu ändern. Das ist wie bei einem Fahrschüler, der zuerst neben dem Fahrlehrer mitfährt und an jeder Kreuzung sagt, was er tun würde. Ans Steuer darf er erst, wenn seine Antworten stimmen.
 
 ## Vorgehen
 

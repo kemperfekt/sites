@@ -6,8 +6,8 @@ a fingerprint of its German source in the front matter (``sourceHash``), so only
 pages whose German text changed are translated again. A hand correction of an
 English page stays until its German source changes; a page translated here
 carries ``machineTranslated: true``, which the footer shows as a note. Pages with
-``translate: false`` in their front matter (the legal texts) are skipped; their
-English versions are kept by hand.
+``translate: false`` in their front matter (the legal texts, texts released by the
+owner in exact words) are skipped in either language; both are kept by hand.
 
 Usage:
   python3 tools/translate.py           translate missing and outdated pages
@@ -73,15 +73,19 @@ def recorded(target: Path) -> str | None:
     return match.group(1) if match else None
 
 
+def by_hand(page: Path) -> bool:
+    return page.exists() and bool(re.search(r"^translate: false$", front(page.read_text("utf-8")), re.M))
+
+
 def pending() -> list[tuple[Path, Path]]:
     """German pages whose English page is missing or older than the source."""
     todo = []
     for site in sites():
         de, en = site / "content" / "de", site / "content" / "en"
         for source in sorted(de.rglob("*.md")):
-            if re.search(r"^translate: false$", front(source.read_text("utf-8")), re.M):
-                continue
             target = en / source.relative_to(de)
+            if by_hand(source) or by_hand(target):
+                continue
             if recorded(target) != fingerprint(source):
                 todo.append((source, target))
     return todo

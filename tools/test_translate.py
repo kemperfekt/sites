@@ -3,6 +3,7 @@
 import tempfile
 import unittest
 from pathlib import Path
+from unittest import mock
 
 import translate
 
@@ -31,6 +32,18 @@ class KeepSlug(unittest.TestCase):
     def test_new_page_stays_as_translated(self):
         text = '---\ntitle: "New"\nslug: "fragen"\n---\n'
         self.assertEqual(translate.keep_own(text, self.target), text)
+
+
+class Pending(unittest.TestCase):
+    def test_pages_maintained_by_hand_are_skipped_in_either_language(self):
+        plain, fixed = "---\ntitle: T\n---\nx\n", "---\ntitle: T\ntranslate: false\n---\nx\n"
+        with tempfile.TemporaryDirectory() as tmp:
+            for name, text in (("de/a", plain), ("de/b", fixed), ("de/c", plain), ("en/c", fixed)):
+                page = Path(tmp) / "content" / f"{name}.md"
+                page.parent.mkdir(parents=True, exist_ok=True)
+                page.write_text(text, "utf-8")
+            with mock.patch.object(translate, "sites", lambda: [Path(tmp)]):
+                self.assertEqual([source.name for source, _ in translate.pending()], ["a.md"])
 
 
 if __name__ == "__main__":
