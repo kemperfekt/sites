@@ -75,6 +75,19 @@ class CheckSiteTests(unittest.TestCase):
         problems = site_with({"index.html": page(body='<p style="color:red">x</p>')})
         self.assertTrue(any("style attribute" in p for p in problems))
 
+    def test_link_to_a_passage_needs_a_visible_one(self):
+        tabs = (
+            '<section class="pane" id="overview"><div id="example"><section id="inner"></section></div></section>'
+            '<section class="pane" id="performance"><h2 id="goals">x</h2></section><p id="after">x</p>'
+        )
+        for passage in ("overview", "example", "inner", "performance", "after"):
+            files = {"app/index.html": page(body=tabs), "index.html": page(body=f'<a href="/app/#{passage}">x</a>')}
+            self.assertEqual(site_with(files), [], passage)
+        files["index.html"] = page(body='<a href="/app/#goals">x</a>')
+        self.assertTrue(any("hidden in the tab performance" in p for p in site_with(files)))
+        files["index.html"] = page(body='<a href="/app/#gone">x</a>')
+        self.assertTrue(any("does not exist" in p for p in site_with(files)))
+
     def test_broken_internal_link_fails(self):
         problems = site_with({"index.html": page(body='<a href="/missing/">x</a>')})
         self.assertTrue(any("broken link" in p for p in problems))

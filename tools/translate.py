@@ -40,7 +40,7 @@ Translate into natural, plain English (British spelling) in the same voice.
 The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
-  Translate only the values of these keys: title, description, question, lead, lab,
+  Translate only the values of these keys: title, seoTitle, description, question, lead, lab,
   why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
   and under architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
@@ -105,16 +105,21 @@ def keys(text: str) -> list[str]:
     return re.findall(r"^([A-Za-z]\w*):", front(text), re.M)
 
 
-def keep_slug(text: str, target: Path) -> str:
-    """Keep the address of an English page that already exists (e.g. /en/about/)."""
-    if not target.exists():
-        return text
-    slug = re.search(r"^slug: .*$", front(target.read_text("utf-8")), re.M)
+def keep_own(text: str, target: Path) -> str:
+    """Keep what an existing English page has of its own: address and search title."""
     match = FRONT.match(text)
-    if not slug or not match:
+    if not target.exists() or not match:
         return text
-    head = re.sub(r"^slug: .*$", lambda _: slug.group(0), match.group(1), flags=re.M)
+    head, old = match.group(1), front(target.read_text("utf-8"))
+    for key in ("slug", "seoTitle"):
+        own = re.search(rf"^{key}: .*$", old, re.M)
+        if own:
+            head = re.sub(rf"^{key}: .*$", lambda _: own.group(0), head, flags=re.M)
     return f"---\n{head}\n---\n" + text[match.end() :]
+
+
+def glossary_keys(text: str) -> list[str]:
+    return sorted(re.findall(r'\{\{<\s*g\s+"([^"]+)"', text))
 
 
 def translate(text: str, key: str) -> str:
@@ -161,8 +166,11 @@ def main() -> int:
         if keys(result) != keys(text):
             print(f"{name}: front matter keys changed, not written", file=sys.stderr)
             return 1
+        if glossary_keys(result) != glossary_keys(text):
+            print(f"{name}: glossary links changed, not written", file=sys.stderr)
+            return 1
         target.parent.mkdir(parents=True, exist_ok=True)
-        target.write_text(with_hash(keep_slug(result, target), fingerprint(source)), "utf-8")
+        target.write_text(with_hash(keep_own(result, target), fingerprint(source)), "utf-8")
         print(f"translated {name}")
     return 0
 
