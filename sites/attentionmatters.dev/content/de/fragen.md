@@ -28,7 +28,7 @@ Auch innerhalb einer KI-Anwendung lohnt sich die Abwägung. Für meinen Chatbot 
 - [Alle Messwerte zum Vergleich (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
 - [Warum die KI bei klarflux nur urteilt (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
-## Wie lässt sich die Qualität einer KI-Anwendung messen? {#verlass}
+### Wie lässt sich die Qualität einer KI-Anwendung messen? {#verlass}
 
 Eine KI kann sehr gute Ergebnisse liefern und trotzdem wesentliche Informationen übersehen.
 
@@ -68,7 +68,7 @@ Mit fruehlux habe ich eine Cloud-Plattform auf Basis von Kubernetes, Infrastruct
 - [Wer überwacht die Überwachung?]({{< relref "/journal/2026-12-20-wer-ueberwacht-die-ueberwachung" >}})
 - [Aktuelle Zahlen zu fruehlux]({{< relref "/fruehlux#performance" >}})
 
-## Wie verändert KI die Softwareentwicklung? {#kontrolle}
+### Wie verändert KI die Softwareentwicklung? {#kontrolle}
 
 Je mehr Implementierungsarbeit KI übernimmt, desto wichtiger werden Architektur, Spezifikation und die Überprüfbarkeit der Ergebnisse.
 

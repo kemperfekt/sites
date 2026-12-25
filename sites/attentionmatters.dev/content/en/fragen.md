@@ -4,7 +4,7 @@ description: "From the customer problem to software in operation: when AI fits, 
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "8474b7ee68fc4d24"
+sourceHash: "e49cef5939a2c184"
 machineTranslated: true
 ---
 
@@ -30,7 +30,7 @@ The trade-off is worth making within an AI application, too. For my chatbot Wuff
 - [All measurements of the comparison (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
 - [Why the AI in klarflux only assesses (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
-## How can the quality of an AI application be measured? {#verlass}
+### How can the quality of an AI application be measured? {#verlass}
 
 An AI can deliver very good results and still miss essential information.
 
@@ -70,7 +70,7 @@ With fruehlux I have built a cloud platform based on Kubernetes, infrastructure 
 - [Who watches the watchers?]({{< relref "/journal/2026-12-20-wer-ueberwacht-die-ueberwachung" >}})
 - [Current figures for fruehlux]({{< relref "/fruehlux#performance" >}})
 
-## How is AI changing software development? {#kontrolle}
+### How is AI changing software development? {#kontrolle}
 
 The more implementation work AI takes on, the more important architecture, specification and the verifiability of the results become.
 
