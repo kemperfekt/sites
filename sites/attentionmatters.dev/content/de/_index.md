@@ -13,7 +13,7 @@ lead:
 storyLabel: "Warum eigene Anwendungen?"
 story:
   - "Mich fasziniert die Möglichkeit, Ideen mit KI unmittelbar in Software umzusetzen. Gleichzeitig interessiert mich die Frage, welche Aufgaben ich an KI übertragen kann und welche Entscheidungen ich weiterhin selbst treffen möchte."
-  - "Attention Matters ist mein persönliches Engineering-Labor. Hier entwickle ich Anwendungen, untersuche die Möglichkeiten und Grenzen von KI und gewinne Erkenntnisse, die sich auf den Einsatz von Technologie in Unternehmen übertragen lassen."
+  - "Unter Attention Matters entwickle und erprobe ich KI in verschiedenen Anwendungsfällen. So halte ich meine technische Kompetenz auf dem neuesten Stand."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
@@ -23,12 +23,12 @@ card:
   - "Meine Stärke liegt an der Schnittstelle zwischen Kunden und Technologie. Ich kläre, was Menschen brauchen, und entwickle gemeinsam mit technischen Teams die passenden Lösungen."
   - "Ich suche eine Festanstellung in einem agilen Umfeld, nah an der Technologie, um Probleme zu lösen und Ziele zu erreichen."
 about:
-  - "Schon immer zieht es mich an die Schnittstelle zwischen Softwareanbietern und ihren Kunden. Hier treffen unterschiedliche Vorstellungen vom Problem und seiner Lösung aufeinander. Genau darin liegt für mich das Potenzial."
+  - "Schon immer zieht es mich an die Schnittstelle zwischen Softwareanbietern und ihren Kunden. Hier treffen viele Bedürfnisse aufeinander: Die einen blicken auf das Problem, die anderen auf die Lösung. Das birgt großes Potenzial."
   - "Meine Stärke liegt darin, die Bedürfnisse der Menschen und die Möglichkeiten der Technologie zu verstehen und mit den Beteiligten einen gemeinsamen Weg zum Ziel zu entwickeln."
 seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich nah an der Technologie und am Kunden arbeite und komplexe Software erfolgreich in Unternehmen bringe."
 experienceLabel: "Was ich mitbringe"
 experience:
-  - "Ich habe internationale Großkunden für Softwareprodukte gewonnen, Cloud-Anwendungen weltweit eingeführt und ein eigenes SaaS-Unternehmen aufgebaut. Im regulierten Finanzumfeld habe ich bei Unternehmenskäufen (M&A) die technologischen Chancen und Risiken bewertet und damit die Kaufentscheidungen vorbereitet."
+  - "Ich habe internationale Großkunden für Softwareanbieter gewonnen, weltweite SaaS-Rollouts verantwortet und eine amerikanische ERP-Plattform für den deutschen Markt lokalisiert. Im regulierten Finanzumfeld habe ich bei Unternehmenskäufen (M&A) die technologischen Chancen und Risiken bewertet und damit die Kaufentscheidungen vorbereitet."
   - "Heute entwickle und betreibe ich eigene KI-Anwendungen auf meiner Cloud-Plattform. In der Zusammenarbeit mit KI-Agenten verantworte ich die Architektur, die Spezifikation und die Qualität der Ergebnisse."
 ---
 
