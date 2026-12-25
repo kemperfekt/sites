@@ -29,7 +29,7 @@ The project tiles on the home page and on the projects page show the status from
 
 ## Writing
 
-Page texts and journal posts follow [`docs/tone-of-voice.md`](docs/tone-of-voice.md): one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in the guide) wait for the owner: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
+Page texts and journal posts follow the owner's tone-of-voice guide, which is kept privately: one moment per post with a takeaway for the reader, at most 500 words, titles without technical terms, and a separate check step after writing. Posts that touch a red flag (security details, private infrastructure, internal figures and others listed in [`CLAUDE.md`](CLAUDE.md)) wait for the owner: the CI step *Red flags* matches changed German content against terms from the secret `SITES_RED_FLAGS` (locally the git-ignored file `.redflags`) and fails until the owner sets the label `red-flag-ok`.
 
 The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) explains one term per page by the same guide, as schema.org `DefinedTerm` in microdata. Its front matter lists the spellings under `match`; `tools/link_glossary.py` links the first use of each term in every German post and entry with the shortcode `{{< g "key" >}}…{{< /g >}}`, which shows the definition on hover and leads to the entry. *Checks* fails when a term is used without its link. Each entry lists the posts that link to it.
 
@@ -37,7 +37,7 @@ The glossary (`content/de/glossar/`, footer link, English `/en/glossary/`) expla
 
 Journal posts and glossary entries are generated once and then frozen, like a container image: the result is stored in Git, and the website build uses no language model.
 
-1. **Recipe:** the skill [`.claude/skills/write-journal/SKILL.md`](.claude/skills/write-journal/SKILL.md) holds the steps: collect facts from the public repositories, choose the moment, write by the guide, review with a fresh context, link the glossary. The owner starts it in a Claude session, for example with "Schreib den nächsten Beitrag".
+1. **Recipe:** the owner's editorial session, with a recipe kept outside this repository, does the steps: collect facts from the public repositories fruehlux, klarflux, dogbot and halokline (this repository may support a story, never start one), choose the moment, write by the guide, review with a fresh context, link the glossary. The owner starts it in a Claude session, for example with "Schreib den nächsten Beitrag".
 2. **Inventory:** [`editorial/inventory.toml`](editorial/inventory.toml) records for every text its sources, the reader's question, the review and a fingerprint of the reviewed text. It lies outside `content/`, so that a change there does not trigger a new translation.
 3. **Check:** `tools/check_editorial.py` (part of `tools/check.sh`) fails when a text has no entry, an address, date or project changed, a source is not public, a text has more than 500 words, or a reviewed text was changed without a new review. `--open` lists the texts still to do.
 
@@ -71,8 +71,7 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 | `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
 | `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`, permanently to German for requests without one, such as search engines (ADR-0039 in fruehlux); strict Content-Security-Policy (scripts and connections only from the own domain). |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
-| `docs/tone-of-voice.md` | How texts are written and checked. |
-| `.claude/skills/write-journal/`, `editorial/` | Recipe for journal and glossary texts, and the inventory of their sources and reviews. |
+| `editorial/` | Inventory of the journal and glossary texts: their sources and reviews. |
 | `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
 
 ## Add a project page

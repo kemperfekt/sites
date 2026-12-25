@@ -16,7 +16,7 @@ class RedFlagTests(unittest.TestCase):
         self.assertTrue(is_checked("editorial/inventory.toml"))
         self.assertTrue(is_checked("sites/a/content/de/journal/x.md"))
         self.assertFalse(is_checked("sites/a/content/en/journal/x.md"))
-        self.assertFalse(is_checked("docs/tone-of-voice.md"))
+        self.assertFalse(is_checked("docs/notes.md"))
         self.assertFalse(is_checked("sites/a/data/outcome.json"))
 
 

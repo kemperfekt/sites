@@ -77,7 +77,7 @@ jobs:
       # pages of its German changes (workflow Translate, ADR-0026 in fruehlux).
       # Changed German pages and journal posts are matched against the red flag
       # terms from the secret SITES_RED_FLAGS (never stored here). A finding
-      # fails until the owner sets the label red-flag-ok (docs/tone-of-voice.md).
+      # fails until the owner sets the label red-flag-ok (CLAUDE.md).
       - name: Red flags
         if: github.event_name == 'pull_request'
         env:
