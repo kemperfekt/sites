@@ -94,7 +94,6 @@ moreAbout = "More about me"
 # Invitation after a text (partials/contact-invite.html)
 inviteTitle = "Has this caught your interest?"
 inviteText = "Then let’s talk and find out what we could achieve together."
-inviteHint = "“Email” opens a draft that mentions this page. You can change anything before you send it. Or write directly to"
 inviteSubject = "Message via attentionmatters.dev: {{ .title }}"
 inviteGreeting = "Hi Philipp,"
 inviteMessage = "I’d like to get in touch with you and look forward to hearing from you."
