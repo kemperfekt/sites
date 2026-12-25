@@ -19,3 +19,5 @@
 /en/journal/2026-12-09-dogbot-neubau/ /en/journal/2026-12-09-wuffchat-testset-und-prompt/
 /de/journal/2026-12-10-dogbot-evaluation/ /de/journal/2026-12-09-wuffchat-testset-und-prompt/
 /en/journal/2026-12-10-dogbot-evaluation/ /en/journal/2026-12-09-wuffchat-testset-und-prompt/
+/de/journal/2026-12-12-klingt-das-nach-mir/ -
+/en/journal/2026-12-12-klingt-das-nach-mir/ -

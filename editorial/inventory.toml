@@ -1,9 +1,11 @@
-# Inventory of all journal posts and glossary entries, kept by the recipe
-# .claude/skills/write-journal/SKILL.md and checked by tools/check_editorial.py.
-# One entry per German file; the key is the file name and with it the address.
+# Inventory of all journal posts and glossary entries, kept by the owner's editorial
+# sessions and checked by tools/check_editorial.py. One entry per German file; the
+# key is the file name and with it the address. Pages maintained by hand
+# (translate: false) have no entry.
 #
 # sources   where the facts come from, public repositories only:
-#           "fruehlux#57" (pull request) or "fruehlux:docs/quality.md" (file)
+#           "fruehlux#57" (pull request) or "fruehlux:docs/quality.md" (file);
+#           at least one from fruehlux, klarflux, dogbot or halokline
 # state     open: not yet through the recipe | blocked: see note
 #           reviewed: written and checked; needs question, recipe (its version),
 #           reviewed (date), result ("rewritten" or "kept"), text (fingerprint)
@@ -467,17 +469,6 @@ recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
 text = "06615ce838b2"
-
-[journal."2026-12-12-klingt-das-nach-mir"]
-date = "2026-12-12"
-projects = ["Attention Matters"]
-sources = ["sites#32", "sites#33"]
-state = "reviewed"
-question = "Wie klingen KI-gestützte Texte trotzdem nach mir?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "2bc9dfd3252f"
 
 [journal."2026-12-12-neuaufbau-und-schluessel"]
 date = "2026-12-12"
