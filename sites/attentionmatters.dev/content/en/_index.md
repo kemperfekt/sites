@@ -28,9 +28,9 @@ about:
 seeking: "I am looking for a permanent position in an agile company where I work close to the technology and the customer and bring complex software into companies successfully."
 experienceLabel: "What I bring"
 experience:
-  - "I have won major international customers for software products, introduced cloud applications worldwide, and built and sold a SaaS company of my own. In the regulated financial sector I assessed the opportunities and risks of technology and so prepared business decisions."
+  - "I have won major international customers for software products, introduced cloud applications worldwide, and built a SaaS company of my own. In the regulated financial sector I assessed the technological opportunities and risks in company acquisitions (M&A) and so prepared the decisions to buy."
   - "Today I develop and operate my own AI applications on my cloud platform. In working with AI agents I am responsible for the architecture, the specification and the quality of the results."
-sourceHash: "dee535bd7d27ce1b"
+sourceHash: "c9ee22ac0f8ca8c7"
 machineTranslated: true
 ---
 

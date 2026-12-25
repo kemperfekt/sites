@@ -28,7 +28,7 @@ about:
 seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich nah an der Technologie und am Kunden arbeite und komplexe Software erfolgreich in Unternehmen bringe."
 experienceLabel: "Was ich mitbringe"
 experience:
-  - "Ich habe internationale Großkunden für Softwareprodukte gewonnen, Cloud-Anwendungen weltweit eingeführt und ein eigenes SaaS-Unternehmen aufgebaut und verkauft. Im regulierten Finanzumfeld habe ich technologische Chancen und Risiken bewertet und damit Unternehmensentscheidungen vorbereitet."
+  - "Ich habe internationale Großkunden für Softwareprodukte gewonnen, Cloud-Anwendungen weltweit eingeführt und ein eigenes SaaS-Unternehmen aufgebaut. Im regulierten Finanzumfeld habe ich bei Unternehmenskäufen (M&A) die technologischen Chancen und Risiken bewertet und damit die Kaufentscheidungen vorbereitet."
   - "Heute entwickle und betreibe ich eigene KI-Anwendungen auf meiner Cloud-Plattform. In der Zusammenarbeit mit KI-Agenten verantworte ich die Architektur, die Spezifikation und die Qualität der Ergebnisse."
 ---
 
