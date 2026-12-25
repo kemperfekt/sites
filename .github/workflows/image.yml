@@ -73,7 +73,14 @@ jobs:
             done
             echo "$host ok"
           done
-          # Language redirect (ADR-0026 in fruehlux): German browsers to /de/, others to /en/.
+          # Language redirect (ADR-0026, ADR-0039 in fruehlux): German browsers to /de/, others to /en/,
+          # both temporary; without a language (search engines) permanently to /de/.
+          redirect() { curl -s -o /dev/null -w '%{http_code} %header{location}' -H 'Host: attentionmatters.dev' "$@"; }
+          test "$(redirect http://localhost:8080/)" = "301 /de/"
+          test "$(redirect 'http://localhost:8080/wuffchat/?a=1')" = "301 /de/wuffchat/?a=1"
+          test "$(redirect -H 'Accept-Language: de' http://localhost:8080/)" = "302 /de/"
+          test "$(redirect -H 'Accept-Language: fr' http://localhost:8080/)" = "302 /en/"
+          test "$(redirect http://localhost:8080/en/)" = "200 "
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: de-DE,de;q=0.9' http://localhost:8080/fruehlux/)" = "/de/fruehlux/"
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' -H 'Accept-Language: en-US' http://localhost:8080/)" = "/en/"
           # Moved addresses of layout v4: journal filter and project overview.

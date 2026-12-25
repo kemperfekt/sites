@@ -13,7 +13,8 @@ Checks every site in the given output directory (one folder per domain):
 - no URL was rejected by Hugo's escaping (``#ZgotmplZ``);
 - every domain under sites/ is listed in deploy/nginx.conf;
 - search engines get consistent signals: every page names itself as canonical,
-  language versions name themselves and each other (hreflang), the sitemaps list
+  language versions name themselves and each other (hreflang) and the English
+  page as x-default, the sitemaps list
   exactly the pages without ``noindex``, and robots.txt names the sitemap and
   does not shut out everyone.
 
@@ -93,8 +94,6 @@ def check_site(site: Path) -> list[str]:
                 if not ref.startswith(own):
                     problems.append(f"{site.name}/{rel}: canonical or hreflang link to {ref}")
                     continue
-                if ref == own:
-                    continue  # hreflang x-default: nginx answers / by language
                 ref = "/" + ref[len(own) :]
             if re.match(r"^(https?:)?//", ref):
                 if tag != "a":
@@ -133,6 +132,9 @@ def check_search(site: Path) -> list[str]:
         versions = {lang: href for lang, href in page.alternates.items() if lang != "x-default"}
         if versions and url not in versions.values():
             problems.append(f"{url}: hreflang does not name the page itself")
+        fallback = page.alternates.get("x-default")
+        if len(versions) > 1 and fallback != versions.get("en"):
+            problems.append(f"{url}: x-default is {fallback or 'missing'}, expected the English page")
         for lang, href in versions.items():
             if href not in pages or url not in pages[href].alternates.values():
                 problems.append(f"{url}: hreflang {lang} is not returned by {href}")

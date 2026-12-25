@@ -84,11 +84,11 @@ class CheckSiteTests(unittest.TestCase):
         self.assertTrue(any("canonical or hreflang" in p for p in problems))
 
 
-def version(path: str, others: str = "de en", head: str = "") -> str:
+def version(path: str, others: str = "de en", head: str = "", fallback: str = "en/") -> str:
     """A page with canonical and hreflang links as the theme writes them."""
     links = "".join(
         f'<link rel="alternate" hreflang="{lang}" href="https://{DOMAIN}/{lang}/">' for lang in others.split()
-    )
+    ) + f'<link rel="alternate" hreflang="x-default" href="https://{DOMAIN}/{fallback}">'
     return page(f'<link rel="canonical" href="https://{DOMAIN}/{path}">{links}{head}')
 
 
@@ -118,6 +118,9 @@ class CheckSearchTests(unittest.TestCase):
 
     def test_hreflang_must_name_the_page_itself(self):
         self.assertTrue(any("page itself" in p for p in self.problems(en=version("en/", "de"))))
+
+    def test_x_default_must_name_the_english_page(self):
+        self.assertTrue(any("x-default is" in p for p in self.problems(de=version("de/", fallback=""))))
 
     def test_sitemap_lists_exactly_the_indexable_pages(self):
         noindex = version("en/", head='<meta name="robots" content="noindex">')
