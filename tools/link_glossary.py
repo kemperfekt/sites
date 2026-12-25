@@ -5,8 +5,11 @@ matter lists the spellings to look for under ``match``. In every German journal
 post and glossary entry, the first use of a term in running text becomes
 ``{{< g "key" >}}text{{< /g >}}``. Headings, code, links, shortcodes and the
 front matter are left alone, and an entry never links to itself. Pages maintained by
-hand (``translate: false``) are never changed. The English
-pages get the links through the translation.
+hand (``translate: false``) are never changed, in either language.
+
+A new link does not change the text. If the English page was up to date, it stays
+the reviewed text: it gets the same link (by the entry's English spellings,
+``matchEn``) and the new fingerprint of its source, so it is not translated again.
 
 Usage: ``python3 tools/link_glossary.py`` rewrites the files;
 ``--check`` only reports files that miss a link and fails (used by check.sh).
@@ -18,6 +21,8 @@ import json
 import re
 import sys
 from pathlib import Path
+
+import translate
 
 ROOT = Path(__file__).resolve().parent.parent
 FRONT = re.compile(r"\A---\n(.*?)\n---\n", re.S)
@@ -43,6 +48,13 @@ def entries(glossary: Path) -> dict[str, list[str]]:
         if match:
             terms[path.stem] = json.loads(match.group(1))
     return terms
+
+
+def english(path: Path) -> list[str]:
+    """English spellings of an entry, from the front matter key ``matchEn``."""
+    front = FRONT.match(path.read_text("utf-8"))
+    match = re.search(r"^matchEn: (\[.*\])$", front.group(1) if front else "", re.M)
+    return json.loads(match.group(1)) if match else []
 
 
 def pattern(spellings: list[str]) -> re.Pattern[str]:
@@ -82,6 +94,19 @@ def _first(body: str, key: str, regex: re.Pattern[str]) -> str:
     return body
 
 
+def follow(source: Path, target: Path, new: str, terms: dict[str, list[str]], own: str | None) -> None:
+    """Write the linked German text and keep a current English page current."""
+    current = not translate.by_hand(target) and translate.recorded(target) == translate.fingerprint(source)
+    old = source.read_text("utf-8")
+    source.write_text(new, "utf-8")
+    if not current:
+        return
+    added = {k: v for k, v in terms.items() if f'{{{{< g "{k}" >}}}}' in new and f'{{{{< g "{k}" >}}}}' not in old}
+    text = link(target.read_text("utf-8"), added, own)
+    value = translate.fingerprint(source)
+    target.write_text(re.sub(r'^sourceHash: .*$', f'sourceHash: "{value}"', text, count=1, flags=re.M), "utf-8")
+
+
 def targets(site: Path) -> list[tuple[Path, str | None]]:
     de = site / "content" / "de"
     posts = [(p, None) for p in sorted((de / "journal").glob("*.md")) if p.name != "_index.md"]
@@ -102,13 +127,16 @@ def main(argv: list[str]) -> int:
         if not glossary.is_dir():
             continue
         terms = entries(glossary)
+        terms_en = {key: english(glossary / f"{key}.md") for key in terms}
+        terms_en = {key: spellings for key, spellings in terms_en.items() if spellings}
         for path, own in targets(site):
             text = path.read_text("utf-8")
             new = link(text, terms, own)
             if new != text:
                 missing.append(path.relative_to(ROOT))
                 if not check:
-                    path.write_text(new, "utf-8")
+                    target = site / "content" / "en" / path.relative_to(site / "content" / "de")
+                    follow(path, target, new, terms_en, own)
     if check and missing:
         for path in missing:
             print(f"{path}: glossary term used without a link (run tools/link_glossary.py)")

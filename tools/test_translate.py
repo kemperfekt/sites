@@ -18,12 +18,20 @@ class KeepSlug(unittest.TestCase):
 
     def test_existing_english_slug_wins(self):
         self.target.write_text('---\ntitle: "Old"\nslug: "questions"\n---\nOld\n', "utf-8")
-        result = translate.keep_slug('---\ntitle: "New"\nslug: "fragen"\n---\nslug: x\n', self.target)
+        result = translate.keep_own('---\ntitle: "New"\nslug: "fragen"\n---\nslug: x\n', self.target)
         self.assertEqual(result, '---\ntitle: "New"\nslug: "questions"\n---\nslug: x\n')
+
+    def test_existing_english_search_title_wins(self):
+        self.target.write_text('---\ntitle: "Old"\nseoTitle: "Own"\n---\n', "utf-8")
+        result = translate.keep_own('---\ntitle: "New"\nseoTitle: "Translated"\n---\n', self.target)
+        self.assertIn('title: "New"\nseoTitle: "Own"', result)
+
+    def test_glossary_keys(self):
+        self.assertEqual(translate.glossary_keys('{{< g "b" >}}x{{< /g >}} {{< g "a" >}}y{{< /g >}}'), ["a", "b"])
 
     def test_new_page_stays_as_translated(self):
         text = '---\ntitle: "New"\nslug: "fragen"\n---\n'
-        self.assertEqual(translate.keep_slug(text, self.target), text)
+        self.assertEqual(translate.keep_own(text, self.target), text)
 
 
 class Pending(unittest.TestCase):
