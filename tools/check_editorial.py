@@ -9,7 +9,11 @@ check needs no network and no language model. It fails when
   matter key would move its address (url, slug),
 - a source is not a pull request or file in one of the public repositories,
 - a text has more than 500 words,
-- a reviewed text lacks its record or was changed after the review.
+- a reviewed text lacks its record or was changed after the review,
+- a text written with recipe 2 or later has no search title (``seoTitle``) or
+  description of a fitting length, shares its search title with another text, or
+  offers no way on: a post links its public evidence, a glossary entry a post,
+  an application or a source.
 
 Texts still open and texts without a source are counted, not failed.
 
@@ -37,6 +41,10 @@ SHORTCODE = re.compile(r"\{\{<.*?>\}\}")
 STATES = ("open", "blocked", "reviewed")
 RECORD = ("question", "recipe", "reviewed", "result", "text")
 MAX_WORDS = 500
+MAX_TITLE = 60  # search results cut longer titles
+DESCRIPTION = range(70, 161)
+LINK = re.compile(r"\[[^\]]+\]\((?:https://|/|\{\{< relref )")
+EVIDENCE = re.compile(r"\]\(https://github\.com/kemperfekt/(?:fruehlux|klarflux|dogbot|halokline|sites)/")
 
 
 def split(text: str) -> tuple[str, str]:
@@ -54,10 +62,28 @@ def words(text: str) -> int:
 
 
 def fingerprint(text: str) -> str:
-    """Hash of title, description and body; glossary links do not count."""
+    """Hash of titles, description and body; glossary links do not count."""
     front, body = split(text)
     parts = [value(front, "title") or "", value(front, "description") or "", SHORTCODE.sub("", body)]
+    if search := value(front, "seoTitle"):
+        parts.append(search)
     return hashlib.sha256("\n".join(parts).strip().encode()).hexdigest()[:12]
+
+
+def check_search(kind: str, text: str) -> list[str]:
+    """What a text needs since recipe 2, so that it is found and leads on."""
+    front, body = split(text)
+    errors = []
+    title = value(front, "seoTitle") or ""
+    if not 0 < len(title) <= MAX_TITLE:
+        errors.append(f"seoTitle has {len(title)} characters, needs 1 to {MAX_TITLE}")
+    if (length := len(value(front, "description") or "")) not in DESCRIPTION:
+        errors.append(f"description has {length} characters, needs {DESCRIPTION[0]} to {DESCRIPTION[-1]}")
+    if kind == "journal" and not EVIDENCE.search(body):
+        errors.append("no link to public evidence")
+    if kind == "glossary" and not LINK.search(body):
+        errors.append("no link to a post, an application or a source")
+    return errors
 
 
 def check_text(name: str, kind: str, entry: dict, text: str) -> list[str]:
@@ -96,11 +122,14 @@ def check_text(name: str, kind: str, entry: dict, text: str) -> list[str]:
             errors.append('result must be "rewritten" or "kept"')
         if entry.get("text") and entry["text"] != fingerprint(text):
             errors.append("changed after the review: check the text again, then record its fingerprint")
+        if (entry.get("recipe") or 0) >= 2:
+            errors += check_search(kind, text)
     return [f"{name}: {error}" for error in errors]
 
 
 def check(inventory: dict, content: Path) -> list[str]:
     errors = []
+    titles: dict[str, str] = {}
     for kind, folder in FOLDERS.items():
         entries = inventory.get(kind, {})
         files = {p.stem: p for p in (content / folder).glob("*.md") if p.name != "_index.md"}
@@ -111,6 +140,9 @@ def check(inventory: dict, content: Path) -> list[str]:
         for key in sorted(entries.keys() & files.keys()):
             text = files[key].read_text("utf-8")
             errors += check_text(f"{folder}/{key}", kind, entries[key], text)
+            search = value(split(text)[0], "seoTitle")
+            if search and titles.setdefault(search.casefold(), key) != key:
+                errors.append(f"{folder}/{key}: same seoTitle as {titles[search.casefold()]}")
     return errors
 
 

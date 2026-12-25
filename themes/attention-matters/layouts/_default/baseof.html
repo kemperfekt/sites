@@ -7,7 +7,8 @@
 {{- with .Params.robots }}
 <meta name="robots" content="{{ . }}">
 {{- end }}
-{{- $title := .Title }}{{ if eq .Kind "term" }}{{ $title = printf "%s: %s" (T "journal") .Data.Term }}{{ end }}
+{{- /* seoTitle: title for search results; the visible heading stays .Title. */}}
+{{- $title := .Params.seoTitle | default .Title }}{{ if eq .Kind "term" }}{{ $title = printf "%s: %s" (T "journal") .Data.Term }}{{ end }}
 <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
 <meta name="description" content="{{ .Description | default site.Params.description }}">
 <link rel="canonical" href="{{ .Permalink }}">

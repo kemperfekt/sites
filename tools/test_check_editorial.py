@@ -57,6 +57,32 @@ class CheckTextTest(unittest.TestCase):
         self.assertIn("changed after the review", errors(DONE, POST.replace('"T"', '"Neu"')))
 
 
+class RecipeTwoTest(unittest.TestCase):
+    TEXT = POST.replace('description: "D"', f'description: "{"d" * 80}"\nseoTitle: "Suche"').replace(
+        "Ein Text.", "Ein [Beleg](https://github.com/kemperfekt/dogbot/pull/1)."
+    )
+
+    def found(self, text: str, kind: str = "journal") -> str:
+        return "\n".join(check_text("x", kind, DONE | {"recipe": 2, "text": fingerprint(text)}, text))
+
+    def test_complete_text_passes(self) -> None:
+        self.assertEqual(self.found(self.TEXT), "")
+
+    def test_older_texts_are_not_held_to_it(self) -> None:
+        self.assertEqual(errors(DONE), "")
+
+    def test_search_title_description_and_way_on(self) -> None:
+        self.assertIn("seoTitle has 0", self.found(self.TEXT.replace('seoTitle: "Suche"\n', "")))
+        self.assertIn("seoTitle has 61", self.found(self.TEXT.replace("Suche", "s" * 61)))
+        self.assertIn("description has 1 ", self.found(self.TEXT.replace("d" * 80, "D")))
+        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("kemperfekt", "other")))
+        plain = self.TEXT.replace("[Beleg](https://github.com/kemperfekt/dogbot/pull/1)", "Beleg")
+        self.assertIn("no link to a post", self.found(plain, "glossary"))
+
+    def test_search_title_belongs_to_the_reviewed_text(self) -> None:
+        self.assertNotEqual(fingerprint(self.TEXT), fingerprint(self.TEXT.replace("Suche", "Neu")))
+
+
 class CheckInventoryTest(unittest.TestCase):
     def test_missing_entry_and_missing_file(self) -> None:
         with tempfile.TemporaryDirectory() as tmp:
