@@ -34,6 +34,15 @@
   </ol>
 </div>
 {{ end }}
+{{- /* One concept in use, linked from its glossary entry. It has to stay in this first tab: a link to a passage
+       in another tab would open a page that does not show it (tools/check_sites.py). */ -}}
+{{ with .Params.example }}
+<div class="block example" id="{{ .id }}">
+  <h2>{{ .title }}</h2>
+  <div class="prose">{{ range .text }}<p>{{ . }}</p>{{ end }}</div>
+  {{ with .links }}<ul class="chips">{{ range . }}<li>{{ partial "chip.html" . }}</li>{{ end }}</ul>{{ end }}
+</div>
+{{ end }}
 </section>
 <section class="pane" id="performance">
   <h2 class="vh">{{ T "tabPerformance" }}</h2>

@@ -10,6 +10,16 @@ story:
     text: "Ein KI-gestützter Workflow, der Stellenangebote systematisch erfasst, mit meinem Kompetenzprofil abgleicht, bewertet und die Erstellung individueller Bewerbungen unterstützt."
   - label: "Outcome"
     text: "klarflux unterstützt mich dabei, passende Stellen zu erkennen und Bewerbungen vorzubereiten. Den tatsächlichen Zeitgewinn ermittle ich noch."
+example:
+  id: "shadow-mode"
+  title: "Beispiel: Ab wann der Filter aussortieren durfte"
+  text:
+    - "klarflux vergleicht, was eine Stellenanzeige zwingend verlangt, mit meinen Ausschlusskriterien, etwa beim Reiseanteil. Anfangs lief dieser Filter nur im Schattenmodus mit: Er hielt fest, welche Stellen er aussortieren würde und warum. An meiner Auswahl änderte er nichts."
+    - "Seine Urteile haben wir dann mit meinen früheren Entscheidungen verglichen. Einen Teil der Stellen, die ich abgelehnt hatte, hätte auch der Filter aussortiert. Ob er eingeschaltet wird, hing aber an der anderen Frage: Hätte er auch eine Stelle aussortiert, die ich behalten hatte?"
+    - "In zwei Prüfläufen war keine dabei, und erst danach habe ich ihn eingeschaltet. Weil zwei Prüfläufe nichts garantieren, stehen die aussortierten Stellen mit dem Grund in einer eigenen Liste, und jede Woche wird eine Stichprobe daraus geprüft. Was ich ausdrücklich behalten will, bleibt in der Auswahl."
+  links:
+    - { label: "Entscheidung zum Filter", adr: "ADR-0032", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
+    - { label: "Umstellung nach den Prüfläufen", url: "https://github.com/kemperfekt/klarflux/pull/258" }
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
