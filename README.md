@@ -16,7 +16,7 @@ The site is German and English (ADR-0026 in fruehlux), under `/de/` and `/en/`; 
 
 German is the source: pages and journal posts are written in `content/de/`. The English pages in `content/en/` are written by `tools/translate.py` with the OpenAI API: the workflow *Translate* runs once a pull request is ready (not a draft) and commits the English pages of changed German pages to the pull request; drafts are not translated. A ready pull request whose English pages are missing or outdated fails *Checks*. Each English page records a fingerprint of its German source (`sourceHash`) and, if made by the tool, `machineTranslated: true`, which the footer shows as a note. The English page keeps its own `slug`. A hand correction of an English page stays until the German source changes. The legal texts carry `translate: false`; their English versions are kept by hand from the brand repository. Template strings are in `themes/attention-matters/i18n/`.
 
-nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `/de/…` if German is the browser's first language, otherwise to `/en/…` (302, no script, no cookie). The header links to the same page in the other language.
+nginx sends a path without a language prefix (`/`, `/fruehlux/`, old links) to `/de/…` if German is the browser's first language, otherwise to `/en/…` (302, no script, no cookie). A request that names no language, as search engines do, goes permanently to `/de/…` (301, ADR-0039 in fruehlux). The header links to the same page in the other language.
 
 The workflow needs two repository secrets: `OPENAI_API_KEY` and `SITES_PUSH_TOKEN` (fine-grained token, contents and pull requests: write on this repository only).
 
@@ -59,7 +59,7 @@ To recognise a source, add for example `?utm_source=linkedin` to a link.
 
 ## Search engines and AI assistants
 
-attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page names its canonical URL and its other language (`hreflang`, plus `x-default` for `/`); Hugo writes a sitemap per language and an index at `/sitemap.xml`. A page with `robots: "noindex"` and `sitemap: {disable: true}` in its front matter stays out (the legal texts). `static/robots.txt` lets AI assistants search and cite the pages but keeps crawlers that collect training data out. `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) is built from the English home page: projects, journal posts and contact, as plain text.
+attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page names its canonical URL and its other language (`hreflang`, with the English page as `x-default`); Hugo writes a sitemap per language and an index at `/sitemap.xml`. A page with `robots: "noindex"` and `sitemap: {disable: true}` in its front matter stays out (the legal texts). `static/robots.txt` lets AI assistants search and cite the pages but keeps crawlers that collect training data out. `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) is built from the English home page: projects, journal posts and contact, as plain text.
 
 **Addresses stay.** The address of a page comes from its file name, never from its title. When a page is removed or renamed, its old address gets a permanent redirect to an equivalent page (`deploy/nginx.conf`) and a line in `deploy/moved.txt`; without an equivalent page it stays a 404 (`-` in the list). The image workflow builds the state before the change and fails if one of its addresses no longer answers (`tools/check_addresses.py`). `tools/check_sites.py` fails if canonical, `hreflang`, sitemap and robots.txt contradict each other.
 
@@ -69,7 +69,7 @@ attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page n
 | --- | --- |
 | `themes/attention-matters/` | Shared theme: design tokens, fonts (Fira Sans, Fira Code, SIL Open Font License, self-hosted), brand marks, layouts. Source of truth for the design is `docs/brand/` in the brand repository. |
 | `sites/<domain>/` | One Hugo project per domain: `hugo.toml` (title, mark, languages, projects, menus) and `content/de/`, `content/en/`. |
-| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`; strict Content-Security-Policy (scripts and connections only from the own domain). |
+| `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`, permanently to German for requests without one, such as search engines (ADR-0039 in fruehlux); strict Content-Security-Policy (scripts and connections only from the own domain). |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `docs/tone-of-voice.md` | How texts are written and checked. |
 | `.claude/skills/write-journal/`, `editorial/` | Recipe for journal and glossary texts, and the inventory of their sources and reviews. |

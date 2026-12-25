@@ -14,9 +14,10 @@
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">
 {{- end }}
-{{- if .IsHome }}
-<link rel="alternate" hreflang="x-default" href="{{ "/" | absURL }}">
-{{- end }}
+{{- /* Visitors with any other language get the English page (ADR-0039 in fruehlux). */}}
+{{- if .IsTranslated }}{{ range where .AllTranslations "Lang" "en" }}
+<link rel="alternate" hreflang="x-default" href="{{ .Permalink }}">
+{{- end }}{{ end }}
 <link rel="icon" href="{{ .Params.favicon | default "/favicon.svg" }}" type="image/svg+xml">
 <link rel="stylesheet" href="/css/tokens.css">
 <link rel="stylesheet" href="/css/site.css">
