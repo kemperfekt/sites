@@ -12,8 +12,8 @@ lead:
   - "With Attention Matters I explore the use of AI in software development. I develop applications with AI and run them on my own cloud platform."
 storyLabel: "Why my own applications?"
 story:
-  - "I am interested in what we can create with AI when we understand enough to take responsibility for the result as well. That is why I set up Attention Matters as a personal engineering lab. Here I try out new technologies on my own applications and document what works and where the limits are."
-  - "With klarflux, for example, I see the unsuitable suggestions at once. What the AI has missed I only find out if I look for it deliberately. These are the limits I want to understand and learn from."
+  - "I am fascinated by the possibility of turning ideas directly into software with AI. At the same time I am interested in which tasks I can hand over to AI and which decisions I want to keep making myself."
+  - "With Attention Matters I develop and test AI in different use cases. This is how I keep my technical skills up to date."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
@@ -23,15 +23,14 @@ card:
   - "My strength lies at the interface between customers and technology. I find out what people need and develop the right solutions together with technical teams."
   - "I am looking for a permanent position in an agile environment, close to the technology, to solve problems and achieve goals."
 about:
-  - "I have always been drawn to the interface between customers and companies. Especially when software is introduced, there is often friction here. The focus is on the solution, while the actual problem and people’s needs drop out of sight."
-  - "This is exactly where the potential lies. My strength is understanding different perspectives, translating between business requirements and technical possibilities, and directing the energy of conflicts towards a common goal."
-seeking: "I am looking for a permanent position in an agile company where I can use my technical skills and my experience in working with customers to bring complex software into companies successfully."
+  - "I have always been drawn to the interface between software vendors and their customers. Many needs meet here: some people look at the problem, others at the solution. That holds great potential."
+  - "My strength lies in understanding people’s needs and the possibilities of technology, and in developing a common way to the goal with everyone involved."
+seeking: "I am looking for a permanent position in an agile company where I work close to the technology and the customer and bring complex software into companies successfully."
 experienceLabel: "What I bring"
 experience:
-  - "I have worked in technical sales, as a product owner, as a founder and as an IT project manager, always where customers, business departments, product and engineering need to understand each other."
-  - "I have translated requirements into solutions, introduced cloud software at international companies and led the selection of a finance system and co-led its introduction. It was rarely only about technology, but mostly about everyone having the same goal in mind."
-  - "For my own AI applications I take responsibility for the goal, the solution design and the acceptance. I define how we recognise that a solution works, make the architecture decisions and check the results. Claude writes most of the code."
-sourceHash: "67b23096d8249425"
+  - "I have won major international customers for software vendors, been responsible for worldwide SaaS rollouts and localised an American ERP platform for the German market. In the regulated financial sector I assessed the technological opportunities and risks in company acquisitions (M&A) and so prepared the decisions to buy."
+  - "Today I develop and operate my own AI applications on my cloud platform. In working with AI agents I am responsible for the architecture, the specification and the quality of the results."
+sourceHash: "3cba69d5bcf0776c"
 machineTranslated: true
 ---
 
