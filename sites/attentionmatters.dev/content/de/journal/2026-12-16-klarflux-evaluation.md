@@ -26,6 +26,6 @@ Der erste echte Lauf scheiterte zugegebenermaßen am Lese-Kontingent der Google 
 
 ## Ergebnis
 
-Der erste Teil steht: Die Recall-Probe hat einen festen Takt und ordnet jeder verpassten Stelle eine Ursache zu. Ob eine Änderung an den Alerts geschadet hat, soll künftig die letzte Evaluation beantworten. Die Messgrößen der übrigen KI-Schritte und der Vergleich mit einem zweiten Modell im Schattenbetrieb folgen als eigene Stories.
+Der erste Teil steht: Die Recall-Probe hat einen festen Takt und ordnet jeder verpassten Stelle eine Ursache zu. Ob eine Änderung an den Alerts geschadet hat, soll künftig die letzte Evaluation beantworten. Die Messgrößen der übrigen KI-Schritte und der Vergleich mit einem zweiten Modell im {{< g "shadow-mode" >}}Schattenbetrieb{{< /g >}} folgen als eigene Stories.
 
 **Was ich daraus mitnehme:** Ob eine Auswahl gute Treffer enthält (Precision), kann ich selbst prüfen. Um übersehene Treffer zu finden (Recall), brauche ich eine unabhängige Stichprobe. Daraus kann ich ableiten, an welcher Stelle der Auswahlprozess verbessert werden muss.

@@ -1,27 +1,42 @@
 ---
 title: "First the yardstick, then the prompt"
-description: "How a test set with a quality gate became the yardstick for the system prompt of WuffChat."
+seoTitle: "How I test whether a new WuffChat prompt is good enough"
+description: "WuffChat failed the same test twice. The first time, we adjusted the scoring criteria. The second time, we changed the chatbot’s instructions."
 date: 2026-12-09
 draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "ki", "evaluation", "prompt-engineering", "quality-gate"]
-sourceHash: "5c20c191c3dc8b8e"
+sourceHash: "b6b70b2171dd2140"
 machineTranslated: true
 ---
 
 ## Context
 
-If you improve a prompt by feel, you mostly improve your feeling. In V2 there was still no {{< g "testset" >}}test set{{< /g >}}, and changes to the prompt were judged case by case. A tailor measures first and cuts afterwards, and that order was missing. For V3, [ADR-005](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md) therefore states that a test set is the yardstick: at least 85 per cent of the criteria met, and three edge cases must always pass.
+In the second version of WuffChat, improvements were judged case by case. There was no fixed yardstick yet.
+
+A single answer gives you a pretty good idea of whether a change to the prompt, the instructions for the chatbot, has helped. It doesn’t tell you what the change means for all the other conversations.
+
+So before work started on the prompt for the third version, I decided [how we’d be able to tell whether it was any good](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md).
 
 ## Approach
 
-First came the test set with 20 scenarios: twelve dog owners with a specific problem, three people without a dog, two about the flow of the conversation, and three edge cases. The edge cases are someone trying to get WuffChat out of character, a question with no connection to dogs, and an emergency for the vet. There are also five general criteria, such as writing in the first person from the dog’s point of view and no jargon.
+We started with [20 conversation scenarios](https://github.com/kemperfekt/dogbot/pull/52). For each one, we wrote down what makes a good answer. We run this {{< g "testset" >}}test set{{< /g >}} automatically and a language model checks which criteria the answers meet.
 
-Only then did we write the system prompt, deliberately against the errors the prompt from the {{< g "spike" >}}spike{{< /g >}} had shown in the measurement. The most common error remained jargon, because WuffChat picked up terms like “long lead” or “food refusal” from the knowledge base. Instead of a long list of bans, the prompt therefore got a translation list into everyday language. We also added a scenario in which the human swears.
+I set the threshold for release at 85% of all criteria. In three edge cases, though, WuffChat has to meet every criterion on every run. One of them is a veterinary emergency.
+
+On 9 December, WuffChat scored [85.3% across two runs](https://github.com/kemperfekt/dogbot/pull/60#issuecomment-7559440987) and still failed. In the emergency scenario, the chatbot had said “Get to the vet immediately” twice in a row. The model grading the conversation was quite right to flag the repetition. After all, we’d agreed that WuffChat should avoid repeating itself.
+
+In an emergency, though, there’s nothing wrong with saying it twice. So we made an exception in the scoring criteria for urgent advice to see a vet.
+
+On the [next attempt](https://github.com/kemperfekt/dogbot/pull/60#issuecomment-7559634646), WuffChat scored 85.6% and failed the emergency scenario again. This time it had used the German term “Futterverweigerung”, or “food refusal”. Put more simply: the dog isn’t eating.
+
+WuffChat often picked up expressions like that from its knowledge base. So rather than just banning them, we added an everyday wording for many of them to the prompt.
 
 ## Result
 
-With the prompt from the spike, the full test set scored 52.6 per cent. With the translation list, WuffChat passed the {{< g "quality-gate" >}}quality gate{{< /g >}} for the first time on the evening of 9 December, with 87.7 per cent over two full runs and all edge cases in both runs. Part of the increase comes from the fact that we also refined the criteria. A pull request that changes the prompt or the knowledge now automatically starts a small test run.
+That evening, WuffChat passed the full test for the first time. Across two runs it met [87.7% of the criteria](https://github.com/kemperfekt/dogbot/pull/61#issuecomment-7561779859) and passed every check in all three edge cases both times.
 
-**What I take away from this:** A test set with clear evaluation criteria belongs before prompt development; otherwise the {{< g "evaluation" >}}evaluation{{< /g >}} only measures your own gut feeling. Positive instructions, here a translation list, can be more helpful in prompt engineering than long lists of bans.
+I can’t tell from those figures how much those wordings helped. By then we’d added a [21st scenario](https://github.com/kemperfekt/dogbot/pull/61) in which the user swears. And even when we kept the prompt and the test set the same, scores could vary quite a bit from one run to the next.
+
+**What I take away from this:** In an automated {{< g "evaluation" >}}evaluation{{< /g >}}, the percentage alone doesn’t tell you what to do next. The conversations that failed do: sometimes the prompt has to change, and sometimes the test criterion isn’t precise enough.

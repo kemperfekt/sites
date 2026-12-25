@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "evaluation", "recall", "llm", "quality-gate"]
-sourceHash: "7bd288e7f8133d66"
+sourceHash: "8e9cc7a7cae35277"
 machineTranslated: true
 ---
 
@@ -28,6 +28,6 @@ The first real run admittedly failed because of the Google Sheets API read quota
 
 ## Result
 
-The first part is in place: the recall probe has a fixed rhythm and assigns a cause to every missed role. Whether a change to the alerts has done harm should in future be answered by the latest evaluation. The metrics for the other AI steps and the comparison with a second model in shadow mode will follow as separate stories.
+The first part is in place: the recall probe has a fixed rhythm and assigns a cause to every missed role. Whether a change to the alerts has done harm should in future be answered by the latest evaluation. The metrics for the other AI steps and the comparison with a second model in {{< g "shadow-mode" >}}shadow mode{{< /g >}} will follow as separate stories.
 
 **What I take from this:** I can check for myself whether a selection contains good results (precision). To find results that were missed (recall), I need an independent sample. From that I can work out which part of the selection process has to be improved.

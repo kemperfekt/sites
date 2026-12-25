@@ -318,19 +318,17 @@ text = "7549b7962aa5"
 date = "2026-12-09"
 projects = ["WuffChat"]
 sources = [
+  "dogbot:docs/adr/ADR-005-test-set-as-quality-yardstick.md",
   "dogbot#52",
-  "dogbot#55",
-  "dogbot#57",
-  "dogbot#61",
-  "dogbot#58",
   "dogbot#60",
+  "dogbot#61",
 ]
 state = "reviewed"
-question = "Woher weiß ich, ob ein Prompt besser geworden ist?"
-recipe = 1
-reviewed = "2026-12-22"
-result = "kept"
-text = "c70067ea3e6c"
+question = "Woran erkenne ich, ob ein neuer Prompt gut genug ist?"
+recipe = 2
+reviewed = "2026-12-25"
+result = "rewritten"
+text = "d30a22f8bc5f"
 
 [journal."2026-12-09-wuffchat-wissen-im-kontext"]
 date = "2026-12-09"
@@ -912,6 +910,19 @@ recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
 text = "b5487bddd6a7"
+
+[glossary."shadow-mode"]
+sources = [
+  "klarflux:docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md",
+  "klarflux#217",
+  "klarflux#258",
+]
+state = "reviewed"
+question = "Was ist der Schattenmodus bei einem KI-Filter?"
+recipe = 2
+reviewed = "2026-12-25"
+result = "rewritten"
+text = "95d54e01648a"
 
 [glossary."sops"]
 sources = [
