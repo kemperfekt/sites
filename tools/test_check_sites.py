@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_sites import check_search, check_site
+from check_sites import check_invitation, check_search, check_site
 
 DOMAIN = "example.dev"
 
@@ -145,6 +145,35 @@ class CheckSearchTests(unittest.TestCase):
         closed = f"User-agent: *\nDisallow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n"
         self.assertTrue(any("shuts out" in p for p in self.problems(robots=closed)))
         self.assertTrue(any("name the sitemap" in p for p in self.problems(robots="User-agent: *\nAllow: /\n")))
+
+
+class CheckInvitationTests(unittest.TestCase):
+    path = "de/journal/2026-01-01-a/index.html"
+    url = f"https://{DOMAIN}/de/journal/2026-01-01-a/"
+
+    def problems(self, body: str, path: str = path) -> list[str]:
+        return site_with({path: page(f'<link rel="canonical" href="{self.url}">', body)}, check_invitation)
+
+    def draft(self, url: str, text: str = "Hallo%20Philipp") -> str:
+        return f'<a href="mailto:a@{DOMAIN}?subject=A&amp;body={text}%0D%0A{url}%0D%0A">Nachricht</a>'
+
+    def test_one_draft_with_the_canonical_address_passes(self):
+        self.assertEqual(self.problems(self.draft(self.url)), [])
+
+    def test_missing_or_double_invitation_fails(self):
+        for body in ("", self.draft(self.url) * 2):
+            self.assertIn("expected 1", self.problems(body)[0])
+
+    def test_invitation_elsewhere_fails_but_a_plain_address_passes(self):
+        self.assertIn("expected 0", self.problems(self.draft(self.url), "de/glossar/a/index.html")[0])
+        self.assertEqual(self.problems(f'<a href="mailto:a@{DOMAIN}">Mail</a>', "de/glossar/a/index.html"), [])
+
+    def test_draft_with_another_address_fails(self):
+        for url in (f"https://{DOMAIN}/", self.url + "%3Futm_source%3Dx"):
+            self.assertIn("does not name the page", self.problems(self.draft(url))[0])
+
+    def test_plus_sign_as_space_fails(self):
+        self.assertIn("not encoded", self.problems(self.draft(self.url, "Hallo+Philipp"))[0])
 
 
 if __name__ == "__main__":

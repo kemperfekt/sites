@@ -104,6 +104,13 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .acts a:hover { color: var(--tx); background: var(--seg); }
 .acts svg { width: 20px; height: 20px; }
 
+/* Invitation to get in touch after a text */
+.invite { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: var(--space-4); max-width: var(--content-width); margin: var(--space-8) 0 0; padding: var(--space-4); background: var(--card); border: 1px solid var(--edge); border-radius: var(--r); box-shadow: var(--lift); }
+.invite .avatar { width: 56px; height: 56px; }
+.invite h2 { margin: 0 0 2px; font-size: 1.05rem; line-height: 1.3; }
+.invite p { margin: 0; text-wrap: balance; font-size: 0.92rem; line-height: 1.45; color: var(--tx2); }
+.invite a.fact { min-height: 44px; }
+
 /* Sections */
 .block { padding: var(--space-8) 0 0; }
 .block h2, .sec-h h2 { font-size: 1.6rem; margin: 0 0 var(--space-4); }
@@ -341,6 +348,13 @@ footer a { color: var(--tx2); }
   .wrap { padding: 0 var(--space-4); }
   .top .in { padding: calc(var(--space-2) + env(safe-area-inset-top, 0px)) var(--space-4) var(--space-2); gap: var(--space-2); }
   .wordmark { font-size: 1.05rem; }
+  /* Portrait and title form the head, text and button share its left edge */
+  .invite { grid-template-columns: auto 1fr; gap: var(--space-3); }
+  .invite > div { display: contents; }
+  .invite .avatar { width: 52px; height: 52px; }
+  .invite h2 { grid-area: 1 / 2; margin: 0; font-size: 1.1rem; }
+  .invite p, .invite a.fact { grid-column: 1 / -1; }
+  .invite a.fact { justify-content: center; }
   .brand svg { width: 30px; }
   .brand-sub { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   .back { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin-right: auto; font-weight: 600; text-decoration: none; }

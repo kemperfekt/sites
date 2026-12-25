@@ -4,7 +4,8 @@
   <h1 class="ptitle">{{ .Title }}</h1>
   {{ partial "question-rows.html" . }}
   <div class="prose">{{ .Content }}
-    <p class="next">{{ with site.GetPage "/projekte" }}<a href="{{ .RelPermalink }}">{{ T "moreApplications" }}</a>{{ end }}{{ with site.GetPage "/ueber-mich" }} · <a href="{{ .RelPermalink }}">{{ T "contact" }}</a>{{ end }}</p>
+    <p class="next">{{ with site.GetPage "/projekte" }}<a href="{{ .RelPermalink }}">{{ T "moreApplications" }}</a>{{ end }}</p>
   </div>
+  {{ partial "contact-invite.html" . }}
 </article>
 {{ end }}
