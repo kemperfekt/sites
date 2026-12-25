@@ -1,22 +1,22 @@
-"""Tests for check_sites.py: the check enforcing hard rule 2 (no external requests)."""
+"""Tests for check_sites.py: hard rule 2 (no external requests) and signals for search engines."""
 
 import tempfile
 import unittest
 from pathlib import Path
 
-from check_sites import check_site
+from check_sites import check_search, check_site
 
 DOMAIN = "example.dev"
 
 
-def site_with(files: dict[str, str]) -> list[str]:
+def site_with(files: dict[str, str], check=check_site) -> list[str]:
     with tempfile.TemporaryDirectory() as tmp:
         site = Path(tmp) / DOMAIN
         for name, text in files.items():
             path = site / name
             path.parent.mkdir(parents=True, exist_ok=True)
             path.write_text(text, encoding="utf-8")
-        return check_site(site)
+        return check(site)
 
 
 def page(head: str = "", body: str = "") -> str:
@@ -82,6 +82,53 @@ class CheckSiteTests(unittest.TestCase):
     def test_canonical_to_other_origin_fails(self):
         problems = site_with({"index.html": page('<link rel="canonical" href="https://other.dev/">')})
         self.assertTrue(any("canonical or hreflang" in p for p in problems))
+
+
+def version(path: str, others: str = "de en", head: str = "") -> str:
+    """A page with canonical and hreflang links as the theme writes them."""
+    links = "".join(
+        f'<link rel="alternate" hreflang="{lang}" href="https://{DOMAIN}/{lang}/">' for lang in others.split()
+    )
+    return page(f'<link rel="canonical" href="https://{DOMAIN}/{path}">{links}{head}')
+
+
+SEARCH = {
+    "de/index.html": version("de/"),
+    "en/index.html": version("en/"),
+    "robots.txt": f"User-agent: *\nAllow: /\n\nSitemap: https://{DOMAIN}/sitemap.xml\n",
+    "sitemap.xml": f"<sitemapindex><loc>https://{DOMAIN}/all.xml</loc></sitemapindex>",
+    "all.xml": f"<urlset><loc>https://{DOMAIN}/de/</loc><loc>https://{DOMAIN}/en/</loc></urlset>",
+}
+
+
+class CheckSearchTests(unittest.TestCase):
+    def problems(self, **changes: str) -> list[str]:
+        names = {"de": "de/index.html", "en": "en/index.html", "robots": "robots.txt", "urls": "all.xml"}
+        return site_with({**SEARCH, **{names[k]: v for k, v in changes.items()}}, check_search)
+
+    def test_consistent_site_passes(self):
+        self.assertEqual(self.problems(), [])
+
+    def test_canonical_must_name_the_page_itself(self):
+        self.assertTrue(any("canonical is" in p for p in self.problems(en=version("de/"))))
+        self.assertTrue(any("canonical is missing" in p for p in self.problems(en=page())))
+
+    def test_hreflang_must_be_returned(self):
+        self.assertTrue(any("not returned" in p for p in self.problems(en=version("en/", "en"))))
+
+    def test_hreflang_must_name_the_page_itself(self):
+        self.assertTrue(any("page itself" in p for p in self.problems(en=version("en/", "de"))))
+
+    def test_sitemap_lists_exactly_the_indexable_pages(self):
+        noindex = version("en/", head='<meta name="robots" content="noindex">')
+        self.assertTrue(any("but noindex" in p for p in self.problems(en=noindex)))
+        only = f"<urlset><loc>https://{DOMAIN}/de/</loc></urlset>"
+        self.assertTrue(any("missing in the sitemap" in p for p in self.problems(urls=only)))
+
+    def test_robots_txt_must_name_the_sitemap_and_stay_open(self):
+        closed = f"User-agent: *\nDisallow: /\nSitemap: https://{DOMAIN}/sitemap.xml\n"
+        self.assertTrue(any("shuts out" in p for p in self.problems(robots=closed)))
+        self.assertTrue(any("name the sitemap" in p for p in self.problems(robots="User-agent: *\nAllow: /\n")))
 
 
 if __name__ == "__main__":

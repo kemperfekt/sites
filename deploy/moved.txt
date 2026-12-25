@@ -1,0 +1,21 @@
+# Addresses that were published once and have moved: old address, new address.
+# tools/check_addresses.py requests each one from the built image and expects a
+# single permanent redirect (301). Whoever removes or renames a page adds a line
+# here and the redirect in deploy/nginx.conf. A page without an equivalent
+# successor stays a 404 ("-" instead of the new address); it is never sent to
+# the home page.
+/de/projects/ /de/projekte/
+/de/projects/attention-matters/ /de/journal/attention-matters/
+/de/projects/fruehlux/ /de/journal/fruehlux/
+/de/projects/halokline/ /de/journal/halokline/
+/de/projects/klarflux/ /de/journal/klarflux/
+/de/projects/wuffchat/ /de/journal/wuffchat/
+/en/projects/attention-matters/ /en/journal/attention-matters/
+/en/projects/fruehlux/ /en/journal/fruehlux/
+/en/projects/halokline/ /en/journal/halokline/
+/en/projects/klarflux/ /en/journal/klarflux/
+/en/projects/wuffchat/ /en/journal/wuffchat/
+/de/journal/2026-12-09-dogbot-neubau/ /de/journal/2026-12-09-wuffchat-testset-und-prompt/
+/en/journal/2026-12-09-dogbot-neubau/ /en/journal/2026-12-09-wuffchat-testset-und-prompt/
+/de/journal/2026-12-10-dogbot-evaluation/ /de/journal/2026-12-09-wuffchat-testset-und-prompt/
+/en/journal/2026-12-10-dogbot-evaluation/ /en/journal/2026-12-09-wuffchat-testset-und-prompt/

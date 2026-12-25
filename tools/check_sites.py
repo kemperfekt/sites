@@ -11,7 +11,11 @@ Checks every site in the given output directory (one folder per domain):
 - no page is built below /<lang>/projects/, where nginx redirects to the
   journal filter and would hide it;
 - no URL was rejected by Hugo's escaping (``#ZgotmplZ``);
-- every domain under sites/ is listed in deploy/nginx.conf.
+- every domain under sites/ is listed in deploy/nginx.conf;
+- search engines get consistent signals: every page names itself as canonical,
+  language versions name themselves and each other (hreflang), the sitemaps list
+  exactly the pages without ``noindex``, and robots.txt names the sitemap and
+  does not shut out everyone.
 
 Usage: ``python3 tools/check_sites.py <output-dir>``
 """
@@ -32,6 +36,9 @@ class Collector(HTMLParser):
         super().__init__()
         self.refs: list[tuple[str, str]] = []
         self.problems: list[str] = []
+        self.canonical = ""
+        self.alternates: dict[str, str] = {}
+        self.noindex = False
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
@@ -45,6 +52,12 @@ class Collector(HTMLParser):
         # like internal links when they point to the site's own origin.
         if tag == "link" and values.get("rel") in ("canonical", "alternate"):
             tag = "link-self"
+            if values["rel"] == "canonical":
+                self.canonical = values.get("href") or ""
+            elif values.get("hreflang"):
+                self.alternates[values["hreflang"] or ""] = values.get("href") or ""
+        if tag == "meta" and values.get("name") == "robots":
+            self.noindex = "noindex" in (values.get("content") or "")
         for name in ("href", "src"):
             if values.get(name):
                 self.refs.append((tag, values[name] or ""))
@@ -96,6 +109,47 @@ def check_site(site: Path) -> list[str]:
     return problems
 
 
+def sitemap_urls(site: Path, name: str = "sitemap.xml") -> set[str]:
+    text = (site / name).read_text(encoding="utf-8") if (site / name).is_file() else ""
+    urls = set(re.findall(r"<loc>(.*?)</loc>", text))
+    if "<sitemapindex" in text:
+        own = f"https://{site.name}/"
+        return {url for child in urls for url in sitemap_urls(site, child.removeprefix(own))}
+    return urls
+
+
+def check_search(site: Path) -> list[str]:
+    """Canonical, hreflang, sitemap and robots.txt must not contradict each other."""
+    problems: list[str] = []
+    pages: dict[str, Collector] = {}
+    for page in sorted(site.rglob("index.html")):
+        path = page.parent.relative_to(site).as_posix()
+        url = f"https://{site.name}/" + ("" if path == "." else f"{path}/")
+        pages[url] = Collector()
+        pages[url].feed(page.read_text(encoding="utf-8"))
+    for url, page in pages.items():
+        if page.canonical != url:
+            problems.append(f"{url}: canonical is {page.canonical or 'missing'}")
+        versions = {lang: href for lang, href in page.alternates.items() if lang != "x-default"}
+        if versions and url not in versions.values():
+            problems.append(f"{url}: hreflang does not name the page itself")
+        for lang, href in versions.items():
+            if href not in pages or url not in pages[href].alternates.values():
+                problems.append(f"{url}: hreflang {lang} is not returned by {href}")
+    listed = sitemap_urls(site)
+    indexable = {url for url, page in pages.items() if not page.noindex}
+    problems += [f"{url}: missing in the sitemap" for url in sorted(indexable - listed)]
+    problems += [f"{url}: in the sitemap, but noindex or not built" for url in sorted(listed - indexable)]
+    robots = site / "robots.txt"
+    lines = robots.read_text(encoding="utf-8").splitlines() if robots.is_file() else []
+    if f"Sitemap: https://{site.name}/sitemap.xml" not in lines:
+        problems.append(f"{site.name}/robots.txt: does not name the sitemap")
+    rules = [line.strip().lower() for line in lines if line.strip() and not line.startswith("#")]
+    if any(pair == ("user-agent: *", "disallow: /") for pair in zip(rules, rules[1:])):
+        problems.append(f"{site.name}/robots.txt: shuts out all search engines")
+    return problems
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -111,7 +165,7 @@ def main() -> int:
         if not any((out / domain).glob("index.html")) and not any((out / domain).glob("*/index.html")):
             problems.append(f"{domain}: not built")
             continue
-        problems += check_site(out / domain)
+        problems += check_site(out / domain) + check_search(out / domain)
     for problem in problems:
         print(problem)
     print(f"{len(domains)} sites checked, {len(problems)} problems")

@@ -36,6 +36,19 @@ jobs:
         with:
           persist-credentials: false
 
+      # The state before the change, to notice a published address that would
+      # disappear (tools/check_addresses.py).
+      - name: Build the pages before the change
+        env:
+          BEFORE: ${{ github.event.pull_request.base.sha || github.event.before }}
+        run: |
+          tools/install_hugo.sh "$RUNNER_TEMP/bin"
+          git fetch --no-tags --quiet --depth=1 origin "$BEFORE"
+          git worktree add --quiet --detach "$RUNNER_TEMP/before" "$BEFORE"
+          for dir in "$RUNNER_TEMP"/before/sites/*/; do
+            "$RUNNER_TEMP/bin/hugo" --source "$dir" --quiet --destination "$RUNNER_TEMP/pages/$(basename "$dir")"
+          done
+
       - name: Build
         run: docker build --pull -t sites:ci .
 
@@ -67,6 +80,10 @@ jobs:
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' http://localhost:8080/de/projects/klarflux/)" = "/de/journal/klarflux/"
           test "$(curl -s -o /dev/null -w '%header{location}' -H 'Host: attentionmatters.dev' http://localhost:8080/de/projects/)" = "/de/projekte/"
           curl -fsS -o /dev/null -H 'Host: attentionmatters.dev' http://localhost:8080/en/projects/
+          # Sitemap, moved addresses and every address of the state before the change.
+          for dir in "$RUNNER_TEMP"/pages/*/; do
+            python3 tools/check_addresses.py http://localhost:8080 "$(basename "$dir")" --before "$dir"
+          done
           # Search engines and AI assistants: served at the root, without a language redirect.
           for file in robots.txt sitemap.xml llms.txt; do
             curl -fsS -o /dev/null -H 'Host: attentionmatters.dev' "http://localhost:8080/$file"
