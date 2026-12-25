@@ -110,7 +110,7 @@ h1, h2, h3 { font-family: var(--font-heading); line-height: var(--leading-headin
 .invite h2 { margin: 0 0 var(--space-2); font-size: 1.4rem; }
 .invite p { margin: 0 0 var(--space-4); line-height: 1.55; }
 .invite .who { font: 800 1rem var(--font-wordmark); }
-.invite .invite-acts { display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.invite .invite-acts { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: var(--space-2); }
 .invite .invite-acts a { min-height: 44px; }
 .invite .hint { margin: 0; font-size: 0.85rem; color: var(--tx2); }
 .invite .address { white-space: nowrap; user-select: all; color: var(--tx); }
