@@ -61,6 +61,8 @@ To recognise a source, add for example `?utm_source=linkedin` to a link.
 
 attentionmatters.dev is open to search engines (owner, 2026-12-12). Every page names its canonical URL and its other language (`hreflang`, plus `x-default` for `/`); Hugo writes a sitemap per language and an index at `/sitemap.xml`. A page with `robots: "noindex"` and `sitemap: {disable: true}` in its front matter stays out (the legal texts). `static/robots.txt` lets AI assistants search and cite the pages but keeps crawlers that collect training data out. `/llms.txt` ([llmstxt.org](https://llmstxt.org/)) is built from the English home page: projects, journal posts and contact, as plain text.
 
+**Addresses stay.** The address of a page comes from its file name, never from its title. When a page is removed or renamed, its old address gets a permanent redirect to an equivalent page (`deploy/nginx.conf`) and a line in `deploy/moved.txt`; without an equivalent page it stays a 404 (`-` in the list). The image workflow builds the state before the change and fails if one of its addresses no longer answers (`tools/check_addresses.py`). `tools/check_sites.py` fails if canonical, `hreflang`, sitemap and robots.txt contradict each other.
+
 ## Layout
 
 | Path | Content |
