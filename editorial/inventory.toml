@@ -328,7 +328,7 @@ question = "Woran erkenne ich, ob ein neuer Prompt gut genug ist?"
 recipe = 2
 reviewed = "2026-12-25"
 result = "rewritten"
-text = "17961d9b3d8b"
+text = "d30a22f8bc5f"
 
 [journal."2026-12-09-wuffchat-wissen-im-kontext"]
 date = "2026-12-09"
@@ -922,7 +922,7 @@ question = "Was ist der Schattenmodus bei einem KI-Filter?"
 recipe = 2
 reviewed = "2026-12-25"
 result = "rewritten"
-text = "ca7d1f1b84b2"
+text = "95d54e01648a"
 
 [glossary."sops"]
 sources = [
