@@ -76,6 +76,7 @@ A page can carry `seoTitle`, the title for search results; the visible heading s
 | `deploy/nginx.conf` | Serves each site by host name on port 8080; unknown hosts get 404; language redirect by `Accept-Language`, permanently to German for requests without one, such as search engines (ADR-0039 in fruehlux); strict Content-Security-Policy (scripts and connections only from the own domain). |
 | `Dockerfile` | Builds every site with the pinned Hugo release, then copies them into an unprivileged nginx image. |
 | `editorial/` | Inventory of the journal and glossary texts: their sources and reviews. |
+| `docs/factory.md` | Building blocks shared with the other projects and their status |
 | `tools/` | Checks shared with the other projects (commit hygiene, pull request title, action pins, attribution removal) the site checks and the translation tool `translate.py`. |
 
 ## Add a project page
