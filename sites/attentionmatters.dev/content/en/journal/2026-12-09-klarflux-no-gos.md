@@ -6,13 +6,13 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "schattenmodus", "llm", "jobsuche"]
-sourceHash: "a656f73592ee4f4b"
+sourceHash: "2246e8fef591ceae"
 machineTranslated: true
 ---
 
 ## Context
 
-An AI should only take something away from me once I have seen how well it judges. On 9 December, when reviewing the shortlist, I rejected all new entries, about half of them for reasons that klarflux already knew. There I keep a list of exclusion criteria, my no-gos, and since 7 December there has been a check that compares a job ad’s must-have criteria against them. But it deliberately ran in shadow mode: it wrote its results down without changing the shortlist. It is like a learner driver who first rides along next to the driving instructor and says at every junction what they would do. They only get to take the wheel once their answers are right.
+An AI should only take something away from me once I have seen how well it judges. On 9 December, when reviewing the shortlist, I rejected all new entries, about half of them for reasons that klarflux already knew. There I keep a list of exclusion criteria, my no-gos, and since 7 December there has been a check that compares a job ad’s must-have criteria against them. But it deliberately ran in {{< g "shadow-mode" >}}shadow mode{{< /g >}}: it wrote its results down without changing the shortlist. It is like a learner driver who first rides along next to the driving instructor and says at every junction what they would do. They only get to take the wheel once their answers are right.
 
 ## Approach
 
