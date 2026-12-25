@@ -12,8 +12,8 @@ lead:
   - "Mit Attention Matters erforsche ich den Einsatz von KI in der Softwareentwicklung. Ich entwickle Anwendungen mit KI und betreibe sie auf meiner eigenen Cloud-Plattform."
 storyLabel: "Warum eigene Anwendungen?"
 story:
-  - "Mich interessiert, was wir mit KI gestalten können, wenn wir genug verstehen, um auch für das Ergebnis Verantwortung zu übernehmen. Deshalb habe ich Attention Matters als persönliches Engineering-Labor aufgebaut. Hier erprobe ich neue Technologien an eigenen Anwendungen und dokumentiere, was funktioniert und wo die Grenzen liegen."
-  - "Bei klarflux zum Beispiel sehe ich die unpassenden Vorschläge sofort. Was die KI übersehen hat, finde ich nur heraus, wenn ich gezielt danach suche. Genau solche Grenzen möchte ich verstehen und daraus lernen."
+  - "Mich fasziniert die Möglichkeit, Ideen mit KI unmittelbar in Software umzusetzen. Gleichzeitig interessiert mich die Frage, welche Aufgaben ich an KI übertragen kann und welche Entscheidungen ich weiterhin selbst treffen möchte."
+  - "Attention Matters ist mein persönliches Engineering-Labor. Hier entwickle ich Anwendungen, untersuche die Möglichkeiten und Grenzen von KI und gewinne Erkenntnisse, die sich auf den Einsatz von Technologie in Unternehmen übertragen lassen."
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
@@ -23,14 +23,13 @@ card:
   - "Meine Stärke liegt an der Schnittstelle zwischen Kunden und Technologie. Ich kläre, was Menschen brauchen, und entwickle gemeinsam mit technischen Teams die passenden Lösungen."
   - "Ich suche eine Festanstellung in einem agilen Umfeld, nah an der Technologie, um Probleme zu lösen und Ziele zu erreichen."
 about:
-  - "Schon immer zieht es mich an die Schnittstelle zwischen Kunden und Unternehmen. Gerade bei der Einführung von Software knirscht es hier häufig. Der Fokus liegt auf der Lösung, während das eigentliche Problem und die Bedürfnisse der Menschen aus dem Blick geraten."
-  - "Genau hier liegt Potenzial. Meine Stärke ist es, unterschiedliche Perspektiven zu verstehen, zwischen fachlichen Anforderungen und technischen Möglichkeiten zu übersetzen und die Energie aus Konflikten auf ein gemeinsames Ziel zu richten."
-seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich meine technische Kompetenz und meine Erfahrung im Umgang mit Kunden einsetzen kann, um komplexe Software erfolgreich in Unternehmen zu bringen."
+  - "Schon immer zieht es mich an die Schnittstelle zwischen Softwareanbietern und ihren Kunden. Hier treffen unterschiedliche Vorstellungen vom Problem und seiner Lösung aufeinander. Genau darin liegt für mich das Potenzial."
+  - "Meine Stärke liegt darin, die Bedürfnisse der Menschen und die Möglichkeiten der Technologie zu verstehen und mit den Beteiligten einen gemeinsamen Weg zum Ziel zu entwickeln."
+seeking: "Ich suche eine Festanstellung in einem agilen Unternehmen, in dem ich nah an der Technologie und am Kunden arbeite und komplexe Software erfolgreich in Unternehmen bringe."
 experienceLabel: "Was ich mitbringe"
 experience:
-  - "Gearbeitet habe ich im technischen Vertrieb, als Produktverantwortlicher, als Gründer und als IT-Projektleiter, immer dort, wo Kunden, Fachbereiche, Produkt und Entwicklung einander verstehen müssen."
-  - "Ich habe Anforderungen in Lösungen übersetzt, Cloud-Software bei internationalen Unternehmen eingeführt und die Auswahl einer Finanzsoftware gesteuert und ihre Einführung mitgeleitet. Dabei ging es selten nur um Technik, sondern meist darum, dass alle dasselbe Ziel vor Augen haben."
-  - "Bei meinen eigenen KI-Anwendungen übernehme ich die Verantwortung für Ziel, Lösungsentwurf und Abnahme. Ich lege fest, woran wir erkennen, ob eine Lösung funktioniert, treffe Architekturentscheidungen und prüfe die Ergebnisse. Den Code schreibt überwiegend Claude."
+  - "Ich habe internationale Großkunden für Softwareprodukte gewonnen, Cloud-Anwendungen weltweit eingeführt und ein eigenes SaaS-Unternehmen aufgebaut und verkauft. Im regulierten Finanzumfeld habe ich technologische Chancen und Risiken bewertet und damit Unternehmensentscheidungen vorbereitet."
+  - "Heute entwickle und betreibe ich eigene KI-Anwendungen auf meiner Cloud-Plattform. In der Zusammenarbeit mit KI-Agenten verantworte ich die Architektur, die Spezifikation und die Qualität der Ergebnisse."
 ---
 
 {{< questions title="Fragen aus der Praxis" >}}
