@@ -1,6 +1,8 @@
+import tempfile
 import unittest
+from pathlib import Path
 
-from link_glossary import link
+from link_glossary import link, targets
 
 TERMS = {"adr": ["ADR", "ADRs"], "gitops": ["GitOps"], "mock": ["Mock", "Mocks"]}
 HEAD = '---\ntitle: "GitOps im Titel"\n---\n'
@@ -31,6 +33,14 @@ class LinkTest(unittest.TestCase):
         text = HEAD + '{{< g "gitops" >}}GitOps{{< /g >}} und GitOps.\n'
         self.assertEqual(link(text, TERMS), text)
         self.assertEqual(link(HEAD + "GitOps.\n", TERMS, own="gitops"), HEAD + "GitOps.\n")
+
+    def test_pages_maintained_by_hand_are_no_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Path(tmp) / "content" / "de" / "journal"
+            journal.mkdir(parents=True)
+            (journal / "a.md").write_text(HEAD + "GitOps.\n", "utf-8")
+            (journal / "fest.md").write_text("---\ntranslate: false\n---\nGitOps.\n", "utf-8")
+            self.assertEqual([path.name for path, _ in targets(Path(tmp))], ["a.md"])
 
 
 if __name__ == "__main__":

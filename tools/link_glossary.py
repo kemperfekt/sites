@@ -4,7 +4,8 @@ Glossary entries live in sites/<site>/content/de/glossar/<key>.md; their front
 matter lists the spellings to look for under ``match``. In every German journal
 post and glossary entry, the first use of a term in running text becomes
 ``{{< g "key" >}}text{{< /g >}}``. Headings, code, links, shortcodes and the
-front matter are left alone, and an entry never links to itself. The English
+front matter are left alone, and an entry never links to itself. Pages maintained by
+hand (``translate: false``) are never changed. The English
 pages get the links through the translation.
 
 Usage: ``python3 tools/link_glossary.py`` rewrites the files;
@@ -85,7 +86,12 @@ def targets(site: Path) -> list[tuple[Path, str | None]]:
     de = site / "content" / "de"
     posts = [(p, None) for p in sorted((de / "journal").glob("*.md")) if p.name != "_index.md"]
     glossary = [(p, p.stem) for p in sorted((de / "glossar").glob("*.md")) if p.name != "_index.md"]
-    return posts + glossary
+    return [(path, own) for path, own in posts + glossary if not by_hand(path)]
+
+
+def by_hand(path: Path) -> bool:
+    front = FRONT.match(path.read_text("utf-8"))
+    return bool(front and re.search(r"^translate: false$", front.group(1), re.M))
 
 
 def main(argv: list[str]) -> int:
