@@ -16,7 +16,7 @@ example:
   text:
     - "klarflux compares what a job advert strictly requires with my exclusion criteria, such as the share of travel. At first, this filter only ran in shadow mode: it recorded which jobs it would exclude and why. It didn’t change my shortlist."
     - "We then compared its decisions with the ones I had already made. Some of the jobs I had rejected would have been excluded by the filter too. Whether to switch it on depended on the opposite question, though: would it also have excluded a job I had kept?"
-    - "In two test runs there wasn’t a single one, and only then did I switch it on. Two test runs don’t guarantee anything, so the excluded jobs are kept in a separate list with the reason, and a sample from it is checked every week. The filter never excludes anything I explicitly want to keep."
+    - "In two test runs there wasn’t a single one, and only then did I switch it on. Two test runs don’t guarantee anything, though, so the excluded jobs are kept in a separate list with the reason for each one. That way, I can still check later whether I’ve missed a suitable job. The filter never excludes anything I explicitly want to keep."
   links:
     - { label: "Decision about the filter", adr: "ADR-0032", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
     - { label: "Change after the test runs", url: "https://github.com/kemperfekt/klarflux/pull/258" }
@@ -51,6 +51,6 @@ performance:
     - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
     - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
   source: "Benchmark: precision and recall from information retrieval. Measurement: my judgements on the shortlist, weekly sample of filtered-out roles, daily export."
-sourceHash: "96241036044c2cde"
+sourceHash: "19d8f1001d7ff994"
 machineTranslated: true
 ---
