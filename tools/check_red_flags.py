@@ -1,11 +1,10 @@
 """Hold page and journal changes that touch a red flag for the owner.
 
-The red flags are listed by category in docs/tone-of-voice.md (section
-"Red flags"). The terms that point to them are never stored in this public
-repository: CI reads them from the secret SITES_RED_FLAGS, locally they come
-from the git-ignored file .redflags. One term per line, optionally prefixed
-with its category number, e.g. "3: some term"; lines starting with # are
-comments.
+The red flags are listed in CLAUDE.md. The terms that point to them are never
+stored in this public repository: CI reads them from the secret
+SITES_RED_FLAGS, locally they come from the git-ignored file .redflags. One
+term per line, optionally prefixed with its category number, e.g. "3: some
+term"; lines starting with # are comments.
 
 Only German content files and the editorial inventory changed against the base
 are checked (the English pages are translated from the German ones). A finding names file, line and category,
