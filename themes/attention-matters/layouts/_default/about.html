@@ -8,8 +8,7 @@
     <div class="box"><h2>{{ T "contact" }}</h2>{{ partial "actions.html" . }}</div>
   </aside>
 </div>
-<div class="cols">
-  <div>
+<div class="pair">
     {{- with $home.Params.experience }}
     <section class="block" id="erfahrung">
       <h2>{{ $home.Params.experienceLabel }}</h2>
@@ -22,6 +21,5 @@
       <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
     </section>
     {{- end }}
-  </div>
 </div>
 {{ end }}
