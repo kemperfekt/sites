@@ -3,7 +3,7 @@ import unittest
 from pathlib import Path
 
 import translate
-from link_glossary import english, follow, link
+from link_glossary import english, follow, link, targets
 
 TERMS = {"adr": ["ADR", "ADRs"], "gitops": ["GitOps"], "mock": ["Mock", "Mocks"]}
 HEAD = '---\ntitle: "GitOps im Titel"\n---\n'
@@ -40,6 +40,14 @@ class LinkTest(unittest.TestCase):
         self.assertEqual(link(text, TERMS), text)
         self.assertEqual(link(HEAD + "GitOps.\n", TERMS, own="gitops"), HEAD + "GitOps.\n")
 
+    def test_pages_maintained_by_hand_are_no_target(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            journal = Path(tmp) / "content" / "de" / "journal"
+            journal.mkdir(parents=True)
+            (journal / "a.md").write_text(HEAD + "GitOps.\n", "utf-8")
+            (journal / "fest.md").write_text("---\ntranslate: false\n---\nGitOps.\n", "utf-8")
+            self.assertEqual([path.name for path, _ in targets(Path(tmp))], ["a.md"])
+
 
 class FollowTest(unittest.TestCase):
     """A new entry links old texts without having them translated again."""
@@ -66,6 +74,15 @@ class FollowTest(unittest.TestCase):
         before = self.en.read_text("utf-8")
         follow(self.de, self.en, self.new, {"shadow-mode": ["shadow mode"]}, None)
         self.assertEqual(self.en.read_text("utf-8"), before)
+
+    def test_english_page_maintained_by_hand_stays_byte_identical(self) -> None:
+        # Even with a matching fingerprint and unusual line ends, nothing is written.
+        value = translate.fingerprint(self.de)
+        before = f'---\ntranslate: false\nsourceHash: "{value}"\n---\nIn shadow mode.  \r\n'.encode()
+        self.en.write_bytes(before)
+        follow(self.de, self.en, self.new, {"shadow-mode": ["shadow mode"]}, None)
+        self.assertEqual(self.en.read_bytes(), before)
+        self.assertEqual(self.de.read_text("utf-8"), self.new)
 
     def test_english_spellings(self) -> None:
         self.de.write_text('---\nmatch: ["Schattenmodus"]\nmatchEn: ["shadow mode"]\n---\n', "utf-8")

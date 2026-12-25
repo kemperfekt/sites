@@ -4,7 +4,8 @@ Glossary entries live in sites/<site>/content/de/glossar/<key>.md; their front
 matter lists the spellings to look for under ``match``. In every German journal
 post and glossary entry, the first use of a term in running text becomes
 ``{{< g "key" >}}text{{< /g >}}``. Headings, code, links, shortcodes and the
-front matter are left alone, and an entry never links to itself.
+front matter are left alone, and an entry never links to itself. Pages maintained by
+hand (``translate: false``) are never changed, in either language.
 
 A new link does not change the text. If the English page was up to date, it stays
 the reviewed text: it gets the same link (by the entry's English spellings,
@@ -95,7 +96,7 @@ def _first(body: str, key: str, regex: re.Pattern[str]) -> str:
 
 def follow(source: Path, target: Path, new: str, terms: dict[str, list[str]], own: str | None) -> None:
     """Write the linked German text and keep a current English page current."""
-    current = translate.recorded(target) == translate.fingerprint(source)
+    current = not translate.by_hand(target) and translate.recorded(target) == translate.fingerprint(source)
     old = source.read_text("utf-8")
     source.write_text(new, "utf-8")
     if not current:
@@ -110,7 +111,12 @@ def targets(site: Path) -> list[tuple[Path, str | None]]:
     de = site / "content" / "de"
     posts = [(p, None) for p in sorted((de / "journal").glob("*.md")) if p.name != "_index.md"]
     glossary = [(p, p.stem) for p in sorted((de / "glossar").glob("*.md")) if p.name != "_index.md"]
-    return posts + glossary
+    return [(path, own) for path, own in posts + glossary if not by_hand(path)]
+
+
+def by_hand(path: Path) -> bool:
+    front = FRONT.match(path.read_text("utf-8"))
+    return bool(front and re.search(r"^translate: false$", front.group(1), re.M))
 
 
 def main(argv: list[str]) -> int:

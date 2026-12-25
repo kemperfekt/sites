@@ -4,6 +4,9 @@ Checks every site in the given output directory (one folder per domain):
 
 - every internal link and asset points to a file that exists, including the
   absolute canonical and hreflang links, which must stay on the site's origin;
+- a link to a passage (``#id``) finds it on the target page, and the passage is
+  visible there: on a project page only the tab itself or a passage in the first
+  tab opens by its address;
 - no page loads anything from another origin (no external scripts, styles,
   fonts or images), and no page uses inline scripts or style attributes,
   which the Content-Security-Policy would block;
@@ -27,6 +30,7 @@ import re
 import sys
 from html.parser import HTMLParser
 from pathlib import Path
+from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
 COUNTER = "/js/count.js"
@@ -40,9 +44,16 @@ class Collector(HTMLParser):
         self.canonical = ""
         self.alternates: dict[str, str] = {}
         self.noindex = False
+        self.ids: dict[str, str] = {}  # id -> tab around it, "" outside of tabs
+        self.sections: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        name = values.get("id") or ""
+        if name:
+            self.ids[name] = next((pane for pane in reversed(self.sections) if pane), "")
+        if tag == "section":
+            self.sections.append(name if "pane" in (values.get("class") or "").split() else "")
         if tag == "script" and values.get("src") != COUNTER:
             self.problems.append("script tag")
         if tag == "style":
@@ -63,6 +74,10 @@ class Collector(HTMLParser):
             if values.get(name):
                 self.refs.append((tag, values[name] or ""))
 
+    def handle_endtag(self, tag: str) -> None:
+        if tag == "section" and self.sections:
+            self.sections.pop()
+
 
 def resolve(site: Path, page: Path, ref: str) -> Path | None:
     path = ref.split("#", 1)[0].split("?", 1)[0]
@@ -74,17 +89,32 @@ def resolve(site: Path, page: Path, ref: str) -> Path | None:
     return target
 
 
+def check_passage(target: Collector, name: str) -> str | None:
+    if name not in target.ids:
+        return "does not exist"
+    if target.ids[name] not in ("", "overview"):
+        return f"is hidden in the tab {target.ids[name]}"
+    return None
+
+
 def check_site(site: Path) -> list[str]:
     problems: list[str] = []
+    parsed: dict[Path, Collector] = {}
+
+    def parse(page: Path) -> Collector:
+        if page not in parsed:
+            parsed[page] = Collector()
+            parsed[page].feed(page.read_text(encoding="utf-8"))
+        return parsed[page]
+
     for page in sorted(site.rglob("*.html")):
         rel = page.relative_to(site)
-        collector = Collector()
+        collector = parse(page)
         html = page.read_text(encoding="utf-8")
         if re.fullmatch(r"(de|en)/projects/[^/]+/index\.html", rel.as_posix()):
             problems.append(f"{site.name}/{rel}: hidden by the redirect in deploy/nginx.conf")
         if "ZgotmplZ" in html:
             problems.append(f"{site.name}/{rel}: URL rejected by Hugo's escaping (ZgotmplZ)")
-        collector.feed(html)
         problems += [f"{site.name}/{rel}: {p}" for p in collector.problems]
         for tag, ref in collector.refs:
             if re.match(r"^(mailto:|tel:)", ref):
@@ -102,6 +132,11 @@ def check_site(site: Path) -> list[str]:
             target = resolve(site, page, ref)
             if target is not None and not target.exists():
                 problems.append(f"{site.name}/{rel}: broken link {ref}")
+                continue
+            passage = unquote(ref.partition("#")[2])
+            if passage and (target or page).suffix == ".html":
+                if problem := check_passage(parse(target or page), passage):
+                    problems.append(f"{site.name}/{rel}: passage {ref} {problem}")
     for css in sorted(site.rglob("*.css")):
         if re.search(r"@import|url\(\s*['\"]?(https?:)?//", css.read_text(encoding="utf-8")):
             problems.append(f"{site.name}/{css.relative_to(site)}: external CSS reference")

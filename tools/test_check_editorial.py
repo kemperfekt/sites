@@ -24,7 +24,6 @@ class CheckTextTest(unittest.TestCase):
     def test_valid_entries_pass(self) -> None:
         self.assertEqual(errors(OPEN), "")
         self.assertEqual(errors(DONE), "")
-        self.assertEqual(errors(OPEN | {"sources": []}), "")
 
     def test_date_publish_date_projects_and_address_are_fixed(self) -> None:
         self.assertIn("date differs", errors(OPEN | {"date": "2026-12-02"}))
@@ -38,6 +37,20 @@ class CheckTextTest(unittest.TestCase):
         self.assertEqual(errors(OPEN | {"sources": ["fruehlux:docs/quality.md"]}), "")
         for bad in ("Attention-Matters#79", "https://example.org", "dogbot#0", "dogbot", "sites:../x"):
             self.assertIn("not in a public repository", errors(OPEN | {"sources": [bad]}), bad)
+
+    def test_a_text_starts_from_an_engineering_project(self) -> None:
+        for only in (["sites#1"], ["sites#1", "sites:deploy/nginx.conf"]):
+            self.assertIn("nothing starts this text", errors(OPEN | {"sources": only}))
+            self.assertIn("nothing starts this text", errors(DONE | {"sources": only}))
+        self.assertEqual(errors(DONE | {"sources": ["sites#1", "klarflux#2"]}), "")
+
+    def test_published_texts_are_no_source(self) -> None:
+        copy = "sites:sites/attentionmatters.dev/content/de/journal/x.md"
+        self.assertIn("published text", errors(OPEN | {"sources": ["klarflux#2", copy]}))
+
+    def test_only_a_blocked_text_may_lack_a_source(self) -> None:
+        self.assertIn("no source", errors(OPEN | {"sources": []}))
+        self.assertEqual(errors(OPEN | {"sources": [], "state": "blocked", "note": "none found"}), "")
 
     def test_word_limit_counts_the_body_only(self) -> None:
         self.assertEqual(errors(OPEN, POST.replace("Ein Text.", "Wort " * 500)), "")
@@ -62,8 +75,9 @@ class RecipeTwoTest(unittest.TestCase):
         "Ein Text.", "Ein [Beleg](https://github.com/kemperfekt/dogbot/pull/1)."
     )
 
-    def found(self, text: str, kind: str = "journal") -> str:
-        return "\n".join(check_text("x", kind, DONE | {"recipe": 2, "text": fingerprint(text)}, text))
+    def found(self, text: str, kind: str = "journal", **more: str) -> str:
+        entry = DONE | {"recipe": 2, "text": fingerprint(text)} | more
+        return "\n".join(check_text("x", kind, entry, text))
 
     def test_complete_text_passes(self) -> None:
         self.assertEqual(self.found(self.TEXT), "")
@@ -77,7 +91,19 @@ class RecipeTwoTest(unittest.TestCase):
         self.assertIn("description has 1 ", self.found(self.TEXT.replace("d" * 80, "D")))
         self.assertIn("no link to public evidence", self.found(self.TEXT.replace("kemperfekt", "other")))
         plain = self.TEXT.replace("[Beleg](https://github.com/kemperfekt/dogbot/pull/1)", "Beleg")
-        self.assertIn("no link to a post", self.found(plain, "glossary"))
+        self.assertIn("no link that leads on", self.found(plain, "glossary"))
+
+    def test_this_repository_is_no_public_evidence_for_a_post(self) -> None:
+        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("dogbot", "sites")))
+
+    def test_glossary_leads_to_the_passage_of_an_application(self) -> None:
+        link = "https://github.com/kemperfekt/dogbot/pull/1"
+        for target in ('{{< relref "/klarflux#shadow-mode" >}}', '{{< relref "/wuffchat#a1" >}}'):
+            self.assertEqual(self.found(self.TEXT.replace(link, target), "glossary"), "")
+        for target in (link, '{{< relref "/klarflux" >}}', '{{< relref "/journal/x" >}}'):
+            text = self.TEXT.replace(link, target)
+            self.assertIn("no link to the passage", self.found(text, "glossary"), target)
+            self.assertEqual(self.found(text, "glossary", note="no passage yet"), "")
 
     def test_search_title_belongs_to_the_reviewed_text(self) -> None:
         self.assertNotEqual(fingerprint(self.TEXT), fingerprint(self.TEXT.replace("Suche", "Neu")))
@@ -94,6 +120,16 @@ class CheckInventoryTest(unittest.TestCase):
         self.assertIn("journal/neu: no entry", found)
         self.assertIn("journal/alt: in the inventory, but the file is gone", found)
         self.assertNotIn("_index", found)
+
+    def test_pages_maintained_by_hand_have_no_entry(self) -> None:
+        with tempfile.TemporaryDirectory() as tmp:
+            (Path(tmp) / "journal").mkdir()
+            page = POST.replace("title:", "translate: false\ntitle:")
+            (Path(tmp) / "journal" / "fest.md").write_text(page, "utf-8")
+            self.assertEqual(check({}, Path(tmp)), [])
+            found = check({"journal": {"fest": OPEN}}, Path(tmp))
+        self.assertEqual(len(found), 1)
+        self.assertIn("maintained by hand", found[0])
 
     def test_repository_inventory_parses(self) -> None:
         self.assertIn("journal", tomllib.loads(INVENTORY.read_text("utf-8")))
