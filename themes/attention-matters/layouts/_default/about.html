@@ -13,7 +13,7 @@
     {{- with $home.Params.experience }}
     <section class="block" id="erfahrung">
       <h2>{{ $home.Params.experienceLabel }}</h2>
-      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}{{ with site.GetPage "/fragen" }}<p><a href="{{ .RelPermalink }}">{{ .Title }}</a></p>{{ end }}</div>
+      <div class="prose card">{{ range . }}<p>{{ . }}</p>{{ end }}</div>
     </section>
     {{- end }}
     {{- with $home.Params.story }}
