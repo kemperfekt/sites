@@ -4,7 +4,7 @@
 # release checksum file. Runs as non-root on a read-only root file system
 # (needs a writable /tmp).
 
-FROM alpine:3.22@sha256:49340b346798875b5592e5d420241f2f9cfba5f47e62ebb1446a1b34734e898f AS build
+FROM alpine:3.24@sha256:f59abe656b692d901e184be3445e084786602108599d2a51d229c0f5a48c71bf AS build
 ARG HUGO_VERSION=0.152.2
 ARG HUGO_SHA256=52b6eda6c00f4449d96f0cbfd7300e834c26179c4fe68e0510ef566db52dba04
 RUN wget -q -O /tmp/hugo.tar.gz "https://github.com/gohugoio/hugo/releases/download/v${HUGO_VERSION}/hugo_${HUGO_VERSION}_linux-amd64.tar.gz" \
