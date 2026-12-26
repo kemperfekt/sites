@@ -25,8 +25,8 @@ Auch innerhalb einer KI-Anwendung lohnt sich die Abwägung. Für meinen Chatbot 
 **Woran man das sieht:**
 
 - [Muss eine KI ihr Wissen nachschlagen?]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
-- [Alle Messwerte zum Vergleich (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
-- [Warum die KI bei klarflux nur urteilt (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
+- [Alle Messwerte zum Vergleich (ADR-009)](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
+- [Warum die KI bei klarflux nur urteilt (ADR-0004)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
 ### Wie lässt sich die Qualität einer KI-Anwendung messen? {#verlass}
 
@@ -52,9 +52,9 @@ Bei klarflux trenne ich deshalb zwischen Bewertung, Entscheidung und Handlung. D
 
 **Woran man das sieht:**
 
-- [Warum am Ende ein Mensch entscheidet (ADR-0008)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md)
+- [Warum am Ende ein Mensch entscheidet (ADR-0008)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md)
 - [Wenn ein fremder Text der KI Befehle gibt]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
-- [Datenschutz ab dem ersten Commit (ADR-0011)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
+- [Datenschutz ab dem ersten Commit (ADR-0011)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
 
 ## Wie wird aus einem Prototyp eine zuverlässig betriebene Anwendung? {#betrieb}
 
@@ -77,7 +77,7 @@ Bei Attention Matters beschäftige ich mich deshalb mit der Aufteilung dieser Au
 **Woran man das sieht:**
 
 - [Vom Handwerker zum Architekten]({{< relref "/journal/2026-12-04-architektenrolle" >}})
-- [Wer entscheidet was (ADR-0013)](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)
+- [Wer entscheidet was (ADR-0013)](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)
 
 ## Wie kommt eine Software erfolgreich im Unternehmen an? {#einfuehrung}
 

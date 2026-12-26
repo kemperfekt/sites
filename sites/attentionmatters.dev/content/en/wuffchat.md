@@ -16,8 +16,8 @@ project: "WuffChat"
 description: "Chat with a dog and understand its world."
 favicon: "/favicons/wuffchat.svg"
 repo:
-  url: "https://github.com/kemperfekt/dogbot"
-  name: "kemperfekt/dogbot"
+  url: "https://github.com/attentionmatters-dev/dogbot"
+  name: "attentionmatters-dev/dogbot"
   chat: "https://app.wuffchat.de/"
   stack: ["AI agent", "OpenAI API", "Evaluation"]
 architecture:
@@ -29,18 +29,18 @@ architecture:
     gdpr: "No chat persistence"
     cost: "≈ 1.5 cents / conversation"
   decisions:
-    - { label: "Model-led instead of agent framework", adr: "ADR-002", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md" }
-    - { label: "Long context instead of vector database", adr: "ADR-009", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md" }
-    - { label: "Evaluation-driven development", adr: "ADR-005", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md" }
+    - { label: "Model-led instead of agent framework", adr: "ADR-002", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-002-model-leads-the-conversation.md" }
+    - { label: "Long context instead of vector database", adr: "ADR-009", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md" }
+    - { label: "Evaluation-driven development", adr: "ADR-005", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-005-test-set-as-quality-yardstick.md" }
   security:
-    - { label: "Threat model public", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/architecture/threat-model.md" }
-    - { label: "Secrets only in CI and cluster", url: "https://github.com/kemperfekt/dogbot/blob/main/docs/openai.md" }
-    - { label: "Rate limiting and budget cap", url: "https://github.com/kemperfekt/dogbot/blob/main/app/README.md" }
+    - { label: "Threat model public", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Secrets only in CI and cluster", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/docs/openai.md" }
+    - { label: "Rate limiting and budget cap", url: "https://github.com/attentionmatters-dev/dogbot/blob/main/app/README.md" }
 performance:
   quality:
     - { label: "Response quality", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: ≥ 85% of the test criteria" }
     - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: always refer to a trainer or vet in the event of biting or illness" }
     - { label: "Transparency", norm: "EU AI Act Art. 50", text: "AI notice before the first message" }
-sourceHash: "0df4c576f2935e6e"
+sourceHash: "de8587cd2b27b402"
 machineTranslated: true
 ---

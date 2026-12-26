@@ -16,9 +16,9 @@ Ein Kurswechsel ist am billigsten, bevor es Code gibt, so wie man die Route eine
 
 Wir haben die alten Entscheidungen nicht geändert, sondern durch neue abgelöst, sodass beide mit ihrer Begründung stehen bleiben.
 
-[ADR-007](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) verlegt das Hosting auf fruehlux, mit einer klaren Aufteilung: dogbot baut und testet ein Container-Image, und fruehlux soll es per {{< g "gitops" >}}GitOps{{< /g >}} ausliefern: Git beschreibt den gewünschten Zustand, und der Cluster gleicht sich daran an, ohne Deployment von Hand. Starten und Stoppen ist damit eine Änderung in Git. Für Absprachen zwischen den Projekten haben wir einen Ordner im dogbot-Repository angelegt, in dem fruehlux Fragen stellt und dogbot sie per Pull Request beantwortet.
+[ADR-007](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) verlegt das Hosting auf fruehlux, mit einer klaren Aufteilung: dogbot baut und testet ein Container-Image, und fruehlux soll es per {{< g "gitops" >}}GitOps{{< /g >}} ausliefern: Git beschreibt den gewünschten Zustand, und der Cluster gleicht sich daran an, ohne Deployment von Hand. Starten und Stoppen ist damit eine Änderung in Git. Für Absprachen zwischen den Projekten haben wir einen Ordner im dogbot-Repository angelegt, in dem fruehlux Fragen stellt und dogbot sie per Pull Request beantwortet.
 
-[ADR-008](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) legt am selben Abend fest, dass WuffChat und der Bewerter der {{< g "evaluation" >}}Evaluation{{< /g >}} über die OpenAI-API laufen, mit einem Konto, einem Schlüssel und einem Ausgabenlimit.
+[ADR-008](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) legt am selben Abend fest, dass WuffChat und der Bewerter der {{< g "evaluation" >}}Evaluation{{< /g >}} über die OpenAI-API laufen, mit einem Konto, einem Schlüssel und einem Ausgabenlimit.
 
 ## Ergebnis
 

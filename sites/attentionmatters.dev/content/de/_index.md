@@ -17,7 +17,7 @@ story:
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
-  - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
+  - { label: "GitHub", url: "https://github.com/attentionmatters-dev", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 card:
   - "Meine Stärke liegt an der Schnittstelle zwischen Kunden und Technologie. Ich kläre, was Menschen brauchen, und entwickle gemeinsam mit technischen Teams die passenden Lösungen."

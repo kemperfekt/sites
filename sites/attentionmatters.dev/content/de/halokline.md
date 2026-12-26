@@ -16,8 +16,8 @@ project: "halokline"
 description: "LLM Engineering mit lokalen Sprachmodellen."
 favicon: "/favicons/halokline.svg"
 repo:
-  url: "https://github.com/kemperfekt/halokline"
-  name: "kemperfekt/halokline"
+  url: "https://github.com/attentionmatters-dev/halokline"
+  name: "attentionmatters-dev/halokline"
   stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
 architecture:
   note: "Erstes Experiment in Vorbereitung."

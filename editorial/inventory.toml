@@ -28,7 +28,7 @@ question = "Was sollte ich klären, bevor ich eine Anwendung umbaue?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "ef98ed4c1560"
+text = "a05c1bbf6a7c"
 
 [journal."2026-11-25-klarflux-anmelden-ohne-schluessel"]
 date = "2026-11-25"
@@ -45,7 +45,7 @@ question = "Wie greift eine Pipeline auf Google Cloud zu, ohne dass irgendwo ein
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "61ac1d672c2a"
+text = "d91eb349ada7"
 
 [journal."2026-11-27-klarflux-quote-429"]
 date = "2026-11-27"
@@ -62,7 +62,7 @@ question = "Was passiert, wenn der Cloud-Anbieter die Quote für ein KI-Modell n
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "3cb933b97a14"
+text = "054793792dba"
 
 [journal."2026-11-30-klarflux-quellen"]
 date = "2026-11-30"
@@ -84,7 +84,7 @@ question = "Woran liegt es, wenn eine KI Daten schlecht bewertet: am Modell oder
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "8f010ca973e1"
+text = "3bdd78739e72"
 
 [journal."2026-12-02-neuausrichtung"]
 date = "2026-12-02"
@@ -129,7 +129,7 @@ question = "Wie behalte ich die Kontrolle, wenn KI-Agenten die Software entwicke
 recipe = 1
 reviewed = "2026-12-22"
 result = "rewritten"
-text = "d82a805aaff9"
+text = "e7e7c8e74d27"
 
 [journal."2026-12-06-ci-mit-sicherheitschecks"]
 date = "2026-12-06"
@@ -158,7 +158,7 @@ question = "Wie prüft eine KI einen Text, den sie selbst geschrieben hat?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "d24f36483438"
+text = "262534e8d749"
 
 [journal."2026-12-07-klarflux-post-mortem"]
 date = "2026-12-07"
@@ -172,7 +172,7 @@ question = "Warum bauen KI-Agenten technische Schulden nicht von selbst ab?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "7dec8e3c3e58"
+text = "18a3326f97ba"
 
 [journal."2026-12-08-qualitaetsstandard"]
 date = "2026-12-08"
@@ -208,7 +208,7 @@ question = "Wie ändere ich eine Architekturentscheidung, ohne die alte zu verli
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "15f1981d146d"
+text = "37e8567c5128"
 
 [journal."2026-12-08-wuffchat-wissensbasis"]
 date = "2026-12-08"
@@ -328,7 +328,7 @@ question = "Woran erkenne ich, ob ein neuer Prompt gut genug ist?"
 recipe = 2
 reviewed = "2026-12-25"
 result = "rewritten"
-text = "d30a22f8bc5f"
+text = "b1c6e1561e7d"
 
 [journal."2026-12-09-wuffchat-wissen-im-kontext"]
 date = "2026-12-09"
@@ -339,7 +339,7 @@ question = "Braucht ein Chatbot mit eigenem Wissen RAG, oder passt das Wissen in
 recipe = 1
 reviewed = "2026-12-22"
 result = "rewritten"
-text = "57f9e56df13d"
+text = "6b3fab62cd92"
 
 [journal."2026-12-10-halokline-start"]
 date = "2026-12-10"
@@ -410,7 +410,7 @@ question = "Wie viel Technik braucht eine Chat-Oberfläche?"
 recipe = 1
 reviewed = "2026-12-22"
 result = "kept"
-text = "655a5d5f2f4d"
+text = "41c63a44aed6"
 
 [journal."2026-12-11-websites-aus-einem-repository"]
 date = "2026-12-11"

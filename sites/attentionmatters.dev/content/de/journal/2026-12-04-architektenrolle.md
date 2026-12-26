@@ -22,7 +22,7 @@ Auch ein guter Rahmen hat Lücken. Deshalb haben wir drei Dinge eingeplant, die 
 
 ## Ergebnis
 
-Die neue Arbeitsweise ist beschlossen und steht mit ihren Nachteilen in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). Ich sehe nicht mehr jede Änderung, bevor sie übernommen wird, und das Ergebnis hängt stärker davon ab, wie genau ich Ziel und Rahmen beschreibe.
+Die neue Arbeitsweise ist beschlossen und steht mit ihren Nachteilen in [ADR-0013](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). Ich sehe nicht mehr jede Änderung, bevor sie übernommen wird, und das Ergebnis hängt stärker davon ab, wie genau ich Ziel und Rahmen beschreibe.
 
 Auch ein Architekt muss sein Gebäude erklären können. Deshalb will ich zu jedem Baustein vier Fragen beantworten können: Welches Problem löst er, warum er und nicht die Alternative, was sind seine Stärken und Schwächen, und was geht typischerweise schief?
 

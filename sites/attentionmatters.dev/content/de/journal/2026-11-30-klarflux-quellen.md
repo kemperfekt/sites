@@ -16,7 +16,7 @@ Ein Modell, das nur „Senior Consultant, Berlin“ sieht, kann nur raten. Inner
 
 Wir haben für jedes Format einen eigenen Leser gebaut. Die Job-Alerts von LinkedIn oder der Bundesagentur für Arbeit liefern nur Titel, Arbeitgeber, Ort und einen Link, und die Portale selbst liest klarflux nicht, weil ihre Nutzungsbedingungen das verbieten. Die Jobboards der Bewerbermanagement-Systeme (ATS) Ashby, Greenhouse und Lever haben offizielle, offene Schnittstellen mit der kompletten Anzeige. Viele Karriereseiten listen ihre Stellen in einer Sitemap mit strukturierten Daten nach schema.org, weil Googles Jobsuche genau die ausliest, sodass ein einziger Parser viele Arbeitgeber abdeckt. Remote-Jobboards wie Himalayas liefern ebenfalls Text und lassen sich nach Land abfragen.
 
-Dahinter steht eine Regel ([ADR-0019](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): Portale verteilen nur Hinweise auf Stellen, die eigentliche Stelle gehört dem Arbeitgeber. Bei Arbeitgebern, die klarflux direkt beobachtet, kommt der Text deshalb vom Original. Für Stellen aus Alerts fehlt dieser Schritt noch.
+Dahinter steht eine Regel ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): Portale verteilen nur Hinweise auf Stellen, die eigentliche Stelle gehört dem Arbeitgeber. Bei Arbeitgebern, die klarflux direkt beobachtet, kommt der Text deshalb vom Original. Für Stellen aus Alerts fehlt dieser Schritt noch.
 
 ## Ergebnis
 

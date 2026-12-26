@@ -1,4 +1,4 @@
-"""Translate German pages into English (ADR-0026 in kemperfekt/fruehlux).
+"""Translate German pages into English (ADR-0026 in attentionmatters-dev/fruehlux).
 
 German is the source (``sites/<domain>/content/de/``); this script writes the
 English page with the same path under ``content/en/``. The English page records

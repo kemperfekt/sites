@@ -29,7 +29,7 @@ project = "projects"
 projects = "/journal/:slug/"
 
 # German is the source, English is written by tools/translate.py (ADR-0026
-# in kemperfekt/fruehlux). Both languages live under a prefix; nginx sends
+# in attentionmatters-dev/fruehlux). Both languages live under a prefix; nginx sends
 # paths without one by Accept-Language.
 [languages.de]
 languageCode = "de"
@@ -37,7 +37,7 @@ languageName = "DE"
 contentDir = "content/de"
 weight = 1
 [languages.de.params]
-# Legal texts from kemperfekt/Attention-Matters docs/legal/; German is binding.
+# Legal texts from attentionmatters-dev/Attention-Matters docs/legal/; German is binding.
 legal = [
   { name = "Impressum", url = "/de/impressum/" },
   { name = "Datenschutz", url = "/de/datenschutz/" },

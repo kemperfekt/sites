@@ -14,7 +14,7 @@ Eine Oberfläche, die nur Nachrichten hin und her schickt, braucht kein Framewor
 
 ## Vorgehen
 
-Ich habe mich deshalb für eine neue, möglichst schlanke Oberfläche entschieden ([ADR-010](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): eine statische Seite aus HTML, CSS und einfachem JavaScript, ohne Framework, ohne npm und ohne Build-Schritt.
+Ich habe mich deshalb für eine neue, möglichst schlanke Oberfläche entschieden ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): eine statische Seite aus HTML, CSS und einfachem JavaScript, ohne Framework, ohne npm und ohne Build-Schritt.
 
 Die Seite liefert die Chat-API selbst aus, aus demselben Container. Damit gibt es keine zweite Auslieferung und keine Freigaben zwischen verschiedenen Domains. Im Browser liegt nur die Kennung des Gesprächs, der Verlauf bleibt auf dem Server. Antworten erscheinen als reiner Text, nie als HTML, und eine strenge {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} erlaubt nur Inhalte von der eigenen Adresse.
 

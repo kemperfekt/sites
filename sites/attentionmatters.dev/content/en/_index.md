@@ -17,7 +17,7 @@ story:
 contact:
   - { label: "post@philippkemper.de", url: "mailto:post@philippkemper.de", icon: "mail" }
   - { label: "+49 171 3022065", url: "tel:+491713022065", icon: "phone" }
-  - { label: "GitHub", url: "https://github.com/kemperfekt", icon: "github" }
+  - { label: "GitHub", url: "https://github.com/attentionmatters-dev", icon: "github" }
   - { label: "LinkedIn", url: "https://www.linkedin.com/in/philippkemper", icon: "linkedin" }
 card:
   - "My strength lies at the interface between customers and technology. I find out what people need and develop the right solutions together with technical teams."
@@ -30,7 +30,7 @@ experienceLabel: "What I bring"
 experience:
   - "I have won major international customers for software vendors, been responsible for worldwide SaaS rollouts and localised an American ERP platform for the German market. In the regulated financial sector I assessed the technological opportunities and risks in company acquisitions (M&A) and so prepared the decisions to buy."
   - "Today I develop and operate my own AI applications on my cloud platform. In working with AI agents I am responsible for the architecture, the specification and the quality of the results."
-sourceHash: "3cba69d5bcf0776c"
+sourceHash: "1da154ff74b446ff"
 machineTranslated: true
 ---
 

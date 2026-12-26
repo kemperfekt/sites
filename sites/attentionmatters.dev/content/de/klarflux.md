@@ -18,16 +18,16 @@ example:
     - "Seine Urteile haben wir dann mit meinen früheren Entscheidungen verglichen. Einen Teil der Stellen, die ich abgelehnt hatte, hätte auch der Filter aussortiert. Ob er eingeschaltet wird, hing aber an der anderen Frage: Hätte er auch eine Stelle aussortiert, die ich behalten hatte?"
     - "In zwei Prüfläufen war keine dabei, und erst danach habe ich ihn eingeschaltet. Zwei Prüfläufe garantieren allerdings nichts. Die aussortierten Stellen stehen deshalb mit dem jeweiligen Grund in einer eigenen Liste. So kann ich auch später noch prüfen, ob mir eine passende Stelle entgangen ist. Was ich ausdrücklich behalten will, sortiert der Filter nie aus."
   links:
-    - { label: "Entscheidung zum Filter", adr: "ADR-0032", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
-    - { label: "Umstellung nach den Prüfläufen", url: "https://github.com/kemperfekt/klarflux/pull/258" }
+    - { label: "Entscheidung zum Filter", adr: "ADR-0032", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
+    - { label: "Umstellung nach den Prüfläufen", url: "https://github.com/attentionmatters-dev/klarflux/pull/258" }
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
 description: "KI-gestützte Jobsuche mit System."
 favicon: "/favicons/klarflux.svg"
 repo:
-  url: "https://github.com/kemperfekt/klarflux"
-  name: "kemperfekt/klarflux"
+  url: "https://github.com/attentionmatters-dev/klarflux"
+  name: "attentionmatters-dev/klarflux"
   stack: ["LLM engineering", "Evaluation", "Python"]
 architecture:
   facts:
@@ -38,13 +38,13 @@ architecture:
     gdpr: "PII nur bei Bewerbung"
     cost: "… € / Bewerbung"
   decisions:
-    - { label: "Google Sheets als UI", adr: "ADR-0002", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
-    - { label: "Deterministische Pipeline, KI nur für Urteile", adr: "ADR-0004", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md" }
-    - { label: "Human-in-the-Loop", adr: "ADR-0008", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md" }
+    - { label: "Google Sheets als UI", adr: "ADR-0002", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
+    - { label: "Deterministische Pipeline, KI nur für Urteile", adr: "ADR-0004", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md" }
+    - { label: "Human-in-the-Loop", adr: "ADR-0008", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md" }
   security:
-    - { label: "Threat Model öffentlich", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/threat-model.md" }
-    - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
-    - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
+    - { label: "Threat Model öffentlich", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
+    - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
   quality:
     - { label: "Nichts Passendes verloren", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Ziel: ≤ 1 von 20 Stellen fälschlich aussortiert" }

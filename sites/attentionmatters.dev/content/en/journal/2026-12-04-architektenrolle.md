@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["fruehlux"]
 tags: ["fruehlux", "arbeitsweise", "architektur", "agentic-engineering"]
-sourceHash: "b455a2b3690d323f"
+sourceHash: "bdc0950a477d83c1"
 machineTranslated: true
 ---
 
@@ -24,7 +24,7 @@ Even a good frame has gaps. That is why we have planned three things to make the
 
 ## Result
 
-The new way of working has been agreed and, with its drawbacks, is set out in [ADR-0013](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). I no longer see every change before it is merged, and the result depends more heavily on how precisely I describe the goal and the frame.
+The new way of working has been agreed and, with its drawbacks, is set out in [ADR-0013](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md). I no longer see every change before it is merged, and the result depends more heavily on how precisely I describe the goal and the frame.
 
 An architect also has to be able to explain their building. That is why I want to be able to answer four questions about every building block: what problem it solves, why it and not the alternative, what its strengths and weaknesses are, and what typically goes wrong.
 

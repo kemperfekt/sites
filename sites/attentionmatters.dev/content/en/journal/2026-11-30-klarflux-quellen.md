@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "quellen", "daten", "jobsuche", "schema-org"]
-sourceHash: "7b28b693e423c0f9"
+sourceHash: "32610b14cf7a94cc"
 machineTranslated: true
 ---
 
@@ -18,7 +18,7 @@ A model that only sees “Senior Consultant, Berlin” can only guess. Within a 
 
 We built a separate reader for each format. Job alerts from LinkedIn or the Federal Employment Agency only provide a title, employer, location and a link, and klarflux does not read the portals themselves, because their terms of use forbid it. The job boards of applicant tracking systems (ATS) Ashby, Greenhouse and Lever have official, open interfaces with the full listing. Many careers pages list their jobs in a sitemap with structured data according to schema.org, because Google’s job search reads exactly that, so a single parser can cover many employers. Remote job boards such as Himalayas also provide text and can be queried by country.
 
-Behind this is a rule ([ADR-0019](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): portals only distribute leads to jobs; the actual job belongs to the employer. For employers that klarflux observes directly, the text therefore comes from the original. For jobs from alerts, that step is still missing.
+Behind this is a rule ([ADR-0019](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0019-aggregators-and-origins.md)): portals only distribute leads to jobs; the actual job belongs to the employer. For employers that klarflux observes directly, the text therefore comes from the original. For jobs from alerts, that step is still missing.
 
 ## Result
 

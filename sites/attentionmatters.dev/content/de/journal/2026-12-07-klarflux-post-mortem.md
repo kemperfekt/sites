@@ -10,7 +10,7 @@ tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring", "technis
 
 ## Kontext
 
-Eigentlich sollte klarflux nur eine kleine Prüfung dazulernen: die Muss-Kriterien einer Anzeige mit meinen Ausschlusskriterien abgleichen. Am Ende des Tages waren es 13 Pull Requests in etwa vier Stunden, bei mehreren Sessions nebeneinander war der Überblick weg, und eine Abweichung vom Akzeptanzkriterium war gemergt, ohne dass ich darüber entschieden hatte. Kaputt war nichts, aber der Tag war mir ein [Post-Mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md) wert.
+Eigentlich sollte klarflux nur eine kleine Prüfung dazulernen: die Muss-Kriterien einer Anzeige mit meinen Ausschlusskriterien abgleichen. Am Ende des Tages waren es 13 Pull Requests in etwa vier Stunden, bei mehreren Sessions nebeneinander war der Überblick weg, und eine Abweichung vom Akzeptanzkriterium war gemergt, ohne dass ich darüber entschieden hatte. Kaputt war nichts, aber der Tag war mir ein [Post-Mortem](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md) wert.
 
 ## Vorgehen
 

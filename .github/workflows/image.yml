@@ -1,9 +1,9 @@
 name: Image
 
-# Container image (ADR-0020 in kemperfekt/fruehlux): every pull request builds
+# Container image (ADR-0020 in attentionmatters-dev/fruehlux): every pull request builds
 # the image and smoke-tests it as fruehlux runs it (non-root, read-only root
 # file system, every site by host name). Every push to main also publishes it
-# to ghcr.io/kemperfekt/sites with two immutable tags:
+# to ghcr.io/attentionmatters-dev/sites with two immutable tags:
 # sha-<commit> and main-<YYYYMMDDHHMMSS>-<short sha>, the timestamp being the
 # commit time in UTC. A tag that already exists is never overwritten. The
 # package is public. Uses the

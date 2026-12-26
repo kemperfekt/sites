@@ -6,13 +6,13 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "post-mortem", "agentic-engineering", "refactoring", "technische-schulden"]
-sourceHash: "17ee9e9b0be3051e"
+sourceHash: "e90a68789ceb2e76"
 machineTranslated: true
 ---
 
 ## Context
 
-klarflux was only meant to learn one small check: comparing the must-have criteria of a job ad with my exclusion criteria. By the end of the day, there were 13 pull requests in about four hours, with several sessions side by side the overview was gone, and a deviation from the acceptance criterion had been merged without me deciding on it. Nothing was broken, but the day was worth a [post-mortem](https://github.com/kemperfekt/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md).
+klarflux was only meant to learn one small check: comparing the must-have criteria of a job ad with my exclusion criteria. By the end of the day, there were 13 pull requests in about four hours, with several sessions side by side the overview was gone, and a deviation from the acceptance criterion had been merged without me deciding on it. Nothing was broken, but the day was worth a [post-mortem](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/operations/postmortems/0002-must-have-check-effort-and-overview.md).
 
 ## Approach
 

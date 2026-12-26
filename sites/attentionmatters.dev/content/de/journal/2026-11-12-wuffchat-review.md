@@ -16,7 +16,7 @@ Wer ein altes Haus umbaut, lässt zuerst einen Gutachter durch den Bestand gehen
 
 ## Vorgehen
 
-Am Anfang stand deshalb dieses Gutachten, ein [Review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2) von V2, also ein sachlicher Rückblick auf das Produkt. Die Aussagen darin verweisen, wo möglich, auf den Code beim Tag `v2-final`: was V2 erreicht hat, was nicht, warum der Agenten-Versuch gescheitert ist und welche Lessons Learned daraus folgen. Offene Punkte hat Claude mir als Fragen gestellt, statt sie zu erraten.
+Am Anfang stand deshalb dieses Gutachten, ein [Review](https://github.com/attentionmatters-dev/dogbot#state-and-lessons-learned-of-v2) von V2, also ein sachlicher Rückblick auf das Produkt. Die Aussagen darin verweisen, wo möglich, auf den Code beim Tag `v2-final`: was V2 erreicht hat, was nicht, warum der Agenten-Versuch gescheitert ist und welche Lessons Learned daraus folgen. Offene Punkte hat Claude mir als Fragen gestellt, statt sie zu erraten.
 
 Auf dem Review haben wir am selben Tag in drei Pull Requests aufgebaut: eine `CLAUDE.md` mit Ziel, MVP-Definition und Leitplanken als Arbeitsregeln für die KI, die ersten sechs Architekturentscheidungen als {{< g "adr" >}}ADRs{{< /g >}} und eine CI-Pipeline mit Linter und Tests.
 

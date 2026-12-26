@@ -14,7 +14,7 @@ Mehr Regeln machen einen Text nicht besser, wenn derselbe Blick schreibt und pr�
 
 ## Vorgehen
 
-Wir haben den Skill deshalb in zwei getrennte Rollen geteilt, jede mit eigener Beschreibung ([ADR-0031](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0031-writer-agent-and-recruiter-review.md)). Vorab sammelt die Session alles ein und schreibt ein kurzes Briefing mit drei oder vier Kernanforderungen, also dem, was die Rolle wirklich braucht, statt der ganzen Liste aus der Anzeige.
+Wir haben den Skill deshalb in zwei getrennte Rollen geteilt, jede mit eigener Beschreibung ([ADR-0031](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0031-writer-agent-and-recruiter-review.md)). Vorab sammelt die Session alles ein und schreibt ein kurzes Briefing mit drei oder vier Kernanforderungen, also dem, was die Rolle wirklich braucht, statt der ganzen Liste aus der Anzeige.
 
 Die erste Rolle erstellt die Unterlagen nur aus diesem Briefing. Die zweite prüft sie auf Passung, ungefähr so, wie es jemand tut, der viele Bewerbungen sichtet: Wie wirkt das in den ersten Sekunden, ist jede Kernanforderung belegt, und stehen die jüngsten Stationen vorne? Beide Rollen starten mit frischem Kontext, damit die Prüfung nicht schon weiß, was sich die Erstellung gedacht hat. Verbesserungen gehen höchstens zweimal zurück an die Erstellung, und fehlt ein Fakt, fragt mich die Session, eine Frage nach der anderen.
 

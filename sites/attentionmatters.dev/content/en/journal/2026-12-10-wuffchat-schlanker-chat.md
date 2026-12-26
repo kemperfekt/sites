@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "frontend", "adr", "sicherheit", "csp"]
-sourceHash: "1722753f96c9c0e9"
+sourceHash: "22b5c3324e440597"
 machineTranslated: true
 ---
 
@@ -16,7 +16,7 @@ An interface that only sends messages back and forth does not need a framework, 
 
 ## Approach
 
-I therefore decided on a new interface that is as lean as possible ([ADR-010](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): a static page made up of HTML, CSS and simple JavaScript, without a framework, without npm and without a build step.
+I therefore decided on a new interface that is as lean as possible ([ADR-010](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-010-lean-chat-ui.md)): a static page made up of HTML, CSS and simple JavaScript, without a framework, without npm and without a build step.
 
 The chat API serves the page itself, from the same container. That means there is no second deployment and no permissions to set up between different domains. In the browser, only the conversation ID is stored; the history stays on the server. Replies appear as plain text, never as HTML, and a strict {{< g "content-security-policy" >}}Content Security Policy{{< /g >}} allows content only from the site's own address.
 
