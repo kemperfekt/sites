@@ -18,16 +18,16 @@ example:
     - "We then compared its decisions with the ones I had already made. Some of the jobs I had rejected would have been excluded by the filter too. Whether to switch it on depended on the opposite question, though: would it also have excluded a job I had kept?"
     - "In two test runs there wasn’t a single one, and only then did I switch it on. Two test runs don’t guarantee anything, though, so the excluded jobs are kept in a separate list with the reason for each one. That way, I can still check later whether I’ve missed a suitable job. The filter never excludes anything I explicitly want to keep."
   links:
-    - { label: "Decision about the filter", adr: "ADR-0032", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
-    - { label: "Change after the test runs", url: "https://github.com/kemperfekt/klarflux/pull/258" }
+    - { label: "Decision about the filter", adr: "ADR-0032", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0032-must-have-check-against-approved-no-gos.md" }
+    - { label: "Change after the test runs", url: "https://github.com/attentionmatters-dev/klarflux/pull/258" }
 layout: "project-page"
 mark: "klarflux"
 project: "klarflux"
 description: "AI-supported job searching, systematically."
 favicon: "/favicons/klarflux.svg"
 repo:
-  url: "https://github.com/kemperfekt/klarflux"
-  name: "kemperfekt/klarflux"
+  url: "https://github.com/attentionmatters-dev/klarflux"
+  name: "attentionmatters-dev/klarflux"
   stack: ["LLM engineering", "Evaluation", "Python"]
 architecture:
   facts:
@@ -38,19 +38,19 @@ architecture:
     gdpr: "PII only when applying"
     cost: "… € / application"
   decisions:
-    - { label: "Google Sheets as UI", adr: "ADR-0002", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
-    - { label: "Deterministic pipeline, AI only for judgements", adr: "ADR-0004", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md" }
-    - { label: "Human-in-the-Loop", adr: "ADR-0008", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md" }
+    - { label: "Google Sheets as UI", adr: "ADR-0002", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0002-google-sheets-as-user-interface.md" }
+    - { label: "Deterministic pipeline, AI only for judgements", adr: "ADR-0004", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md" }
+    - { label: "Human-in-the-Loop", adr: "ADR-0008", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md" }
   security:
-    - { label: "Threat Model public", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/threat-model.md" }
-    - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
-    - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
+    - { label: "Threat Model public", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Keyless Auth (WIF)", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0017-access-to-job-alerts-and-google-storage.md" }
+    - { label: "Privacy by Design", adr: "ADR-0011", url: "https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md" }
 performance:
   quality:
     - { label: "Nothing suitable lost", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Goal: ≤ 1 in 20 roles wrongly filtered out" }
     - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
     - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
   source: "Benchmark: precision and recall from information retrieval. Measurement: my judgements on the shortlist, weekly sample of filtered-out roles, daily export."
-sourceHash: "19d8f1001d7ff994"
+sourceHash: "62314f4de6886ba8"
 machineTranslated: true
 ---

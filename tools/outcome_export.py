@@ -1,4 +1,4 @@
-"""Export the public outcome figures from Prometheus to the site's data (ADR-0034 in kemperfekt/fruehlux).
+"""Export the public outcome figures from Prometheus to the site's data (ADR-0034 in attentionmatters-dev/fruehlux).
 
 Reads an allowlist of series from Prometheus on the owner's NAS, reached over
 Tailscale (``PROMETHEUS_URL``), and writes

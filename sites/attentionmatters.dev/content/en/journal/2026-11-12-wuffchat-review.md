@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "review", "adr", "ci", "lessons-learned"]
-sourceHash: "7ad5529368a491fe"
+sourceHash: "742c697dab535123"
 machineTranslated: true
 ---
 
@@ -18,7 +18,7 @@ If you are renovating an old house, you first let an inspector go through the ex
 
 ## Approach
 
-So it all began with this inspection, a [review](https://github.com/kemperfekt/dogbot#state-and-lessons-learned-of-v2) of V2, in other words a factual look back at the product. Where possible, the statements in it refer to the code at tag `v2-final`: what V2 achieved, what it did not, why the agent attempt failed, and which lessons learned follow from that. Claude turned the open points into questions for me instead of guessing them.
+So it all began with this inspection, a [review](https://github.com/attentionmatters-dev/dogbot#state-and-lessons-learned-of-v2) of V2, in other words a factual look back at the product. Where possible, the statements in it refer to the code at tag `v2-final`: what V2 achieved, what it did not, why the agent attempt failed, and which lessons learned follow from that. Claude turned the open points into questions for me instead of guessing them.
 
 On the basis of the review, we opened three pull requests on the same day: a `CLAUDE.md` with the goal, MVP definition and guardrails as working rules for the AI, the first six architecture decisions as {{< g "adr" >}}ADRs{{< /g >}} and a CI pipeline with linter and tests.
 

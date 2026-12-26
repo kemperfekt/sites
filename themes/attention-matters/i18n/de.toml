@@ -1,5 +1,5 @@
 # Template strings, German (source). English in en.toml, kept by hand
-# (ADR-0026 in kemperfekt/fruehlux); page texts live in content/.
+# (ADR-0026 in attentionmatters-dev/fruehlux); page texts live in content/.
 skip = "Zum Inhalt"
 language = "Sprache"
 about = "Über mich"

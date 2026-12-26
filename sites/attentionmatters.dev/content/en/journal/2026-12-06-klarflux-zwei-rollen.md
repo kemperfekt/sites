@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["klarflux"]
 tags: ["klarflux", "ki", "skills", "claude", "bewerbung", "review"]
-sourceHash: "6aeec14f279fae3d"
+sourceHash: "988a44c3b7d4947b"
 machineTranslated: true
 ---
 
@@ -16,7 +16,7 @@ More rules do not make a text better if the same pair of eyes writes and checks 
 
 ## Approach
 
-We therefore split the skill into two separate roles, each with its own description ([ADR-0031](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0031-writer-agent-and-recruiter-review.md)). First, the session gathers everything and writes a short briefing with three or four key requirements, in other words, what the role really needs, rather than the whole list from the job ad.
+We therefore split the skill into two separate roles, each with its own description ([ADR-0031](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0031-writer-agent-and-recruiter-review.md)). First, the session gathers everything and writes a short briefing with three or four key requirements, in other words, what the role really needs, rather than the whole list from the job ad.
 
 The first role creates the documents from this briefing only. The second checks them for fit, roughly as someone would who reviews lots of applications: What impression does this make in the first few seconds, is every key requirement backed by evidence, and are the most recent roles shown first? Both roles start with fresh context so that the review does not already know what the writer was thinking. Improvements go back to the writer at most twice, and if a fact is missing, the session asks me one question at a time.
 

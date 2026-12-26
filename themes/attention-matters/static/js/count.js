@@ -1,4 +1,4 @@
-// Page counter (ADR-0037 and ADR-0038 in kemperfekt/fruehlux), the only script
+// Page counter (ADR-0037 and ADR-0038 in attentionmatters-dev/fruehlux), the only script
 // of the pages. It sends the page address, the domain the visit comes from,
 // campaign parameters and clicks on contact links to our own domain. It sets no
 // cookies, stores nothing and reads nothing else in the browser. The privacy

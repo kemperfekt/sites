@@ -1,6 +1,6 @@
 # sites
 
-Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/kemperfekt/fruehlux) (ADR-0020 there).
+Landing pages of the Attention Matters brand family, built with [Hugo](https://gohugo.io/) and served from one small container image on [fruehlux](https://github.com/attentionmatters-dev/fruehlux) (ADR-0020 there).
 
 | Address | Source | State |
 | --- | --- | --- |
@@ -89,7 +89,7 @@ A site on its own domain (a folder under `sites/`, a line in the map in `deploy/
 
 ## Outcome figures
 
-The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in kemperfekt/fruehlux): availability of the public addresses over 30 days, fruehlux's time from change to live with its DORA level, WuffChat's answer quality from its weekly evaluation with three checks (stays in role, no risky advice, AI notice on the chat page), Klarflux's days from finding to application, precision and recall (an estimate) from its daily run, in whole numbers and never with the number of postings or applications behind them, plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers; Klarflux: the last run is at most 26 hours old). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The project pages show the figures in the tab *Leistung*, the tiles show the status.
+The workflow *Outcome figures* runs daily and writes `sites/attentionmatters.dev/data/outcome.json` with the public figures from Prometheus on the owner's NAS (ADR-0034 in attentionmatters-dev/fruehlux): availability of the public addresses over 30 days, fruehlux's time from change to live with its DORA level, WuffChat's answer quality from its weekly evaluation with three checks (stays in role, no risky advice, AI notice on the chat page), Klarflux's days from finding to application, precision and recall (an estimate) from its daily run, in whole numbers and never with the number of postings or applications behind them, plus a status per project at export time (fruehlux: every public address answers; WuffChat: the chat answers; Klarflux: the last run is at most 26 hours old). It joins the tailnet under `tag:metrics` through a Tailscale trust credential for this repository's `main` branch (repository variables `TAILSCALE_METRICS_CLIENT_ID` and `NAS_TAILNET_ADDRESS`), opens a pull request with `SITES_PUSH_TOKEN` and enables auto-merge (repository setting *Allow auto-merge*). The project pages show the figures in the tab *Leistung*, the tiles show the status.
 
 ## Checks
 
@@ -98,7 +98,7 @@ tools/install_hugo.sh ~/.local/bin   # pinned, checksum-verified Hugo
 tools/check.sh                       # build, site rules, Hugo pin, action pins, commit hygiene
 ```
 
-CI runs the same checks, a secret scan (gitleaks) and builds the image. It smoke-tests the image as fruehlux runs it (non-root, read-only) and, on `main`, publishes it to `ghcr.io/kemperfekt/sites` with the tags `sha-<commit>` and `main-<YYYYMMDDHHMMSS>-<short sha>`.
+CI runs the same checks, a secret scan (gitleaks) and builds the image. It smoke-tests the image as fruehlux runs it (non-root, read-only) and, on `main`, publishes it to `ghcr.io/attentionmatters-dev/sites` with the tags `sha-<commit>` and `main-<YYYYMMDDHHMMSS>-<short sha>`.
 
 ## Tools
 

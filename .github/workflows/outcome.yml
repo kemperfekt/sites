@@ -1,6 +1,6 @@
 name: Outcome figures
 
-# Daily export of the public outcome figures (ADR-0034 in kemperfekt/fruehlux).
+# Daily export of the public outcome figures (ADR-0034 in attentionmatters-dev/fruehlux).
 # The job joins the tailnet as an ephemeral node under tag:metrics, which
 # reaches only Prometheus and the Pushgateway on the owner's NAS, reads an
 # allowlist of series (tools/outcome_export.py) and opens a pull request with
@@ -56,8 +56,8 @@ jobs:
             exit 0
           fi
           branch="bot/outcome-$(date -u +%Y%m%d)"
-          git config user.name kemperfekt
-          git config user.email 206081446+kemperfekt@users.noreply.github.com
+          git config user.name attentionmatters-dev
+          git config user.email 206081446+attentionmatters-dev@users.noreply.github.com
           git switch -c "$branch"
           git add sites/attentionmatters.dev/data/outcome.json
           git commit -m "chore: update outcome figures"
@@ -66,6 +66,6 @@ jobs:
           # keeps its branch name, and the new figures need a new pull request.
           if [ -z "$(gh pr list --head "$branch" --state open --json number --jq '.[].number')" ]; then
             gh pr create --base main --head "$branch" --title "chore: update outcome figures" \
-              --body "Daily outcome figures from Prometheus on the NAS (workflow *Outcome figures*, ADR-0034 in kemperfekt/fruehlux). Numbers only. Merges automatically once the checks are green."
+              --body "Daily outcome figures from Prometheus on the NAS (workflow *Outcome figures*, ADR-0034 in attentionmatters-dev/fruehlux). Numbers only. Merges automatically once the checks are green."
           fi
           gh pr merge "$branch" --auto --squash

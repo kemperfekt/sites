@@ -55,7 +55,7 @@ MAX_TITLE = 60  # search results cut longer titles
 DESCRIPTION = range(70, 161)
 LINK = re.compile(r"\[[^\]]+\]\((?:https://|/|\{\{< relref )")
 PASSAGE = re.compile(r'\]\(\{\{< relref "/(?:fruehlux|klarflux|wuffchat|halokline)#[\w-]+" >\}\}\)')
-EVIDENCE = re.compile(rf"\]\(https://github\.com/kemperfekt/(?:{'|'.join(ENGINEERING)})/")
+EVIDENCE = re.compile(rf"\]\(https://github\.com/attentionmatters-dev/(?:{'|'.join(ENGINEERING)})/")
 
 
 def split(text: str) -> tuple[str, str]:

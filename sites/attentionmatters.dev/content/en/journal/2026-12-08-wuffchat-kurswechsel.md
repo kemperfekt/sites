@@ -6,7 +6,7 @@ draft: false
 textLang: "de"
 projects: ["WuffChat"]
 tags: ["wuffchat", "adr", "fruehlux", "openai", "hosting"]
-sourceHash: "7455b287b1785438"
+sourceHash: "f003377331b30bec"
 machineTranslated: true
 ---
 
@@ -18,9 +18,9 @@ A change of course is cheapest before there is any code, much like it is easiest
 
 We did not change the old decisions, but replaced them with new ones, so that both remain in place with their reasoning.
 
-[ADR-007](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) moves the hosting to fruehlux, with a clear split of responsibilities: dogbot builds and tests a container image, and fruehlux is to deliver it via {{< g "gitops" >}}GitOps{{< /g >}}. Git describes the desired state, and the cluster reconciles itself to it, without any manual deployment. Starting and stopping is therefore a change in Git. For coordination between the projects, we created a folder in the dogbot repository, where fruehlux asks questions and dogbot answers them via pull request.
+[ADR-007](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-007-hosting-on-fruehlux.md) moves the hosting to fruehlux, with a clear split of responsibilities: dogbot builds and tests a container image, and fruehlux is to deliver it via {{< g "gitops" >}}GitOps{{< /g >}}. Git describes the desired state, and the cluster reconciles itself to it, without any manual deployment. Starting and stopping is therefore a change in Git. For coordination between the projects, we created a folder in the dogbot repository, where fruehlux asks questions and dogbot answers them via pull request.
 
-[ADR-008](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) decided that evening that WuffChat and the evaluator of the {{< g "evaluation" >}}evaluation{{< /g >}} would run on the OpenAI API, with one account, one key and one spending limit.
+[ADR-008](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-008-runtime-model-openai.md) decided that evening that WuffChat and the evaluator of the {{< g "evaluation" >}}evaluation{{< /g >}} would run on the OpenAI API, with one account, one key and one spending limit.
 
 ## Result
 

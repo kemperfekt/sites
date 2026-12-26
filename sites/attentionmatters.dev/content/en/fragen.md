@@ -4,7 +4,7 @@ description: "From the customer problem to software in operation: when AI fits, 
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "e49cef5939a2c184"
+sourceHash: "cca5d94ca0a8460f"
 machineTranslated: true
 ---
 
@@ -27,8 +27,8 @@ The trade-off is worth making within an AI application, too. For my chatbot Wuff
 **Where you can see this:**
 
 - [Does an AI need to look up its knowledge?]({{< relref "/journal/2026-12-09-wuffchat-wissen-im-kontext" >}})
-- [All measurements of the comparison (ADR-009)](https://github.com/kemperfekt/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
-- [Why the AI in klarflux only assesses (ADR-0004)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
+- [All measurements of the comparison (ADR-009)](https://github.com/attentionmatters-dev/dogbot/blob/main/docs/adr/ADR-009-knowledge-in-context.md)
+- [Why the AI in klarflux only assesses (ADR-0004)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0004-separate-retrieval-from-ai-assessment.md)
 
 ### How can the quality of an AI application be measured? {#verlass}
 
@@ -54,9 +54,9 @@ In klarflux I therefore separate assessment, decision and action. The AI may, fo
 
 **Where you can see this:**
 
-- [Why a person decides in the end (ADR-0008)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md)
+- [Why a person decides in the end (ADR-0008)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0008-human-approval-for-decisions.md)
 - [When someone else's text gives the AI orders]({{< relref "/journal/2026-12-09-klarflux-fremde-daten" >}})
-- [Privacy from the first commit (ADR-0011)](https://github.com/kemperfekt/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
+- [Privacy from the first commit (ADR-0011)](https://github.com/attentionmatters-dev/klarflux/blob/main/docs/architecture/adr/0011-privacy-by-design.md)
 
 ## How does a prototype become a reliably operated application? {#betrieb}
 
@@ -79,7 +79,7 @@ At Attention Matters I therefore work on dividing these tasks among specialised 
 **Where you can see this:**
 
 - [From craftsperson to architect]({{< relref "/journal/2026-12-04-architektenrolle" >}})
-- [Who decides what (ADR-0013)](https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)
+- [Who decides what (ADR-0013)](https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0013-owner-as-architect-agentic-delivery.md)
 
 ## How does software succeed in a company? {#einfuehrung}
 

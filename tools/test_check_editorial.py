@@ -72,7 +72,7 @@ class CheckTextTest(unittest.TestCase):
 
 class RecipeTwoTest(unittest.TestCase):
     TEXT = POST.replace('description: "D"', f'description: "{"d" * 80}"\nseoTitle: "Suche"').replace(
-        "Ein Text.", "Ein [Beleg](https://github.com/kemperfekt/dogbot/pull/1)."
+        "Ein Text.", "Ein [Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1)."
     )
 
     def found(self, text: str, kind: str = "journal", **more: str) -> str:
@@ -89,15 +89,15 @@ class RecipeTwoTest(unittest.TestCase):
         self.assertIn("seoTitle has 0", self.found(self.TEXT.replace('seoTitle: "Suche"\n', "")))
         self.assertIn("seoTitle has 61", self.found(self.TEXT.replace("Suche", "s" * 61)))
         self.assertIn("description has 1 ", self.found(self.TEXT.replace("d" * 80, "D")))
-        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("kemperfekt", "other")))
-        plain = self.TEXT.replace("[Beleg](https://github.com/kemperfekt/dogbot/pull/1)", "Beleg")
+        self.assertIn("no link to public evidence", self.found(self.TEXT.replace("attentionmatters-dev", "other")))
+        plain = self.TEXT.replace("[Beleg](https://github.com/attentionmatters-dev/dogbot/pull/1)", "Beleg")
         self.assertIn("no link that leads on", self.found(plain, "glossary"))
 
     def test_this_repository_is_no_public_evidence_for_a_post(self) -> None:
         self.assertIn("no link to public evidence", self.found(self.TEXT.replace("dogbot", "sites")))
 
     def test_glossary_leads_to_the_passage_of_an_application(self) -> None:
-        link = "https://github.com/kemperfekt/dogbot/pull/1"
+        link = "https://github.com/attentionmatters-dev/dogbot/pull/1"
         for target in ('{{< relref "/klarflux#shadow-mode" >}}', '{{< relref "/wuffchat#a1" >}}'):
             self.assertEqual(self.found(self.TEXT.replace(link, target), "glossary"), "")
         for target in (link, '{{< relref "/klarflux" >}}', '{{< relref "/journal/x" >}}'):

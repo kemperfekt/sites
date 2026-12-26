@@ -16,13 +16,13 @@ project: "halokline"
 description: "LLM engineering with local language models."
 favicon: "/favicons/halokline.svg"
 repo:
-  url: "https://github.com/kemperfekt/halokline"
-  name: "kemperfekt/halokline"
+  url: "https://github.com/attentionmatters-dev/halokline"
+  name: "attentionmatters-dev/halokline"
   stack: ["Local LLMs", "Fine-tuning", "Evaluation"]
 architecture:
   note: "First experiment in preparation."
 performance:
   note: "The metrics will follow with the first experiment."
-sourceHash: "2388ff6197309876"
+sourceHash: "51cb937e96e1f076"
 machineTranslated: true
 ---

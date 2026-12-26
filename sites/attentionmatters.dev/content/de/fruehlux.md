@@ -16,8 +16,8 @@ project: "fruehlux"
 description: "Unveränderliche Cloud-Plattform, auf der meine KI-Anwendungen laufen."
 favicon: "/favicons/fruehlux.svg"
 repo:
-  url: "https://github.com/kemperfekt/fruehlux"
-  name: "kemperfekt/fruehlux"
+  url: "https://github.com/attentionmatters-dev/fruehlux"
+  name: "attentionmatters-dev/fruehlux"
   stack: ["Kubernetes (k3s)", "Terraform", "Flux", "Hetzner Cloud"]
 architecture:
   facts:
@@ -28,13 +28,13 @@ architecture:
     gdpr: "Log-Retention 14 Tage"
     cost: "≈ 17 € / Monat"
   decisions:
-    - { label: "Single-Node-Kubernetes statt Managed Service", adr: "ADR-0009", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0009-k3s-on-hetzner-cloud.md" }
-    - { label: "GitOps, Secrets mit SOPS", adr: "ADR-0017", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0017-gitops-with-flux-and-sops.md" }
-    - { label: "Observability out-of-cluster", adr: "ADR-0034", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0034-metrics-stack-on-synology.md" }
+    - { label: "Single-Node-Kubernetes statt Managed Service", adr: "ADR-0009", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0009-k3s-on-hetzner-cloud.md" }
+    - { label: "GitOps, Secrets mit SOPS", adr: "ADR-0017", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0017-gitops-with-flux-and-sops.md" }
+    - { label: "Observability out-of-cluster", adr: "ADR-0034", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0034-metrics-stack-on-synology.md" }
   security:
-    - { label: "Threat Model öffentlich", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/threat-model.md" }
-    - { label: "Security Scans in der CI", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/quality.md" }
-    - { label: "Kurzlebige Credentials (OIDC)", adr: "ADR-0014", url: "https://github.com/kemperfekt/fruehlux/blob/main/docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md" }
+    - { label: "Threat Model öffentlich", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/threat-model.md" }
+    - { label: "Security Scans in der CI", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/quality.md" }
+    - { label: "Kurzlebige Credentials (OIDC)", adr: "ADR-0014", url: "https://github.com/attentionmatters-dev/fruehlux/blob/main/docs/architecture/adr/0014-ci-credentials-and-apply-pipeline.md" }
 performance:
   quality:
     - { label: "Zuverlässigkeit", norm: "ISO/IEC 25010", text: "Ziel: Ausfall in ≤ 15 min gemeldet" }

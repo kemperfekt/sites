@@ -18,4 +18,4 @@ The same rule applies to the maintainer and to the tools working for the owner: 
 
 ## Scope
 
-In scope: the pages, the container image, workflows and configuration in this repository. Out of scope: the hosting platform (kemperfekt/fruehlux) and the applications linked from the pages.
+In scope: the pages, the container image, workflows and configuration in this repository. Out of scope: the hosting platform (attentionmatters-dev/fruehlux) and the applications linked from the pages.
