@@ -1,10 +1,11 @@
 ---
 title: "Questions from practice"
+seoTitle: "When does AI fit? Questions from practice"
 description: "From the customer problem to software in operation: when AI fits, how to measure quality, how to handle security and responsibility, and how to introduce software in companies."
 layout: "questions"
 area: "home"
 slug: "questions"
-sourceHash: "cca5d94ca0a8460f"
+sourceHash: "648df8cc0769bebb"
 machineTranslated: true
 ---
 

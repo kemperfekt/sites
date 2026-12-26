@@ -4,7 +4,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from check_sites import check_invitation, check_search, check_site
+from check_sites import check_invitation, check_search, check_search_texts, check_site
 
 DOMAIN = "example.dev"
 
@@ -174,6 +174,26 @@ class CheckInvitationTests(unittest.TestCase):
 
     def test_plus_sign_as_space_fails(self):
         self.assertIn("not encoded", self.problems(self.draft(self.url, "Hallo+Philipp"))[0])
+
+
+class CheckSearchTextsTests(unittest.TestCase):
+    def head(self, title: str, text: str, more: str = "") -> str:
+        return page(f'<title>{title}</title><meta name="description" content="{text}">{more}', "<svg><title>x</title></svg>")
+
+    def problems(self, files: dict[str, str]) -> list[str]:
+        return site_with(files, check_search_texts)
+
+    def test_own_texts_pass_and_languages_are_separate(self):
+        files = {"de/a/index.html": self.head("A", "1"), "de/b/index.html": self.head("B", "2")}
+        self.assertEqual(self.problems(files | {"en/a/index.html": self.head("A", "1")}), [])
+
+    def test_shared_title_or_description_fails(self):
+        found = self.problems({"de/a/index.html": self.head("A", "1"), "de/b/index.html": self.head("A", "1")})
+        self.assertEqual([p.split(": ")[1] for p in found], [f"same {k} as de/a/index.html" for k in ("title", "description")])
+
+    def test_missing_texts_fail_but_pages_kept_out_of_search_pass(self):
+        self.assertEqual(len(self.problems({"de/a/index.html": page()})), 2)
+        self.assertEqual(self.problems({"de/a/index.html": page('<meta name="robots" content="noindex">')}), [])
 
 
 if __name__ == "__main__":

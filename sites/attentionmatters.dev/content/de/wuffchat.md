@@ -1,5 +1,7 @@
 ---
 title: "WuffChat"
+seoTitle: "WuffChat: KI-Chatbot für Hundehalter"
+seoDescription: "Warum tut mein Hund das? WuffChat erklärt sein Verhalten aus der Sicht des Hundes. Ob die Antworten gut genug sind, prüfen wir regelmäßig."
 outcome: "Erklärt Hundehaltern, warum ihr Hund tut, was er tut."
 story:
   - label: "Ausgangslage"

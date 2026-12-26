@@ -1,6 +1,7 @@
 ---
 description: "Philipp Kemper verbindet Fachbereiche und Technik: KI-Anwendungen vom Problem bis zum Betrieb, mit LLM-Engineering, Evaluation und Plattform-Engineering."
 title: "Attention shapes growth."
+seoTitle: "Philipp Kemper: KI-Anwendungen vom Problem bis zum Betrieb"
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"

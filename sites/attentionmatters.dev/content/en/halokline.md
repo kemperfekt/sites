@@ -1,5 +1,7 @@
 ---
 title: "halokline"
+seoTitle: "halokline: local language models"
+seoDescription: "Which tasks can a language model handle on your own computer? halokline is meant to show this with experiments, the first one is in preparation."
 outcome: "Is meant to show which tasks a language model can handle on your own computer."
 story:
   - label: "Initial situation"
@@ -23,6 +25,6 @@ architecture:
   note: "First experiment in preparation."
 performance:
   note: "The metrics will follow with the first experiment."
-sourceHash: "51cb937e96e1f076"
+sourceHash: "c561662afc91396b"
 machineTranslated: true
 ---

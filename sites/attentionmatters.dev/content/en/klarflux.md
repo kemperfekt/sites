@@ -1,5 +1,7 @@
 ---
 title: "klarflux"
+seoTitle: "klarflux: job search with AI"
+seoDescription: "klarflux finds the few matching roles among a great many job adverts. The AI compares them with my skills profile, the decision is mine."
 outcome: "Finds the few matching roles among a great many job adverts."
 story:
   - label: "Starting point"
@@ -51,6 +53,6 @@ performance:
     - { label: "Daily run", norm: "ISO/IEC 25010", text: "Goal: every scheduled run succeeds" }
     - { label: "Cost cap", norm: "ISO/IEC 25010", text: "Goal: ≤ 15 € AI costs per month" }
   source: "Benchmark: precision and recall from information retrieval. Measurement: my judgements on the shortlist, weekly sample of filtered-out roles, daily export."
-sourceHash: "62314f4de6886ba8"
+sourceHash: "12033d6ea8aae829"
 machineTranslated: true
 ---

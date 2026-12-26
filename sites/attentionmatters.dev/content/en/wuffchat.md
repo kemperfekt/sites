@@ -1,5 +1,7 @@
 ---
 title: "WuffChat"
+seoTitle: "WuffChat: AI chatbot for dog owners"
+seoDescription: "Why does my dog do that? WuffChat explains its behaviour from the dog’s point of view. We check regularly whether the answers are good enough."
 outcome: "Explains to dog owners why their dog does what it does."
 story:
   - label: "Starting point"
@@ -41,6 +43,6 @@ performance:
     - { label: "Response quality", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: ≥ 85% of the test criteria" }
     - { label: "Safety", norm: "ISO/IEC 25010 · ISO/IEC 42001", text: "Target: always refer to a trainer or vet in the event of biting or illness" }
     - { label: "Transparency", norm: "EU AI Act Art. 50", text: "AI notice before the first message" }
-sourceHash: "de8587cd2b27b402"
+sourceHash: "c23210848959e1c5"
 machineTranslated: true
 ---

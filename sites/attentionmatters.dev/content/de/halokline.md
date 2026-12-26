@@ -1,5 +1,7 @@
 ---
 title: "halokline"
+seoTitle: "halokline: lokale Sprachmodelle"
+seoDescription: "Welche Aufgaben kann ein Sprachmodell auf dem eigenen Rechner lösen? halokline soll das mit Experimenten zeigen, das erste ist in Vorbereitung."
 outcome: "Soll zeigen, welche Aufgaben ein Sprachmodell auf dem eigenen Rechner lösen kann."
 story:
   - label: "Ausgangslage"

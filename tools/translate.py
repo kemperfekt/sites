@@ -40,8 +40,8 @@ Translate into natural, plain English (British spelling) in the same voice.
 The input is a Markdown file with YAML front matter. Return the complete file
 and nothing else, no code fence:
 - Keep the front matter keys, their order, quoting and indentation exactly.
-  Translate only the values of these keys: title, seoTitle, description, question, lead, lab,
-  why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
+  Translate only the values of these keys: title, seoTitle, seoDescription, description, question,
+  lead, lab, why, storyLabel, story, about, experienceLabel, experience, outcome, label, text, summary, alt, note, source,
   and under architecture.facts: type, runtime, tech, model, gdpr, cost.
   Keep every other value as it is (dates, projects, tags, layout, mark,
   project, url, name, icon, favicon, repo, stack, cta url, adr, norm).
@@ -106,12 +106,12 @@ def keys(text: str) -> list[str]:
 
 
 def keep_own(text: str, target: Path) -> str:
-    """Keep what an existing English page has of its own: address and search title."""
+    """Keep what an existing English page has of its own: address and search texts."""
     match = FRONT.match(text)
     if not target.exists() or not match:
         return text
     head, old = match.group(1), front(target.read_text("utf-8"))
-    for key in ("slug", "seoTitle"):
+    for key in ("slug", "seoTitle", "seoDescription"):
         own = re.search(rf"^{key}: .*$", old, re.M)
         if own:
             head = re.sub(rf"^{key}: .*$", lambda _: own.group(0), head, flags=re.M)
