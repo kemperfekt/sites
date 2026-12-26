@@ -1,5 +1,7 @@
 ---
 title: "fruehlux"
+seoTitle: "fruehlux: a Kubernetes platform from code"
+seoDescription: "The cloud platform my AI applications run on: Terraform builds the Kubernetes cluster, CI checks every change, Flux delivers from Git."
 outcome: "Runs my applications on a cloud platform built from code."
 story:
   - label: "Initial situation"
@@ -41,6 +43,6 @@ performance:
     - { label: "Security", norm: "ISO/IEC 25010", text: "Goal: 0 critical scan findings per change" }
     - { label: "Flexibility", norm: "ISO/IEC 25010", text: "Goal: rebuild from code, without manual work" }
   source: "Benchmark: DORA State of DevOps Report 2024. Measurement: Blackbox probes from outside, daily export."
-sourceHash: "9e8b8575020baff7"
+sourceHash: "e5e5d2a5183bf4df"
 machineTranslated: true
 ---

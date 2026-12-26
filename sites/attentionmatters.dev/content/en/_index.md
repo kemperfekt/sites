@@ -1,6 +1,7 @@
 ---
 description: "Philipp Kemper connects business and technology: AI applications from the problem to operation, with LLM engineering, evaluation and platform engineering."
 title: "Attention shapes growth."
+seoTitle: "Philipp Kemper: AI applications from problem to operation"
 # The headline stays English in German: it plays on attention as focus and as
 # the mechanism of language models, which German cannot carry.
 titleLang: "en"
@@ -30,7 +31,7 @@ experienceLabel: "What I bring"
 experience:
   - "I have won major international customers for software vendors, been responsible for worldwide SaaS rollouts and localised an American ERP platform for the German market. In the regulated financial sector I assessed the technological opportunities and risks in company acquisitions (M&A) and so prepared the decisions to buy."
   - "Today I develop and operate my own AI applications on my cloud platform. In working with AI agents I am responsible for the architecture, the specification and the quality of the results."
-sourceHash: "1da154ff74b446ff"
+sourceHash: "cdda2779ff7071b3"
 machineTranslated: true
 ---
 

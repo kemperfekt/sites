@@ -1,5 +1,7 @@
 ---
 title: "fruehlux"
+seoTitle: "fruehlux: Kubernetes-Plattform aus Code"
+seoDescription: "Die Cloud-Plattform, auf der meine KI-Anwendungen laufen: Terraform baut den Kubernetes-Cluster, CI prüft jede Änderung, Flux liefert aus Git aus."
 outcome: "Betreibt meine Anwendungen auf einer aus Code aufgebauten Cloud-Plattform."
 story:
   - label: "Ausgangslage"

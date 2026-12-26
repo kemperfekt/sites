@@ -21,10 +21,10 @@ class KeepSlug(unittest.TestCase):
         result = translate.keep_own('---\ntitle: "New"\nslug: "fragen"\n---\nslug: x\n', self.target)
         self.assertEqual(result, '---\ntitle: "New"\nslug: "questions"\n---\nslug: x\n')
 
-    def test_existing_english_search_title_wins(self):
-        self.target.write_text('---\ntitle: "Old"\nseoTitle: "Own"\n---\n', "utf-8")
-        result = translate.keep_own('---\ntitle: "New"\nseoTitle: "Translated"\n---\n', self.target)
-        self.assertIn('title: "New"\nseoTitle: "Own"', result)
+    def test_existing_english_search_texts_win(self):
+        self.target.write_text('---\ntitle: "Old"\nseoTitle: "Own"\nseoDescription: "Mine"\n---\n', "utf-8")
+        result = translate.keep_own('---\ntitle: "New"\nseoTitle: "Translated"\nseoDescription: "Other"\n---\n', self.target)
+        self.assertIn('title: "New"\nseoTitle: "Own"\nseoDescription: "Mine"', result)
 
     def test_glossary_keys(self):
         self.assertEqual(translate.glossary_keys('{{< g "b" >}}x{{< /g >}} {{< g "a" >}}y{{< /g >}}'), ["a", "b"])

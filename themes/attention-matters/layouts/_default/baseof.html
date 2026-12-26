@@ -7,10 +7,13 @@
 {{- with .Params.robots }}
 <meta name="robots" content="{{ . }}">
 {{- end }}
-{{- /* seoTitle: title for search results; the visible heading stays .Title. */}}
-{{- $title := .Params.seoTitle | default .Title }}{{ if eq .Kind "term" }}{{ $title = printf "%s: %s" (T "journal") .Data.Term }}{{ end }}
-<title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
-<meta name="description" content="{{ .Description | default site.Params.description }}">
+{{- /* seoTitle and seoDescription are for search results only; the visible heading and text stay
+       .Title and .Description. The home page's search title stands without the site name. */}}
+{{- $title := .Params.seoTitle | default .Title }}
+{{- $description := .Params.seoDescription | default .Description | default site.Params.description }}
+{{- if eq .Kind "term" }}{{ $title = T "termTitle" .Data.Term }}{{ $description = T "termDescription" .Data.Term }}{{ end }}
+<title>{{ if .IsHome }}{{ .Params.seoTitle | default site.Title }}{{ else }}{{ $title }} · {{ site.Title }}{{ end }}</title>
+<meta name="description" content="{{ $description }}">
 <link rel="canonical" href="{{ .Permalink }}">
 {{- range .AllTranslations }}
 <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}">

@@ -20,6 +20,8 @@ Checks every site in the given output directory (one folder per domain):
   page as x-default, the sitemaps list
   exactly the pages without ``noindex``, and robots.txt names the sitemap and
   does not shut out everyone;
+- every page without ``noindex`` has a title and a description for search
+  results that no other page of its language shares;
 - the invitation to get in touch stands exactly once after every journal post,
   on the applications and on the questions page and nowhere else, and its mail
   draft names the page by its canonical address, without query or fragment.
@@ -48,11 +50,17 @@ class Collector(HTMLParser):
         self.canonical = ""
         self.alternates: dict[str, str] = {}
         self.noindex = False
+        self.title = ""
+        self.description = ""
+        self.in_title = False
         self.ids: dict[str, str] = {}  # id -> tab around it, "" outside of tabs
         self.sections: list[str] = []
 
     def handle_starttag(self, tag: str, attrs: list[tuple[str, str | None]]) -> None:
         values = dict(attrs)
+        self.in_title = tag == "title" and not self.title
+        if tag == "meta" and values.get("name") == "description":
+            self.description = values.get("content") or ""
         name = values.get("id") or ""
         if name:
             self.ids[name] = next((pane for pane in reversed(self.sections) if pane), "")
@@ -78,7 +86,13 @@ class Collector(HTMLParser):
             if values.get(name):
                 self.refs.append((tag, values[name] or ""))
 
+    def handle_data(self, data: str) -> None:
+        if self.in_title:
+            self.title += data
+
     def handle_endtag(self, tag: str) -> None:
+        if tag == "title":
+            self.in_title = False
         if tag == "section" and self.sections:
             self.sections.pop()
 
@@ -213,6 +227,27 @@ def check_search(site: Path) -> list[str]:
     return problems
 
 
+def check_search_texts(site: Path) -> list[str]:
+    """Pages of one language that share a title or description look the same in search results."""
+    problems: list[str] = []
+    seen: dict[tuple[str, str, str], str] = {}
+    for page in sorted(site.rglob("index.html")):
+        rel = page.relative_to(site).as_posix()
+        text = page.read_text(encoding="utf-8")
+        collector = Collector()
+        collector.feed(text)
+        if collector.noindex or 'http-equiv="refresh"' in text or "http-equiv=refresh" in text:
+            continue
+        for kind, value in (("title", collector.title), ("description", collector.description)):
+            if not value:
+                problems.append(f"{site.name}/{rel}: no {kind} for search results")
+                continue
+            first = seen.setdefault((rel.split("/")[0], kind, value), rel)
+            if first != rel:
+                problems.append(f"{site.name}/{rel}: same {kind} as {first}")
+    return problems
+
+
 def main() -> int:
     if len(sys.argv) != 2:
         print(__doc__)
@@ -228,7 +263,8 @@ def main() -> int:
         if not any((out / domain).glob("index.html")) and not any((out / domain).glob("*/index.html")):
             problems.append(f"{domain}: not built")
             continue
-        problems += check_site(out / domain) + check_search(out / domain) + check_invitation(out / domain)
+        for check in (check_site, check_search, check_search_texts, check_invitation):
+            problems += check(out / domain)
     for problem in problems:
         print(problem)
     print(f"{len(domains)} sites checked, {len(problems)} problems")
