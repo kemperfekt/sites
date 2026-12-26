@@ -5,16 +5,16 @@
       "overall": 99.99,
       "sites": {
         "https://app.wuffchat.de/healthz": 99.99,
-        "https://attentionmatters.dev/": 99.99,
+        "https://attentionmatters.dev/": 99.98,
         "https://wuffchat.de/": 100.0
       }
     },
     "lead_time": {
       "average_30d_minutes": 50,
-      "deployments_30d": 68,
+      "deployments_30d": 69,
       "dora_level": "elite",
       "dora_source": "DORA State of DevOps report 2024",
-      "last_minutes": 3
+      "last_minutes": 31
     },
     "status": "up"
   },
